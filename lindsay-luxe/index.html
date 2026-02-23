@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ashante Lindsay · A. Lindsay Luxe Estates · Antigua & Barbuda</title>
+  <meta name="description" content="Licensed real estate agent in Antigua & Barbuda. Luxury homes, container homes, prefab homes. Your doorway to Caribbean paradise.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav nav--transparent" id="nav" role="banner">
+    <a href="index.html" class="nav__logo">A. Lindsay Luxe Estates</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="luxury-homes.html">Luxury Homes</a>
+      <a href="container-homes.html">Container Homes</a>
+      <a href="prefab-homes.html">Prefab Homes</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav__drawer" id="nav-drawer" aria-hidden="true">
+      <a href="luxury-homes.html">Luxury Homes</a>
+      <a href="container-homes.html">Container Homes</a>
+      <a href="prefab-homes.html">Prefab Homes</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Welcome">
+    <div class="hero__bg" style="background-image: url('images/01_luxury_caribbean_villa_aerial.png');"></div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+    <div class="hero__content">
+      <h1 class="hero__name">
+        <span>Ashante</span><br>
+        <span class="hero__name--outline">Lindsay</span>
+      </h1>
+      <div class="hero__divider" aria-hidden="true"></div>
+      <p class="hero__subtitle">Licensed Real Estate Agent · Antigua & Barbuda</p>
+      <p class="hero__tagline">Your doorway to Caribbean paradise</p>
+      <div class="hero__ctas">
+        <a href="luxury-homes.html" class="btn btn--solid">View Listings</a>
+        <a href="contact.html" class="btn btn--outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">
+      <span class="hero__scroll-line"></span>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- SEARCH BAR -->
+  <div class="search-bar">
+    <div class="search-bar__inner">
+      <div>
+        <label for="property-type">Property Type</label>
+        <select id="property-type" name="property-type">
+          <option value="">All Types</option>
+          <option value="luxury-homes.html">Luxury Homes</option>
+          <option value="container-homes.html">Container Homes</option>
+          <option value="prefab-homes.html">Prefab Homes</option>
+          <option value="container-homes.html#container-businesses">Container Businesses</option>
+          <option value="">Land</option>
+        </select>
+      </div>
+      <div>
+        <label for="location">Location</label>
+        <select id="location" name="location">
+          <option value="">All Locations</option>
+          <option value="">Jolly Harbour</option>
+          <option value="">English Harbour</option>
+          <option value="">Half Moon Bay</option>
+          <option value="">St. John's</option>
+          <option value="">Island-Wide</option>
+        </select>
+      </div>
+      <div>
+        <label for="bedrooms">Bedrooms</label>
+        <select id="bedrooms" name="bedrooms">
+          <option value="">Any</option>
+          <option value="1">1+</option>
+          <option value="2">2+</option>
+          <option value="3">3+</option>
+          <option value="4">4+</option>
+          <option value="5">5+</option>
+        </select>
+      </div>
+      <div>
+        <label for="price">Price Range</label>
+        <select id="price" name="price">
+          <option value="">Any</option>
+          <option value="200">Under $200K</option>
+          <option value="200-500">$200K–$500K</option>
+          <option value="500-1000">$500K–$1M</option>
+          <option value="1000-3000">$1M–$3M</option>
+          <option value="3000">$3M+</option>
+        </select>
+      </div>
+      <div>
+        <button type="button" class="btn btn--solid" id="search-btn">Find My Property</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Luxury Villas</span><span class="marquee__dot">·</span>
+      <span>Container Homes</span><span class="marquee__dot">·</span>
+      <span>Prefab Homes</span><span class="marquee__dot">·</span>
+      <span>Beachfront Estates</span><span class="marquee__dot">·</span>
+      <span>Investment Properties</span><span class="marquee__dot">·</span>
+      <span>Antigua & Barbuda</span><span class="marquee__dot">·</span>
+      <span>English Harbour</span><span class="marquee__dot">·</span>
+      <span>Jolly Harbour</span><span class="marquee__dot">·</span>
+      <span>Citizenship by Investment</span>
+      <span class="marquee__dot">·</span>
+      <span>Luxury Villas</span><span class="marquee__dot">·</span>
+      <span>Container Homes</span><span class="marquee__dot">·</span>
+      <span>Prefab Homes</span><span class="marquee__dot">·</span>
+      <span>Beachfront Estates</span><span class="marquee__dot">·</span>
+      <span>Investment Properties</span><span class="marquee__dot">·</span>
+      <span>Antigua & Barbuda</span><span class="marquee__dot">·</span>
+      <span>English Harbour</span><span class="marquee__dot">·</span>
+      <span>Jolly Harbour</span><span class="marquee__dot">·</span>
+      <span>Citizenship by Investment</span>
+    </div>
+  </div>
+
+  <!-- ABOUT PREVIEW -->
+  <section class="section about-preview reveal" id="about-preview" aria-labelledby="about-heading">
+    <div class="about-preview__image-wrap">
+      <img src="images/08_container_home_beachfront_golden.png" alt="Caribbean beachfront living" class="about-preview__image">
+      <span class="about-preview__badge">10+ Years Experience</span>
+    </div>
+    <div class="about-preview__text">
+      <p class="section__label">Meet Your Agent</p>
+      <h2 class="section__title" id="about-heading">About Ashante</h2>
+      <p>Ashante Lindsay brings deep Caribbean roots and a passion for connecting discerning clients with exceptional properties across Antigua & Barbuda. With a focus on white-glove service and local expertise, she has built a reputation as the go-to agent for luxury villas, innovative container and prefab homes, and investment opportunities.</p>
+      <p>Whether you're seeking a sun-drenched retreat, a sustainable container residence, or guidance on Citizenship by Investment, Ashante offers an intimate, world-class experience tailored to your vision.</p>
+      <div class="about-preview__tags">
+        <span>Luxury Villas</span>
+        <span>Container Homes</span>
+        <span>Prefab Homes</span>
+        <span>Investment Properties</span>
+        <span>Citizenship by Investment</span>
+        <span>Property Management</span>
+      </div>
+      <a href="about.html" class="btn btn--solid">My Full Story</a>
+    </div>
+  </section>
+
+  <!-- FEATURED LISTINGS -->
+  <section class="section reveal" aria-labelledby="listings-heading">
+    <p class="section__label">Curated Collection</p>
+    <h2 class="section__title" id="listings-heading">Featured Listings</h2>
+    <div class="listings-hero">
+      <div class="listings-hero__main">
+        <img src="images/02_villa_terrace_ocean_view.png" alt="Villa terrace with ocean view">
+        <div class="listing-card__overlay" aria-hidden="true"></div>
+        <div class="listing-card__content">
+          <span class="listing-card__location">English Harbour</span>
+          <h3 class="listing-card__title">Oceanfront Villa Estate</h3>
+          <span class="listing-card__meta">$1.85M · 4 Bed · 4 Bath</span>
+        </div>
+        <a href="luxury-homes.html" class="listing-card__link"><span>View Property</span></a>
+      </div>
+      <div class="listings-hero__card">
+        <img src="images/03_container_home_exterior_tropical.png" alt="Container home in tropical setting">
+        <div class="listing-card__overlay" aria-hidden="true"></div>
+        <div class="listing-card__content">
+          <span class="listing-card__location">Jolly Harbour</span>
+          <h3 class="listing-card__title">Modern Container Residence</h3>
+          <span class="listing-card__meta">$420K · 3 Bed · 2 Bath</span>
+        </div>
+        <a href="container-homes.html" class="listing-card__link"><span>View Property</span></a>
+      </div>
+      <div class="listings-hero__card">
+        <img src="images/08_container_home_beachfront_golden.png" alt="Beachfront container home">
+        <div class="listing-card__overlay" aria-hidden="true"></div>
+        <div class="listing-card__content">
+          <span class="listing-card__location">Half Moon Bay</span>
+          <h3 class="listing-card__title">Beachfront Golden Hour</h3>
+          <span class="listing-card__meta">$595K · 2 Bed · 2 Bath</span>
+        </div>
+        <a href="container-homes.html" class="listing-card__link"><span>View Property</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services reveal" aria-labelledby="services-heading">
+    <div class="section">
+      <p class="section__label">What We Offer</p>
+      <h2 class="section__title" id="services-heading">Services</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-card__number">01</span>
+        <h3 class="service-card__name">Property Acquisition</h3>
+        <p class="service-card__desc">From search to closing, we guide you through every step of finding and securing your ideal Caribbean property with confidence and care.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-card__number">02</span>
+        <h3 class="service-card__name">Luxury Home Sales</h3>
+        <p class="service-card__desc">Premium villas and estates presented with editorial-quality marketing and a personal touch that attracts serious, qualified buyers.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-card__number">03</span>
+        <h3 class="service-card__name">Investment Consulting</h3>
+        <p class="service-card__desc">Strategic advice for investors seeking rental yields, appreciation potential, and citizenship-linked opportunities in Antigua & Barbuda.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-card__number">04</span>
+        <h3 class="service-card__name">Relocation Services</h3>
+        <p class="service-card__desc">Smooth transitions for individuals and families moving to the island—from visas and schools to utilities and community connections.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-card__number">05</span>
+        <h3 class="service-card__name">Citizenship by Investment</h3>
+        <p class="service-card__desc">Expert guidance on qualifying real estate investments and navigating the Antigua & Barbuda Citizenship by Investment programme.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-card__number">06</span>
+        <h3 class="service-card__name">Property Management</h3>
+        <p class="service-card__desc">Full-service management for absentee owners: rentals, maintenance, and guest services so your property works for you year-round.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials reveal" aria-labelledby="testimonials-heading">
+    <span class="testimonials__watermark" aria-hidden="true">AL</span>
+    <p class="section__label" style="justify-content: center;">Kind Words</p>
+    <h2 class="section__title" id="testimonials-heading" style="text-align: center;">Testimonials</h2>
+    <div class="testimonials__slider">
+      <blockquote class="testimonials__slide active">"Ashante understood exactly what we were looking for. She found us a villa that exceeded every expectation—and made the entire process feel effortless."</blockquote>
+      <blockquote class="testimonials__slide">"From our first call to the keys in our hand, the experience was world-class. We couldn't have asked for a more knowledgeable or dedicated agent."</blockquote>
+      <blockquote class="testimonials__slide">"We came for citizenship by investment and left with a home we love. Ashante's expertise in both real estate and the programme was invaluable."</blockquote>
+    </div>
+    <div class="testimonials__dots" role="tablist" aria-label="Testimonial navigation">
+      <button type="button" class="testimonials__dot active" aria-label="Quote 1" data-index="0"></button>
+      <button type="button" class="testimonials__dot" aria-label="Quote 2" data-index="1"></button>
+      <button type="button" class="testimonials__dot" aria-label="Quote 3" data-index="2"></button>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section reveal" id="contact" aria-labelledby="contact-heading">
+    <div>
+      <p class="section__label">Get In Touch</p>
+      <h2 class="section__title" id="contact-heading">Begin Your Journey</h2>
+      <div class="contact-details__item">
+        <div class="contact-details__label">Phone</div>
+        <a href="tel:+12685551234">+1 (268) 555-1234</a>
+      </div>
+      <div class="contact-details__item">
+        <div class="contact-details__label">Email</div>
+        <a href="mailto:ashante@lindsayluxe.com">ashante@lindsayluxe.com</a>
+      </div>
+      <div class="contact-details__item">
+        <div class="contact-details__label">Office</div>
+        Antigua & Barbuda, West Indies
+      </div>
+      <div class="contact-details__item">
+        <div class="contact-details__label">Hours</div>
+        Mon – Fri 9:00 – 18:00 · By appointment
+      </div>
+    </div>
+    <form class="contact-form" action="#" method="post" aria-label="Contact form">
+      <div class="form-row">
+        <input type="text" name="firstname" placeholder="First Name" required aria-label="First name">
+        <input type="text" name="lastname" placeholder="Last Name" required aria-label="Last name">
+      </div>
+      <input type="email" name="email" placeholder="Email" required aria-label="Email">
+      <select name="interest" aria-label="Interest">
+        <option value="">Select your interest</option>
+        <option value="luxury">Luxury Homes</option>
+        <option value="container">Container Homes</option>
+        <option value="prefab">Prefab Homes</option>
+        <option value="container-business">Container Businesses</option>
+        <option value="investment">Investment / CBI</option>
+        <option value="other">Other</option>
+      </select>
+      <textarea name="message" placeholder="Message" aria-label="Message"></textarea>
+      <button type="submit" class="btn btn--solid">Send Message</button>
+    </form>
+  </section>
+
+  <!-- FOOTER (video background) -->
+  <footer class="footer footer--has-video" role="contentinfo">
+    <div class="footer__video">
+      <video autoplay muted loop playsinline poster="images/08_container_home_beachfront_golden.png" aria-hidden="true">
+        <source src="images/footer-video.mp4" type="video/mp4">
+        <!-- Fallback: use a stock Caribbean/ocean clip if you don't have footer-video.mp4 yet -->
+        <source src="https://cdn.coverr.co/videos/coverr-aerial-view-of-turquoise-caribbean-water-and-white-sand-beach-4472602/4480/main.mp4" type="video/mp4">
+      </video>
+      <div class="footer__video-overlay" aria-hidden="true"></div>
+    </div>
+    <div class="footer__inner">
+      <div>
+        <a href="index.html" class="footer__logo">A. Lindsay Luxe Estates</a>
+        <p class="footer__tagline">Your doorway to Caribbean paradise</p>
+      </div>
+      <p class="footer__copyright">© 2025 Ashante Lindsay. All rights reserved.</p>
+      <div class="footer__social">
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://wa.me" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

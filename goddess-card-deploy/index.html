@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goddess R Itopia Archer — Digital Business Card</title>
+<meta name="description" content="Founder & President of The Ubuntu Movement | Global Sales Manager at Mount Kailash Rejuvenation Centre">
+<meta name="theme-color" content="#1a1a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ubuntu-orange:#E67E22;
+  --ubuntu-dark:#2c3e50;
+  --kailash-green:#2D5A4A;
+  --kailash-gold:#C8A84E;
+  --bg:#0f0f1a;
+  --card-bg:#ffffff;
+  --text-primary:#1a1a2e;
+  --text-secondary:#555;
+  --text-muted:#888;
+  --bio-text:#0a0a0a;
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow:0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg:0 12px 48px rgba(0,0,0,0.12);
+}
+[data-theme="dark"]{
+  --bg:#0a0a0f;
+  --card-bg:#16161d;
+  --text-primary:#e8e8ec;
+  --text-secondary:#b0b0b8;
+  --text-muted:#888896;
+  --bio-text:#e8e8ec;
+  --surface:#1e1e26;
+  --surface-light:#25252e;
+  --border-subtle:rgba(255,255,255,0.12);
+  --qa-btn-bg:#25252e;
+  --qa-btn-text:#e8e8ec;
+  --form-label:#e8e8ec;
+  --form-placeholder:#a0a0b0;
+  --shadow:0 4px 24px rgba(0,0,0,0.3);
+  --shadow-lg:0 12px 48px rgba(0,0,0,0.4);
+}
+:root{--surface:#f8f9fa;--surface-light:#f4f4f5;--border-subtle:#e0e0e0;--qa-btn-bg:#fff;--qa-btn-text:#1a1a2e;--form-label:#1a1a2e;--form-placeholder:#444;}
+.theme-toggle{
+  position:absolute;
+  top:16px;right:16px;
+  width:40px;height:40px;
+  border-radius:50%;
+  border:none;
+  background:rgba(255,255,255,0.2);
+  color:#fff;
+  cursor:pointer;
+  z-index:10;
+  display:flex;align-items:center;justify-content:center;
+  transition:background 0.2s,transform 0.2s;
+}
+.theme-toggle:hover{background:rgba(255,255,255,0.3);transform:scale(1.05)}
+.theme-toggle svg{width:20px;height:20px}
+.theme-toggle .icon-sun{display:none}
+.theme-toggle .icon-moon{display:block}
+[data-theme="dark"] .theme-toggle{background:rgba(255,255,255,0.15);color:#fff}
+[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg) url('cosmic-bg.png') center center / cover no-repeat fixed;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:0;
+  line-height:1.5;
+  color:var(--text-primary);
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:linear-gradient(180deg,rgba(10,10,15,0.85) 0%,rgba(10,10,15,0.75) 100%);
+  z-index:0;
+  pointer-events:none;
+}
+body > *{position:relative;z-index:1;}
+
+.card-wrapper{
+  width:100%;
+  max-width:480px;
+  min-height:100vh;
+  background:var(--card-bg);
+  position:relative;
+  overflow-x:hidden;
+}
+
+.hero{
+  background:linear-gradient(160deg,#1a1a2e 0%,#2c2c4a 50%,#1a1a2e 100%);
+  padding:48px 24px 60px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  top:-60%;left:-30%;
+  width:160%;height:160%;
+  background:radial-gradient(ellipse at 30% 50%,rgba(230,126,34,0.08) 0%,transparent 60%),
+             radial-gradient(ellipse at 70% 50%,rgba(45,90,74,0.08) 0%,transparent 60%);
+  animation:heroPulse 8s ease-in-out infinite alternate;
+}
+@keyframes heroPulse{
+  0%{transform:scale(1) rotate(0deg)}
+  100%{transform:scale(1.05) rotate(2deg)}
+}
+.hero-content{position:relative;z-index:1}
+
+.photo-ring{
+  width:180px;height:180px;
+  border-radius:50%;
+  padding:4px;
+  background:linear-gradient(135deg,var(--ubuntu-orange),var(--kailash-gold),var(--kailash-green));
+  margin:0 auto 20px;
+  opacity:0;
+  transform:scale(0.8);
+  animation:fadeUp 0.7s 0.2s ease forwards;
+  cursor:pointer;
+  transition:transform 0.3s ease;
+  position:relative;
+}
+.photo-ring:active{transform:scale(0.96)}
+.photo-zoom-icon{
+  position:absolute;
+  bottom:8px;right:8px;
+  width:36px;height:36px;
+  border-radius:50%;
+  background:rgba(0,0,0,0.5);
+  color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;
+  transition:opacity 0.25s ease;
+}
+.photo-ring:hover .photo-zoom-icon{opacity:1}
+.photo-ring .photo-zoom-icon svg{width:18px;height:18px}
+.photo-ring img{
+  width:100%;height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid #1a1a2e;
+  display:block;
+}
+
+.lightbox-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.92);
+  z-index:2000;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;
+  transition:all 0.3s ease;
+  cursor:zoom-out;
+}
+.lightbox-overlay.open{opacity:1;visibility:visible}
+.lightbox-overlay img{
+  max-width:90vw;
+  max-height:85vh;
+  border-radius:16px;
+  object-fit:contain;
+  box-shadow:0 20px 80px rgba(0,0,0,0.5);
+  transform:scale(0.85);
+  transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.lightbox-overlay.open img{transform:scale(1)}
+.lightbox-close{
+  position:absolute;top:20px;right:20px;
+  width:40px;height:40px;
+  border-radius:50%;
+  border:none;
+  background:rgba(255,255,255,0.15);
+  color:#fff;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.lightbox-name{
+  position:absolute;
+  bottom:28px;left:50%;
+  transform:translateX(-50%);
+  color:rgba(255,255,255,0.7);
+  font-size:0.82rem;
+  font-weight:500;
+  white-space:nowrap;
+}
+
+.hero-name{
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  font-size:1.65rem;
+  color:#fff;
+  letter-spacing:0.3px;
+  margin-bottom:8px;
+  opacity:0;transform:translateY(16px);
+  animation:fadeUp 0.6s 0.4s ease forwards;
+}
+.hero-titles{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;
+  opacity:0;transform:translateY(16px);
+  animation:fadeUp 0.6s 0.5s ease forwards;
+}
+.hero-titles span{
+  font-size:0.75rem;
+  font-weight:600;
+  letter-spacing:0.5px;
+  color:rgba(255,255,255,0.95);
+  background:linear-gradient(135deg,rgba(230,126,34,0.35),rgba(45,90,74,0.35));
+  padding:6px 12px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.2);
+}
+.hero-location{
+  color:rgba(255,255,255,0.55);
+  font-size:0.82rem;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  opacity:0;transform:translateY(16px);
+  animation:fadeUp 0.6s 0.55s ease forwards;
+}
+.bio-section{
+  padding:28px 24px 0;
+  opacity:0;
+  transform:translateY(16px);
+  animation:fadeUp 0.6s 0.75s ease forwards;
+}
+.bio-text{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1rem;
+  font-weight:500;
+  line-height:1.75;
+  letter-spacing:0.02em;
+  color:var(--bio-text);
+  margin-bottom:16px;
+  overflow-wrap:break-word;
+  word-wrap:break-word;
+  word-break:normal;
+  hyphens:auto;
+}
+.bio-text:last-child{margin-bottom:0;}
+.bio-highlight{
+  color:var(--kailash-gold);
+  font-size:1.35em;
+  font-weight:600;
+  font-style:italic;
+  letter-spacing:0.03em;
+}
+
+.quick-actions{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  padding:0 24px;
+  margin-top:-24px;
+  position:relative;
+  z-index:2;
+  opacity:0;transform:translateY(16px);
+  animation:fadeUp 0.6s 0.7s ease forwards;
+}
+.qa-btn{
+  flex:1;
+  max-width:90px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:14px 8px 12px;
+  background:var(--qa-btn-bg);
+  border-radius:var(--radius-sm);
+  box-shadow:var(--shadow);
+  text-decoration:none;
+  color:var(--qa-btn-text);
+  font-size:0.65rem;
+  font-weight:500;
+  letter-spacing:0.3px;
+  text-transform:uppercase;
+  transition:transform 0.2s ease,box-shadow 0.2s ease;
+  border:none;cursor:pointer;
+}
+.qa-btn:active{transform:scale(0.95)}
+.qa-btn svg{width:22px;height:22px}
+.qa-btn.call svg{color:#2D5A4A}
+.qa-btn.email svg{color:#E67E22}
+.qa-btn.whatsapp svg{color:#25D366}
+.qa-btn.share svg{color:#6C5CE7}
+
+.section{padding:24px 20px 0}
+.section-label{
+  font-size:0.65rem;
+  font-weight:600;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--text-muted);
+  margin-bottom:14px;
+}
+
+.role-card{
+  border-radius:var(--radius);
+  padding:22px 20px;
+  padding-right:56px;
+  margin-bottom:16px;
+  position:relative;
+  overflow:visible;
+  opacity:0;transform:translateY(20px);
+}
+.role-card__logo{
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:36px;
+  height:36px;
+  object-fit:contain;
+}
+object.role-card__logo{
+  pointer-events:none;
+  overflow:hidden;
+}
+.role-card.ubuntu{
+  background:linear-gradient(135deg,#fef8f0 0%,#fdf0e2 100%);
+  border:1px solid rgba(230,126,34,0.15);
+  animation:fadeUp 0.6s 0.85s ease forwards;
+}
+.role-card.kailash{
+  background:linear-gradient(135deg,#f0f7f3 0%,#e4efe8 100%);
+  border:1px solid rgba(45,90,74,0.15);
+  animation:fadeUp 0.6s 1s ease forwards;
+}
+.role-card.kailash:nth-of-type(3){
+  animation:fadeUp 0.6s 1.1s ease forwards;
+}
+.role-card::before{
+  content:'';position:absolute;top:0;left:0;
+  width:4px;height:100%;
+}
+.role-card.ubuntu::before{background:var(--ubuntu-orange)}
+.role-card.kailash::before{background:var(--kailash-green)}
+
+.role-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:0.62rem;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;
+  padding:4px 10px;border-radius:20px;
+  margin-bottom:12px;
+}
+.ubuntu .role-badge{background:rgba(230,126,34,0.12);color:var(--ubuntu-orange)}
+.kailash .role-badge{background:rgba(45,90,74,0.12);color:var(--kailash-green)}
+
+.role-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;
+  font-weight:700;
+  margin-bottom:2px;
+}
+.ubuntu .role-title{color:var(--ubuntu-dark)}
+.kailash .role-title{color:var(--kailash-green)}
+
+.role-org{
+  font-size:0.92rem;
+  font-weight:500;
+  margin-bottom:10px;
+}
+.ubuntu .role-org{color:var(--ubuntu-orange)}
+.kailash .role-org{color:var(--kailash-green)}
+
+.role-tagline{
+  font-size:0.85rem;
+  font-style:italic;
+  font-weight:500;
+  color:#1a1a2e;
+  line-height:1.5;
+  padding-left:12px;
+  border-left:3px solid;
+}
+.ubuntu .role-tagline{border-color:rgba(230,126,34,0.5)}
+.kailash .role-tagline{border-color:rgba(45,90,74,0.5)}
+
+.role-est{font-size:0.7rem;color:var(--text-muted);margin-top:8px;font-weight:500;}
+.role-email{
+  display:inline-block;
+  font-size:0.78rem;
+  font-weight:500;
+  color:var(--ubuntu-orange);
+  text-decoration:none;
+  margin-top:12px;
+  word-break:break-all;
+}
+.ubuntu .role-email{color:var(--ubuntu-orange)}
+
+.contact-list{
+  display:flex;flex-direction:column;gap:10px;
+  opacity:0;transform:translateY(20px);
+  animation:fadeUp 0.6s 1.15s ease forwards;
+}
+.contact-item{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 16px;
+  background:var(--surface);
+  border-radius:var(--radius-sm);
+  text-decoration:none;
+  color:var(--text-primary);
+  transition:background 0.2s ease,transform 0.15s ease;
+}
+.contact-item:active{transform:scale(0.98);background:var(--surface-light)}
+.contact-icon{
+  width:38px;height:38px;
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.contact-icon.phone{background:rgba(45,90,74,0.1);color:var(--kailash-green)}
+.contact-icon.email-icon{background:rgba(230,126,34,0.1);color:var(--ubuntu-orange)}
+.contact-icon.web{background:rgba(108,92,231,0.1);color:#6C5CE7}
+.contact-icon svg{width:18px;height:18px}
+.contact-info{overflow:hidden}
+.contact-label{font-size:0.68rem;color:var(--text-muted);font-weight:500;text-transform:uppercase;letter-spacing:0.5px}
+.contact-value{font-size:0.88rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.cta-group{
+  display:flex;flex-direction:column;gap:10px;
+  padding:28px 20px 0;
+  opacity:0;transform:translateY(20px);
+  animation:fadeUp 0.6s 1.3s ease forwards;
+}
+.cta-row{display:flex;gap:10px;}
+.cta-row .cta-btn{flex:1}
+.cta-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 20px;
+  border-radius:var(--radius-sm);
+  border:none;
+  font-family:'Inter',sans-serif;
+  font-size:0.88rem;
+  font-weight:600;
+  cursor:pointer;
+  text-decoration:none;
+  transition:transform 0.15s ease,box-shadow 0.2s ease;
+}
+.cta-btn:active{transform:scale(0.97)}
+.cta-btn svg{width:18px;height:18px;flex-shrink:0}
+.cta-save{background:linear-gradient(135deg,var(--kailash-green),#3a7a62);color:#fff;box-shadow:0 4px 16px rgba(45,90,74,0.3);}
+.cta-share{background:linear-gradient(135deg,var(--ubuntu-orange),#d35400);color:#fff;box-shadow:0 4px 16px rgba(230,126,34,0.3);}
+.cta-whatsapp{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 4px 16px rgba(37,211,102,0.3);}
+
+.qr-section{
+  text-align:center;
+  padding:32px 20px;
+  opacity:0;transform:translateY(20px);
+  animation:fadeUp 0.6s 1.45s ease forwards;
+}
+.qr-container{
+  display:inline-flex;flex-direction:column;align-items:center;
+  background:var(--surface);
+  border-radius:var(--radius);
+  padding:24px 32px 18px;
+  cursor:pointer;
+  position:relative;
+  transition:transform 0.2s ease;
+}
+.qr-container:hover{transform:scale(1.02)}
+.qr-container:hover .qr-zoom-overlay{opacity:1}
+.qr-canvas-wrap{
+  position:relative;
+  display:inline-block;
+}
+.qr-zoom-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;
+  transition:opacity 0.25s ease;
+}
+.qr-zoom-overlay svg{
+  width:48px;height:48px;
+  color:#fff;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+}
+.qr-canvas{
+  width:160px;height:160px;
+  border-radius:8px;
+  background:#fff;
+  padding:8px;
+  box-shadow:0 2px 12px rgba(0,0,0,0.06);
+}
+.qr-hint{font-size:0.72rem;color:var(--text-muted);margin-top:12px;}
+.qr-lightbox-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.95);
+  z-index:2001;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;
+  transition:all 0.3s ease;
+  cursor:zoom-out;
+}
+.qr-lightbox-overlay.open{opacity:1;visibility:visible}
+.qr-lightbox-overlay .qr-lightbox-inner{
+  background:#fff;
+  padding:32px;
+  border-radius:16px;
+  box-shadow:0 24px 80px rgba(0,0,0,0.5);
+  max-width:90vw;
+}
+.qr-lightbox-overlay .qr-lightbox-inner svg,
+.qr-lightbox-overlay .qr-lightbox-inner canvas{display:block}
+.qr-lightbox-close{
+  position:absolute;
+  top:20px;right:20px;
+  width:44px;height:44px;
+  border-radius:50%;
+  border:none;
+  background:rgba(255,255,255,0.15);
+  color:#fff;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.qr-lightbox-close svg{width:22px;height:22px}
+
+.card-footer{
+  text-align:center;
+  padding:20px 20px 36px;
+  opacity:0;
+  animation:fadeIn 0.6s 1.6s ease forwards;
+}
+.footer-divider{
+  width:40px;height:2px;
+  background:linear-gradient(90deg,var(--ubuntu-orange),var(--kailash-green));
+  margin:0 auto 14px;
+  border-radius:2px;
+}
+.footer-text{font-size:0.7rem;color:var(--text-muted);line-height:1.6;}
+.footer-text a{color:var(--kailash-green);text-decoration:none;font-weight:500}
+
+.toast{
+  position:fixed;
+  bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:#1a1a2e;color:#fff;
+  padding:12px 24px;border-radius:30px;
+  font-size:0.82rem;font-weight:500;
+  box-shadow:0 8px 32px rgba(0,0,0,0.2);
+  z-index:999;
+  opacity:0;
+  transition:all 0.4s cubic-bezier(0.16,1,0.3,1);
+  pointer-events:none;
+  white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes fadeIn{
+  to{opacity:1}
+}
+
+.analytics-trigger{
+  position:fixed;
+  bottom:12px;right:12px;
+  width:44px;height:44px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#1a1a2e,#2c2c4a);
+  border:none;
+  cursor:pointer;
+  z-index:50;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(0,0,0,0.25);
+  opacity:0;
+  transition:opacity 0.3s,transform 0.2s;
+}
+.analytics-trigger.visible{opacity:0.7}
+.analytics-trigger:hover{opacity:1;transform:scale(1.05)}
+.analytics-trigger svg{color:#fff;width:20px;height:20px}
+
+.pin-overlay{
+  position:fixed;inset:0;
+  background:rgba(15,15,26,0.9);
+  backdrop-filter:blur(10px);
+  z-index:1100;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;
+  transition:all 0.3s ease;
+}
+.pin-overlay.open{opacity:1;visibility:visible}
+.pin-modal{
+  background:var(--card-bg);
+  border-radius:20px;
+  padding:32px 28px 28px;
+  width:90%;max-width:320px;
+  text-align:center;
+  transform:scale(0.9) translateY(20px);
+  transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.pin-overlay.open .pin-modal{transform:scale(1) translateY(0)}
+.pin-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--text-primary);margin-bottom:4px;}
+.pin-subtitle{font-size:0.78rem;color:var(--text-muted);margin-bottom:24px;}
+.pin-dots{display:flex;justify-content:center;gap:12px;margin-bottom:24px;}
+.pin-dot{
+  width:14px;height:14px;
+  border-radius:50%;
+  border:2px solid var(--border-subtle);
+  background:transparent;
+  transition:all 0.2s ease;
+}
+.pin-dot.filled{background:var(--kailash-green);border-color:var(--kailash-green);transform:scale(1.1);}
+.pin-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:240px;margin:0 auto;}
+.pin-key{
+  aspect-ratio:1.4;
+  border:none;
+  border-radius:12px;
+  background:var(--surface-light);
+  font-family:'Inter',sans-serif;
+  font-size:1.25rem;
+  font-weight:600;
+  color:var(--text-primary);
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.15s ease;
+}
+.pin-key:active{background:var(--surface);transform:scale(0.93)}
+.pin-key.empty{background:transparent;cursor:default}
+.pin-cancel{margin-top:16px;border:none;background:transparent;font-size:0.8rem;font-weight:500;color:var(--text-muted);cursor:pointer;padding:8px 16px;}
+
+.analytics-overlay{
+  position:fixed;inset:0;
+  background:rgba(15,15,26,0.85);
+  backdrop-filter:blur(8px);
+  z-index:1000;
+  opacity:0;visibility:hidden;
+  transition:all 0.3s ease;
+}
+.analytics-overlay.open{opacity:1;visibility:visible}
+.analytics-panel{
+  position:fixed;bottom:0;left:50%;
+  transform:translateX(-50%) translateY(100%);
+  width:100%;max-width:480px;
+  max-height:85vh;
+  background:var(--card-bg);
+  border-radius:20px 20px 0 0;
+  z-index:1001;
+  transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.analytics-overlay.open + .analytics-panel,.analytics-panel.open{transform:translateX(-50%) translateY(0)}
+.analytics-handle{width:36px;height:4px;background:var(--text-muted);border-radius:4px;margin:10px auto 0;flex-shrink:0;opacity:0.5;}
+.analytics-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px;border-bottom:1px solid var(--border-subtle);flex-shrink:0;}
+.analytics-header h2{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--text-primary);}
+.analytics-close{width:32px;height:32px;border-radius:50%;border:none;background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);}
+.analytics-close:hover{background:var(--surface-light)}
+.analytics-body{overflow-y:auto;padding:16px 20px 28px;-webkit-overflow-scrolling:touch;}
+.period-tabs{display:flex;gap:6px;margin-bottom:18px;}
+.period-tab{flex:1;padding:8px 4px;border:none;border-radius:8px;background:var(--surface-light);font-family:inherit;font-size:0.72rem;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all 0.2s;}
+.period-tab.active{background:var(--kailash-green);color:#fff;}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.stat-card{background:var(--surface);border-radius:12px;padding:16px 14px;text-align:center;}
+.stat-card.highlight{background:linear-gradient(135deg,var(--kailash-green),#3a7a62);color:#fff;grid-column:1/-1;}
+.stat-card.highlight .stat-number,.stat-card.highlight .stat-label{color:rgba(255,255,255,0.95);}
+.stat-number{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--text-primary);line-height:1.2;}
+.stat-label{font-size:0.68rem;color:var(--text-muted);font-weight:500;text-transform:uppercase;letter-spacing:0.5px;margin-top:4px;}
+.stat-breakdown{margin-bottom:18px;}
+.stat-breakdown-title{font-size:0.68rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;}
+.breakdown-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-subtle);}
+.breakdown-row:last-child{border-bottom:none;}
+.breakdown-label{display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:500;}
+.breakdown-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.breakdown-value{font-size:0.88rem;font-weight:700;}
+.analytics-reset{display:block;width:100%;padding:12px;margin-top:8px;border:1px solid var(--border-subtle);border-radius:8px;background:transparent;font-size:0.78rem;font-weight:500;color:var(--text-muted);cursor:pointer;}
+.analytics-reset:hover{border-color:var(--text-muted);color:var(--text-secondary)}
+
+.lead-form-section{
+  padding:28px 20px 0;
+  opacity:0;transform:translateY(20px);
+  animation:fadeUp 0.6s 1.5s ease forwards;
+}
+.lead-form-section .section-label{margin-bottom:16px;color:var(--form-label);font-weight:700;}
+.lead-form{
+  display:flex;flex-direction:column;gap:14px;
+}
+.lead-form label{
+  display:block;
+  font-size:0.75rem;
+  font-weight:700;
+  color:var(--form-label);
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  margin-bottom:6px;
+}
+.lead-form input[type="text"],
+.lead-form input[type="tel"],
+.lead-form input[type="email"]{
+  width:100%;
+  padding:12px 14px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border-subtle);
+  background:var(--surface);
+  color:var(--form-label);
+  font-family:inherit;
+  font-size:0.9rem;
+  font-weight:500;
+  transition:border-color 0.2s;
+}
+.lead-form input:focus{
+  outline:none;
+  border-color:var(--kailash-green);
+}
+.lead-form input::placeholder{color:var(--form-placeholder);opacity:1;}
+.lead-form .contact-method-label{
+  font-size:0.75rem;
+  font-weight:700;
+  color:var(--form-label);
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  margin-bottom:10px;
+  display:block;
+}
+.lead-form .contact-method-options{
+  display:flex;flex-wrap:wrap;gap:12px;
+}
+.lead-form .contact-method-options label{
+  display:flex;align-items:center;gap:8px;
+  font-size:0.9rem;
+  font-weight:600;
+  text-transform:none;
+  letter-spacing:0;
+  color:var(--form-label);
+  margin:0;
+  cursor:pointer;
+}
+.lead-form input[type="checkbox"]{
+  width:20px;height:20px;
+  accent-color:var(--kailash-green);
+  cursor:pointer;
+}
+.lead-form-submit{
+  margin-top:8px;
+  padding:14px 20px;
+  border-radius:var(--radius-sm);
+  border:none;
+  background:linear-gradient(135deg,var(--kailash-green),#3a7a62);
+  color:#fff;
+  font-family:inherit;
+  font-size:0.9rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform 0.15s ease;
+}
+.lead-form-submit:active{transform:scale(0.98)}
+</style>
+</head>
+<body>
+
+<div class="card-wrapper" id="card">
+
+  <header class="hero">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode" title="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <div class="hero-content">
+      <div class="photo-ring" id="photoRing" role="button" tabindex="0" aria-label="View full photo">
+        <img src="goddess-photo.png" alt="Goddess R Itopia Archer — Professional Headshot" width="180" height="180" loading="eager">
+        <span class="photo-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+      </div>
+      <h1 class="hero-name">Goddess R Itopia Archer</h1>
+      <div class="hero-titles">
+        <span>Founder & President</span>
+        <span>Managing Director</span>
+        <span>Academic Coordinator</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="quick-actions">
+    <a href="tel:+13059429407" class="qa-btn call" aria-label="Call">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call
+    </a>
+    <a href="mailto:goddessitopia@mountkailashslu.com" class="qa-btn email" aria-label="Email">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      Email
+    </a>
+    <a href="https://wa.me/13059429407" target="_blank" rel="noopener" class="qa-btn whatsapp" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <button class="qa-btn share" onclick="shareCard()" aria-label="Share">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      Share
+    </button>
+  </div>
+
+  <section class="bio-section">
+    <p class="bio-text">Goddess R. Itopia Archer is a Sovereign Matriarch — a visionary leader devoted to community transformation, sacred feminine empowerment, and generational legacy-building.</p>
+    <p class="bio-text">As Founder of The Ubuntu Movement, Managing Director of Mount Kailash Rejuvenation Centre, and Academic Coordinator of Mount Kailash Herbal School of Esoteric Knowledge, she architects spaces where wellness, education, culture, and economic empowerment converge — bridging ancient wisdom with modern strategy to guide youth, women, and families into self-mastery and collective elevation.</p>
+    <p class="bio-text"><span class="bio-highlight">She does not simply lead initiatives — she cultivates ecosystems.</span></p>
+  </section>
+
+  <div class="section" style="padding-top:32px">
+    <p class="section-label">Roles & Organizations</p>
+    <div class="role-card ubuntu">
+      <img src="ubuntu-movement-logo.png" alt="The Ubuntu Movement" class="role-card__logo">
+      <div class="role-badge">Community</div>
+      <h2 class="role-title">Founder & President</h2>
+      <p class="role-org">The Ubuntu Movement</p>
+      <p class="role-tagline">"I am because we are" — The African philosophy of interconnectedness.</p>
+      <a href="mailto:goddessitopia@theubuntumovement.com" class="role-email">goddessitopia@theubuntumovement.com</a>
+    </div>
+    <div class="role-card kailash">
+      <img src="mount-kailash-logo.png" alt="Mount Kailash Rejuvenation Centre" class="role-card__logo">
+      <div class="role-badge">Commerce</div>
+      <h2 class="role-title">Managing Director</h2>
+      <p class="role-org">Mount Kailash Rejuvenation Centre</p>
+      <p class="role-tagline">"Nature's answer for optimum health and well being"</p>
+      <p class="role-est">Established 1977</p>
+    </div>
+    <div class="role-card kailash">
+      <img src="mount-kailash-logo.png" alt="Mount Kailash Herbal School" class="role-card__logo">
+      <div class="role-badge">Education</div>
+      <h2 class="role-title">Academic Coordinator</h2>
+      <p class="role-org">Mount Kailash Herbal School of Esoteric Knowledge</p>
+      <p class="role-tagline">Bridging ancient wisdom with modern herbal medicine training</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-label">Contact</p>
+    <div class="contact-list">
+      <a href="tel:+13059429407" class="contact-item">
+        <div class="contact-icon phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div class="contact-info"><div class="contact-label">Phone (US)</div><div class="contact-value">+1 (305) 942-9407</div></div>
+      </a>
+      <a href="tel:+17582855195" class="contact-item">
+        <div class="contact-icon phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div class="contact-info"><div class="contact-label">Phone (St Lucia)</div><div class="contact-value">+1 (758) 285-5195</div></div>
+      </a>
+      <a href="mailto:goddessitopia@theubuntumovement.com" class="contact-item">
+        <div class="contact-icon email-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+        <div class="contact-info"><div class="contact-label">Email (The Ubuntu Movement)</div><div class="contact-value">goddessitopia@theubuntumovement.com</div></div>
+      </a>
+      <a href="mailto:goddessitopia@mountkailashslu.com" class="contact-item">
+        <div class="contact-icon email-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+        <div class="contact-info"><div class="contact-label">Email (Mount Kailash)</div><div class="contact-value">goddessitopia@mountkailashslu.com</div></div>
+      </a>
+      <a href="https://mountkailashslu.com" target="_blank" rel="noopener" class="contact-item">
+        <div class="contact-icon web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="contact-info"><div class="contact-label">Website</div><div class="contact-value">mountkailashslu.com</div></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="cta-group">
+    <button class="cta-btn cta-save" onclick="saveContact()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Save to Contacts
+    </button>
+    <div class="cta-row">
+      <button class="cta-btn cta-share" onclick="shareCard()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Share Card
+      </button>
+      <a href="https://wa.me/13059429407?text=Hello%20Goddess%2C%20I%20got%20your%20digital%20card." class="cta-btn cta-whatsapp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="qr-section">
+    <p class="section-label">Scan to share this card</p>
+    <div class="qr-container" id="qrContainer" role="button" tabindex="0" aria-label="Click to enlarge QR code">
+      <div class="qr-canvas-wrap">
+        <div class="qr-canvas" id="qrCode"></div>
+        <div class="qr-zoom-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+      </div>
+      <p class="qr-hint">Click to enlarge for easy scanning</p>
+    </div>
+  </div>
+
+  <section class="lead-form-section">
+    <p class="section-label">Get in touch</p>
+    <form class="lead-form" id="leadForm">
+      <div>
+        <label for="leadName">Name</label>
+        <input type="text" id="leadName" name="name" placeholder="Your name" required>
+      </div>
+      <div>
+        <label for="leadOrg">Organization</label>
+        <input type="text" id="leadOrg" name="organization" placeholder="Your organization">
+      </div>
+      <div>
+        <label for="leadPrimaryPhone">Primary number</label>
+        <input type="tel" id="leadPrimaryPhone" name="primary_phone" placeholder="+1 (000) 000-0000">
+      </div>
+      <div>
+        <label for="leadSecondaryPhone">Secondary contact number</label>
+        <input type="tel" id="leadSecondaryPhone" name="secondary_phone" placeholder="+1 (000) 000-0000">
+      </div>
+      <div>
+        <label for="leadEmail">Email</label>
+        <input type="email" id="leadEmail" name="email" placeholder="you@example.com" required>
+      </div>
+      <div>
+        <span class="contact-method-label">Best way to reach you</span>
+        <div class="contact-method-options">
+          <label><input type="checkbox" name="contactMethod" value="call"> Call</label>
+          <label><input type="checkbox" name="contactMethod" value="sms"> SMS</label>
+          <label><input type="checkbox" name="contactMethod" value="email"> Email</label>
+        </div>
+      </div>
+      <div>
+        <span class="contact-method-label">Best time to reach you</span>
+        <div class="contact-method-options">
+          <label><input type="checkbox" name="bestTime" value="morning"> Morning</label>
+          <label><input type="checkbox" name="bestTime" value="afternoon"> Afternoon</label>
+          <label><input type="checkbox" name="bestTime" value="evening"> Evening</label>
+        </div>
+      </div>
+      <button type="submit" class="lead-form-submit">Send my details</button>
+    </form>
+  </section>
+
+  <footer class="card-footer">
+    <div class="footer-divider"></div>
+    <p class="footer-text">
+      The Ubuntu Movement &bull; <a href="https://mountkailashslu.com" target="_blank" rel="noopener">Mount Kailash Rejuvenation Centre</a>
+    </p>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="lightbox-overlay" id="lightbox">
+  <button class="lightbox-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  <img src="goddess-photo.png" alt="Goddess R Itopia Archer">
+  <span class="lightbox-name">Goddess R Itopia Archer</span>
+</div>
+
+<div class="qr-lightbox-overlay" id="qrLightbox">
+  <button class="qr-lightbox-close" id="qrLightboxClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  <div class="qr-lightbox-inner" id="qrLightboxInner"></div>
+</div>
+
+<div class="pin-overlay" id="pinOverlay">
+  <div class="pin-modal">
+    <h3 class="pin-title">Analytics Locked</h3>
+    <p class="pin-subtitle">Enter 4-digit PIN</p>
+    <div class="pin-dots">
+      <div class="pin-dot" id="pinDot0"></div>
+      <div class="pin-dot" id="pinDot1"></div>
+      <div class="pin-dot" id="pinDot2"></div>
+      <div class="pin-dot" id="pinDot3"></div>
+    </div>
+    <div class="pin-keypad" id="pinKeypad"></div>
+    <button class="pin-cancel" id="pinCancel">Cancel</button>
+  </div>
+</div>
+
+<button class="analytics-trigger" id="analyticsTrigger" aria-label="View Analytics">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+</button>
+
+<div class="analytics-overlay" id="analyticsOverlay"></div>
+<div class="analytics-panel" id="analyticsPanel">
+  <div class="analytics-handle"></div>
+  <div class="analytics-header">
+    <h2>Card Analytics</h2>
+    <button class="analytics-close" id="analyticsClose" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  <div class="analytics-body">
+    <div class="period-tabs">
+      <button class="period-tab active" data-period="all">All Time</button>
+      <button class="period-tab" data-period="30">30 Days</button>
+      <button class="period-tab" data-period="7">7 Days</button>
+      <button class="period-tab" data-period="1">Today</button>
+    </div>
+    <div class="stat-grid" id="statGrid">
+      <div class="stat-card highlight"><div class="stat-number" id="statViews">0</div><div class="stat-label">Total Views</div></div>
+      <div class="stat-card"><div class="stat-number" id="statUnique">0</div><div class="stat-label">Unique Visitors</div></div>
+      <div class="stat-card"><div class="stat-number" id="statActions">0</div><div class="stat-label">Total Actions</div></div>
+      <div class="stat-card"><div class="stat-number" id="statEngagement">0%</div><div class="stat-label">Engagement Rate</div></div>
+    </div>
+    <div class="stat-breakdown">
+      <p class="stat-breakdown-title">Engagement breakdown</p>
+      <div class="breakdown-row"><span class="breakdown-label"><span class="breakdown-dot" style="background:#2D5A4A"></span>Phone (US)</span><span class="breakdown-value" id="statCallUS">0</span></div>
+      <div class="breakdown-row"><span class="breakdown-label"><span class="breakdown-dot" style="background:#3a7a62"></span>Phone (St Lucia)</span><span class="breakdown-value" id="statCallSLU">0</span></div>
+      <div class="breakdown-row"><span class="breakdown-label"><span class="breakdown-dot" style="background:#E67E22"></span>Email (Ubuntu)</span><span class="breakdown-value" id="statEmailUbuntu">0</span></div>
+      <div class="breakdown-row"><span class="breakdown-label"><span class="breakdown-dot" style="background:#d35400"></span>Email (Mount Kailash)</span><span class="breakdown-value" id="statEmailKailash">0</span></div>
+      <div class="breakdown-row"><span class="breakdown-label"><span class="breakdown-dot" style="background:#25D366"></span>WhatsApp</span><span class="breakdown-value" id="statWhatsApp">0</span></div>
+      <div class="breakdown-row"><span class="breakdown-label"><span class="breakdown-dot" style="background:#6C5CE7"></span>Share card</span><span class="breakdown-value" id="statShare">0</span></div>
+      <div class="breakdown-row"><span class="breakdown-label"><span class="breakdown-dot" style="background:#C8A84E"></span>Save to contacts</span><span class="breakdown-value" id="statSave">0</span></div>
+      <div class="breakdown-row"><span class="breakdown-label"><span class="breakdown-dot" style="background:#8e44ad"></span>Website click</span><span class="breakdown-value" id="statWebsite">0</span></div>
+      <div class="breakdown-row"><span class="breakdown-label"><span class="breakdown-dot" style="background:#1a1a2e"></span>Photo enlarged</span><span class="breakdown-value" id="statPhoto">0</span></div>
+    </div>
+    <div class="stat-breakdown">
+      <p class="stat-breakdown-title">Session info</p>
+      <div class="breakdown-row"><span class="breakdown-label"><span class="breakdown-dot" style="background:#555"></span>Avg. time on card</span><span class="breakdown-value" id="statAvgTime">—</span></div>
+      <div class="breakdown-row"><span class="breakdown-label"><span class="breakdown-dot" style="background:#555"></span>Last visit</span><span class="breakdown-value" id="statLastVisit">—</span></div>
+      <div class="breakdown-row"><span class="breakdown-label"><span class="breakdown-dot" style="background:#555"></span>First tracked</span><span class="breakdown-value" id="statFirstVisit">—</span></div>
+    </div>
+    <button class="analytics-reset" id="analyticsReset">Reset all analytics</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+  var CARD_URL = window.location.href;
+  var STORAGE_KEY = 'gra_card_analytics';
+  var THEME_KEY = 'gra_card_theme';
+  var PIN = '1234';
+  var pinEntry = '';
+  var pinAuthed = false;
+
+  function getTheme(){ try{ return localStorage.getItem(THEME_KEY) || 'dark'; }catch(e){ return 'dark'; }}
+  function setTheme(t){ try{ localStorage.setItem(THEME_KEY, t); }catch(e){} document.body.setAttribute('data-theme', t); }
+  (function initTheme(){ setTheme(getTheme()); })();
+  document.getElementById('themeToggle').addEventListener('click', function(){
+    var next = document.body.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    setTheme(next);
+  });
+
+  function getAnalytics(){
+    try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {events:[],sessions:[],created:Date.now()}; }
+    catch(e){ return {events:[],sessions:[],created:Date.now()}; }
+  }
+  function saveAnalytics(d){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }catch(e){} }
+  function todayStr(){ return new Date().toISOString().slice(0,10); }
+  function logEvent(action,meta){
+    var d = getAnalytics();
+    d.events.push({action:action,meta:meta||null,ts:Date.now(),date:todayStr()});
+    saveAnalytics(d);
+  }
+  function logSession(){
+    var d = getAnalytics();
+    var vid = localStorage.getItem('gra_vid') || ('v_'+Math.random().toString(36).slice(2,10)+Date.now().toString(36));
+    try{ localStorage.setItem('gra_vid', vid); }catch(e){}
+    d.sessions.push({ts:Date.now(),date:todayStr(),vid:vid});
+    saveAnalytics(d);
+  }
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function(){ t.classList.remove('show'); }, 2800);
+  }
+
+  document.getElementById('photoRing').addEventListener('click', function(){ logEvent('photo_view'); document.getElementById('lightbox').classList.add('open'); document.body.style.overflow='hidden'; });
+  document.getElementById('photoRing').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); logEvent('photo_view'); document.getElementById('lightbox').classList.add('open'); document.body.style.overflow='hidden'; }});
+  document.getElementById('lightbox').addEventListener('click', function(e){ if(e.target===this||e.target.closest('.lightbox-close')){ this.classList.remove('open'); document.body.style.overflow=''; }});
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'&&document.getElementById('lightbox').classList.contains('open')){ document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow=''; }});
+
+  function openQRLightbox(){
+    var qrEl = document.getElementById('qrCode');
+    var inner = document.getElementById('qrLightboxInner');
+    if(qrEl && qrEl.innerHTML){
+      inner.innerHTML = qrEl.innerHTML;
+      var svg = inner.querySelector('svg');
+      if(svg){ svg.setAttribute('width','280'); svg.setAttribute('height','280'); }
+    }
+    document.getElementById('qrLightbox').classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+  function closeQRLightbox(){ document.getElementById('qrLightbox').classList.remove('open'); document.body.style.overflow=''; }
+  document.getElementById('qrContainer').addEventListener('click', openQRLightbox);
+  document.getElementById('qrContainer').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openQRLightbox(); }});
+  document.getElementById('qrLightboxClose').addEventListener('click', closeQRLightbox);
+  document.getElementById('qrLightbox').addEventListener('click', function(e){ if(e.target===this) closeQRLightbox(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'&&document.getElementById('qrLightbox').classList.contains('open')){ closeQRLightbox(); }});
+
+  var sessionStart = Date.now();
+  window.addEventListener('beforeunload', function(){ var dur = Math.round((Date.now()-sessionStart)/1000); if(dur>1) logEvent('session_duration', dur); });
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden'){ var dur = Math.round((Date.now()-sessionStart)/1000); if(dur>1) logEvent('session_duration', dur); }});
+
+  function filterByPeriod(items, period){
+    if(period==='all') return items;
+    var days = parseInt(period,10);
+    var cutoff = Date.now() - days*86400000;
+    return items.filter(function(item){ return item.ts>=cutoff; });
+  }
+  function countEvents(events, action){ return events.filter(function(e){ return e.action===action; }).length; }
+  function formatDuration(sec){
+    if(sec<60) return sec+'s';
+    var m = Math.floor(sec/60); var s = sec%60;
+    return m+'m '+s+'s';
+  }
+  function formatDate(ts){
+    var d = new Date(ts);
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return months[d.getMonth()]+' '+d.getDate()+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  }
+
+  var currentPeriod = 'all';
+  function renderAnalytics(period){
+    var d = getAnalytics();
+    var sessions = filterByPeriod(d.sessions, period);
+    var events = filterByPeriod(d.events, period);
+    var uniq = new Set(sessions.map(function(s){ return s.vid; }));
+    var actionsTotal = events.filter(function(e){ return e.action!=='session_duration'; }).length;
+
+    document.getElementById('statViews').textContent = sessions.length;
+    document.getElementById('statUnique').textContent = uniq.size;
+    document.getElementById('statActions').textContent = actionsTotal;
+    var rate = sessions.length ? Math.round((actionsTotal/sessions.length)*100) : 0;
+    document.getElementById('statEngagement').textContent = rate+'%';
+
+    document.getElementById('statCallUS').textContent = countEvents(events,'call_us');
+    document.getElementById('statCallSLU').textContent = countEvents(events,'call_slu');
+    document.getElementById('statEmailUbuntu').textContent = countEvents(events,'email_ubuntu');
+    document.getElementById('statEmailKailash').textContent = countEvents(events,'email_kailash');
+    document.getElementById('statWhatsApp').textContent = countEvents(events,'whatsapp');
+    document.getElementById('statShare').textContent = countEvents(events,'share');
+    document.getElementById('statSave').textContent = countEvents(events,'save_contact');
+    document.getElementById('statWebsite').textContent = countEvents(events,'website');
+    document.getElementById('statPhoto').textContent = countEvents(events,'photo_view');
+
+    var durationEvents = d.events.filter(function(e){ return e.action==='session_duration'; });
+    if(durationEvents.length>0){
+      var totalSec = durationEvents.reduce(function(sum,e){ return sum+(e.meta||0); },0);
+      document.getElementById('statAvgTime').textContent = formatDuration(Math.round(totalSec/durationEvents.length));
+    } else document.getElementById('statAvgTime').textContent = '—';
+
+    if(d.sessions.length>0){
+      document.getElementById('statLastVisit').textContent = formatDate(d.sessions[d.sessions.length-1].ts);
+      document.getElementById('statFirstVisit').textContent = formatDate(d.sessions[0].ts);
+    } else {
+      document.getElementById('statLastVisit').textContent = '—';
+      document.getElementById('statFirstVisit').textContent = '—';
+    }
+  }
+
+  function openAnalytics(){
+    renderAnalytics(currentPeriod);
+    document.getElementById('analyticsOverlay').classList.add('open');
+    document.getElementById('analyticsPanel').classList.add('open');
+  }
+  function closeAnalytics(){
+    document.getElementById('analyticsPanel').classList.remove('open');
+    document.getElementById('analyticsOverlay').classList.remove('open');
+  }
+  function requestAnalytics(){
+    if(pinAuthed){ openAnalytics(); return; }
+    document.getElementById('pinOverlay').classList.add('open');
+  }
+  function hidePin(){ document.getElementById('pinOverlay').classList.remove('open'); pinEntry=''; updatePinDots(); }
+  function updatePinDots(){
+    for(var i=0;i<4;i++){
+      var dot = document.getElementById('pinDot'+i);
+      dot.classList.remove('filled','error');
+      if(i<pinEntry.length) dot.classList.add('filled');
+    }
+  }
+  function handlePinKey(key){
+    if(key==='back'){ pinEntry = pinEntry.slice(0,-1); updatePinDots(); return; }
+    if(pinEntry.length>=4) return;
+    pinEntry += key;
+    updatePinDots();
+    if(pinEntry.length===4){
+      setTimeout(function(){
+        if(pinEntry===PIN){ pinAuthed=true; hidePin(); openAnalytics(); }
+        else{ pinEntry=''; document.querySelectorAll('.pin-dot').forEach(function(d){ d.classList.add('error'); }); setTimeout(updatePinDots, 400); }
+      }, 200);
+    }
+  }
+  document.getElementById('analyticsTrigger').addEventListener('click', requestAnalytics);
+  document.getElementById('analyticsOverlay').addEventListener('click', function(e){ if(e.target===this) closeAnalytics(); });
+  document.getElementById('analyticsClose').addEventListener('click', closeAnalytics);
+  document.getElementById('pinCancel').addEventListener('click', hidePin);
+  document.getElementById('pinOverlay').addEventListener('click', function(e){ if(e.target===this) hidePin(); });
+  document.querySelectorAll('.period-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.period-tab').forEach(function(t){ t.classList.remove('active'); });
+      this.classList.add('active');
+      currentPeriod = this.getAttribute('data-period');
+      renderAnalytics(currentPeriod);
+    });
+  });
+  document.getElementById('analyticsReset').addEventListener('click', function(){
+    if(confirm('Clear all analytics? This cannot be undone.')){ localStorage.removeItem(STORAGE_KEY); showToast('Analytics cleared'); closeAnalytics(); }
+  });
+  setTimeout(function(){ document.getElementById('analyticsTrigger').classList.add('visible'); }, 2000);
+
+  var kp = document.getElementById('pinKeypad');
+  var keys = [1,2,3,4,5,6,7,8,9,'',0,'back'];
+  var html = '';
+  keys.forEach(function(k){
+    if(k===''){ html += '<button class="pin-key empty" type="button"></button>'; return; }
+    if(k==='back'){ html += '<button class="pin-key" type="button" data-key="back" aria-label="Delete">⌫</button>'; return; }
+    html += '<button class="pin-key" type="button" data-key="'+k+'">'+k+'</button>';
+  });
+  kp.innerHTML = html;
+  document.querySelectorAll('.pin-key[data-key]').forEach(function(btn){ btn.addEventListener('click', function(){ handlePinKey(this.getAttribute('data-key')); }); });
+  document.addEventListener('keydown', function(e){
+    if(!document.getElementById('pinOverlay').classList.contains('open')) return;
+    if(e.key==='Escape') hidePin();
+    if(e.key==='Backspace'){ e.preventDefault(); handlePinKey('back'); }
+    if(/^[0-9]$/.test(e.key)) handlePinKey(e.key);
+  });
+
+  window.saveContact = function(){
+    logEvent('save_contact');
+    var v = ['BEGIN:VCARD','VERSION:3.0','N:Archer;Goddess R Itopia;;;','FN:Goddess R Itopia Archer','ORG:Mount Kailash Rejuvenation Centre;The Ubuntu Movement','TITLE:Managing Director / Academic Coordinator / Founder & President','TEL;TYPE=CELL:+13059429407','TEL;TYPE=CELL:+17582855195','EMAIL;TYPE=INTERNET:goddessitopia@theubuntumovement.com','EMAIL;TYPE=INTERNET:goddessitopia@mountkailashslu.com','URL:https://mountkailashslu.com','ADR;TYPE=WORK:;;Marc, Bexon;Castries;;LC;St Lucia','END:VCARD'].join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([v], {type:'text/vcard;charset=utf-8'}));
+    a.download = 'Goddess_R_Itopia_Archer.vcf';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('Contact file downloading...');
+  };
+  window.shareCard = async function(){
+    logEvent('share');
+    var shareData = { title: 'Goddess R Itopia Archer — Digital Business Card', text: 'Connect with Goddess R Itopia Archer.', url: CARD_URL };
+    if(navigator.share){ try{ await navigator.share(shareData); }catch(e){ if(e.name!=='AbortError'){ navigator.clipboard.writeText(CARD_URL).then(function(){ showToast('Link copied!'); }); }} }
+    else{ navigator.clipboard.writeText(CARD_URL).then(function(){ showToast('Link copied!'); }); }
+  };
+
+  function generateQR(){
+    try{
+      var qr = qrcode(0,'M');
+      qr.addData(CARD_URL);
+      qr.make();
+      var el = document.getElementById('qrCode');
+      var n = qr.getModuleCount();
+      var size = 144;
+      var cell = size/n;
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'"><rect width="'+size+'" height="'+size+'" fill="#fff"/>';
+      for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(qr.isDark(r,c)){ var x=c*cell,y=r*cell; svg += '<rect x="'+x+'" y="'+y+'" width="'+cell+'" height="'+cell+'" fill="#1a1a2e"/>'; }
+      svg += '</svg>';
+      el.innerHTML = svg;
+    }catch(e){}
+  }
+
+  document.querySelectorAll('a[href="tel:+13059429407"]').forEach(function(a){ a.addEventListener('click', function(){ logEvent('call_us'); }); });
+  document.querySelectorAll('a[href="tel:+17582855195"]').forEach(function(a){ a.addEventListener('click', function(){ logEvent('call_slu'); }); });
+  document.querySelectorAll('a[href="mailto:goddessitopia@theubuntumovement.com"]').forEach(function(a){ a.addEventListener('click', function(){ logEvent('email_ubuntu'); }); });
+  document.querySelectorAll('a[href="mailto:goddessitopia@mountkailashslu.com"]').forEach(function(a){ a.addEventListener('click', function(){ logEvent('email_kailash'); }); });
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){ a.addEventListener('click', function(){ logEvent('whatsapp'); }); });
+  document.querySelectorAll('a[href="https://mountkailashslu.com"]').forEach(function(a){ a.addEventListener('click', function(){ logEvent('website'); }); });
+
+  document.getElementById('leadForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var form = e.target;
+    var name = document.getElementById('leadName').value.trim();
+    var org = document.getElementById('leadOrg').value.trim();
+    var primaryPhone = document.getElementById('leadPrimaryPhone').value.trim();
+    var secondaryPhone = document.getElementById('leadSecondaryPhone').value.trim();
+    var email = document.getElementById('leadEmail').value.trim();
+    var methods = [];
+    document.querySelectorAll('input[name="contactMethod"]:checked').forEach(function(cb){ methods.push(cb.value.toUpperCase()); });
+    var times = [];
+    document.querySelectorAll('input[name="bestTime"]:checked').forEach(function(cb){ times.push(cb.value.charAt(0).toUpperCase() + cb.value.slice(1)); });
+    var body = [
+      '────────────────────────────────────',
+      '  NEW LEAD — Digital Business Card',
+      '────────────────────────────────────',
+      '',
+      '  Name',
+      '  ' + (name || '—'),
+      '',
+      '  Organization',
+      '  ' + (org || '—'),
+      '',
+      '  Primary number',
+      '  ' + (primaryPhone || '—'),
+      '',
+      '  Secondary contact number',
+      '  ' + (secondaryPhone || '—'),
+      '',
+      '  Email',
+      '  ' + (email || '—'),
+      '',
+      '  Best way to reach them',
+      '  ' + (methods.length ? methods.join(', ') : '—'),
+      '',
+      '  Best time to reach them',
+      '  ' + (times.length ? times.join(', ') : '—'),
+      '',
+      '────────────────────────────────────',
+      'Submitted: ' + new Date().toLocaleString()
+    ].join('\n');
+    var mailto = 'mailto:Nilegoddess11@gmail.com?subject=Card%20lead%3A%20' + encodeURIComponent(name || 'New lead') + '&body=' + encodeURIComponent(body);
+    window.location.href = mailto;
+    showToast('Your email client will open — hit send to submit.');
+  });
+
+  generateQR();
+  logSession();
+})();
+</script>
+</body>
+</html>

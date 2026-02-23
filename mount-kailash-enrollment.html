@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enroll in Herbal Physician Course | Mount Kailash School</title>
+    <meta
+      name="description"
+      content="Secure your spot in the Level 1 Herbal Physician Certification. Flexible payment plans. Cohort starts March 2026."
+    />
+    <link rel="stylesheet" href="./mount-kailash-styles.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    
+    <!-- Google Sign-In API -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="enrollment-page">
+    <!-- Minimal Header with Navigation -->
+    <header class="enrollment-header">
+        <div class="enrollment-header-content">
+            <a href="index.html" class="enrollment-logo-link">
+                <img src="assets/images/logos/mount-kailash-logo-new.png" alt="Mount Kailash School" class="enrollment-logo-img">
+                <span class="enrollment-logo-text">MOUNT KAILASH SCHOOL</span>
+            </a>
+            <div class="enrollment-support">
+                <div class="auth-buttons-enrollment" id="authButtonsEnrollment">
+                    <button class="btn-auth btn-login" onclick="openLoginModal()">Login</button>
+                    <button class="btn-auth btn-register" onclick="openRegisterModal()">Register</button>
+                </div>
+                <div class="user-menu-enrollment" id="userMenuEnrollment" style="display: none;">
+                    <div class="user-avatar-enrollment" onclick="toggleUserDropdown()">
+                        <img src="" alt="User" id="userAvatarEnrollment" class="avatar-img">
+                        <span id="userNameEnrollment">User</span>
+                    </div>
+                </div>
+                <button id="themeToggleEnrollment" class="theme-toggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <span class="secure-badge">🔒 Secure Checkout</span>
+                <span class="support-link">Questions? <a href="https://wa.me/17588675355" target="_blank">Chat on WhatsApp</a></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Enrollment Section -->
+    <section class="enrollment-main">
+        <div class="enrollment-container">
+            <!-- Left Column: Course Details -->
+            <div class="enrollment-left">
+                <h1 class="enrollment-title">Herbal Physician Course</h1>
+                <p class="enrollment-subtitle">Level 1 Certification</p>
+
+                <!-- Course Image Placeholder -->
+                <div class="course-image-placeholder">
+                    <p>[Course Card Image: St. Lucia botanical gardens with herbs]</p>
+                </div>
+
+                <!-- What's Included -->
+                <div class="enrollment-included">
+                    <h3 class="included-heading">What's Included</h3>
+                    <ul class="included-list">
+                        <li>✅ 40+ hours of live instruction</li>
+                        <li>✅ 200+ hours of recorded content</li>
+                        <li>✅ Private student community access</li>
+                        <li>✅ 1-on-1 mentorship opportunities</li>
+                        <li>✅ Hands-on training in St. Lucia</li>
+                        <li>✅ All course materials and herb samples</li>
+                        <li>✅ Level 1 Herbal Physician Certificate</li>
+                        <li>✅ Alumni network access for life</li>
+                    </ul>
+                </div>
+
+                <!-- Course Details -->
+                <div class="enrollment-details">
+                    <div class="detail-item">
+                        <span class="detail-icon">📅</span>
+                        <span class="detail-text">Starts: March 1, 2026</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">⏱️</span>
+                        <span class="detail-text">Duration: 10 months</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">🎓</span>
+                        <span class="detail-text">Certificate included</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">♾️</span>
+                        <span class="detail-text">Lifetime access</span>
+                    </div>
+                </div>
+
+                <!-- Trust & Security -->
+                <div class="enrollment-trust">
+                    <p class="trust-heading">Trusted by 2,500+ practitioners worldwide</p>
+                    <div class="trust-badges">
+                        <span>🔒 SSL Secure</span>
+                        <span>💳 PCI Compliant</span>
+                    </div>
+                    <p class="trust-note">Your information is encrypted and secure</p>
+                </div>
+            </div>
+
+            <!-- Right Column: Order Summary (Sticky) -->
+            <div class="enrollment-right">
+                <div class="order-summary" id="orderSummary">
+                    <h2 class="summary-title">ORDER SUMMARY</h2>
+                    
+                    <div class="summary-pricing">
+                        <div class="price-row">
+                            <span>Full Tuition:</span>
+                            <span>$8,300</span>
+                        </div>
+                        <div class="price-row discount-row">
+                            <span>Discount:</span>
+                            <span id="discountAmount">-$900</span>
+                        </div>
+                        <div class="price-divider"></div>
+                        <div class="price-row total-row">
+                            <span>Total:</span>
+                            <span id="totalAmount">$7,400</span>
+                        </div>
+                    </div>
+
+                    <!-- Payment Options -->
+                    <div class="payment-options">
+                        <h3 class="payment-heading">Choose Your Payment Plan</h3>
+                        
+                        <!-- Option 1: Pay in Full -->
+                        <div class="payment-option selected" data-plan="full">
+                            <div class="option-header">
+                                <input type="radio" name="payment" id="payment-full" checked />
+                                <label for="payment-full">
+                                    <span class="option-name">PAY IN FULL</span>
+                                    <span class="option-badge">Best Value</span>
+                                </label>
+                            </div>
+                            <div class="option-pricing">
+                                <span class="original-price">$8,300</span>
+                                <span class="sale-price">$7,400</span>
+                            </div>
+                            <p class="option-savings">💰 SAVE $900</p>
+                        </div>
+
+                        <!-- Option 2: 2 Payments -->
+                        <div class="payment-option" data-plan="two">
+                            <div class="option-header">
+                                <input type="radio" name="payment" id="payment-two" />
+                                <label for="payment-two">
+                                    <span class="option-name">2 PAYMENTS</span>
+                                </label>
+                            </div>
+                            <div class="option-pricing">
+                                <span class="original-price">$4,150 each</span>
+                                <span class="sale-price">$4,000 each</span>
+                            </div>
+                            <p class="option-savings">💰 SAVE $300</p>
+                        </div>
+
+                        <!-- Option 3: 3 Payments -->
+                        <div class="payment-option" data-plan="three">
+                            <div class="option-header">
+                                <input type="radio" name="payment" id="payment-three" />
+                                <label for="payment-three">
+                                    <span class="option-name">3 PAYMENTS</span>
+                                </label>
+                            </div>
+                            <div class="option-pricing">
+                                <span class="sale-price">$2,766.67</span>
+                                <span class="per-payment">per payment</span>
+                            </div>
+                        </div>
+
+                        <!-- Option 4: 4 Payments -->
+                        <div class="payment-option" data-plan="four">
+                            <div class="option-header">
+                                <input type="radio" name="payment" id="payment-four" />
+                                <label for="payment-four">
+                                    <span class="option-name">4 PAYMENTS</span>
+                                    <span class="option-badge-alt">Most Flexible</span>
+                                </label>
+                            </div>
+                            <div class="option-pricing">
+                                <span class="sale-price">$2,075</span>
+                                <span class="per-payment">per payment</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Complete Enrollment Button -->
+                    <button class="btn btn-enroll" id="enrollButton">COMPLETE ENROLLMENT</button>
+                    
+                    <p class="enrollment-note">By enrolling, you agree to our <a href="#">Terms of Service</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="enrollment-footer">
+        <div class="enrollment-footer-content">
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+            <a href="mailto:support@mountkailashslu.com">support@mountkailashslu.com</a>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Widget -->
+    <a href="https://wa.me/17588675355?text=Hello!%20I'm%20interested%20in%20the%20Herbal%20Physician%20Certification%20program" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       class="whatsapp-widget"
+       aria-label="Contact us on WhatsApp">
+        <svg viewBox="0 0 32 32" class="whatsapp-icon">
+            <path fill="currentColor" d="M16 0C7.164 0 0 7.164 0 16c0 2.825.738 5.482 2.029 7.788L.23 30.23l6.617-1.738A15.885 15.885 0 0 0 16 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm0 29.333c-2.547 0-4.96-.713-7-1.954l-.503-.29-5.21 1.367 1.39-5.08-.319-.522A13.238 13.238 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333z"/>
+            <path fill="currentColor" d="M23.566 19.566c-.352-.176-2.08-1.026-2.402-1.144-.32-.117-.554-.176-.787.176-.234.352-.906 1.144-1.11 1.378-.205.234-.41.264-.762.088-.352-.176-1.487-.548-2.831-1.747-1.047-.933-1.754-2.085-1.959-2.437-.205-.352-.022-.542.154-.717.158-.157.352-.41.527-.615.176-.205.234-.352.352-.586.117-.234.059-.44-.03-.615-.087-.176-.787-1.897-1.078-2.599-.283-.683-.57-.59-.787-.601-.205-.01-.44-.013-.674-.013-.234 0-.615.088-.937.44-.322.352-1.23 1.202-1.23 2.932s1.26 3.401 1.435 3.635c.176.234 2.48 3.786 6.005 5.31.84.363 1.496.58 2.006.742.843.268 1.61.23 2.216.14.676-.101 2.08-.851 2.373-1.673.293-.821.293-1.526.205-1.673-.088-.146-.322-.234-.674-.41z"/>
+        </svg>
+        <span class="whatsapp-text">Chat with us</span>
+    </a>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <span class="auth-modal-close" onclick="closeLoginModal()">&times;</span>
+            <h2 class="auth-modal-title">Welcome Back</h2>
+            <p class="auth-modal-subtitle">Login to access your account</p>
+            
+            <div class="google-signin-container">
+                <div id="g_id_onload"
+                     data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+                     data-callback="handleCredentialResponse"
+                     data-auto_prompt="false">
+                </div>
+                <div class="g_id_signin"
+                     data-type="standard"
+                     data-size="large"
+                     data-theme="outline"
+                     data-text="sign_in_with"
+                     data-shape="rectangular"
+                     data-logo_alignment="left"
+                     data-width="320">
+                </div>
+            </div>
+            
+            <div class="auth-divider">
+                <span>or</span>
+            </div>
+            
+            <form class="auth-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" name="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" required placeholder="Enter your password">
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="remember"> Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn-submit">Login</button>
+            </form>
+            
+            <p class="auth-switch">
+                Don't have an account? <a href="#" onclick="switchToRegister(event)">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <span class="auth-modal-close" onclick="closeRegisterModal()">&times;</span>
+            <h2 class="auth-modal-title">Create Your Account</h2>
+            <p class="auth-modal-subtitle">Start your herbal physician journey today</p>
+            
+            <div class="google-signin-container">
+                <div class="g_id_signin"
+                     data-type="standard"
+                     data-size="large"
+                     data-theme="outline"
+                     data-text="signup_with"
+                     data-shape="rectangular"
+                     data-logo_alignment="left"
+                     data-width="320">
+                </div>
+            </div>
+            
+            <div class="auth-divider">
+                <span>or</span>
+            </div>
+            
+            <form class="auth-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" name="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" name="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" name="password" required placeholder="At least 8 characters">
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirm Password</label>
+                    <input type="password" id="registerConfirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="terms" required> I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn-submit">Create Account</button>
+            </form>
+            
+            <p class="auth-switch">
+                Already have an account? <a href="#" onclick="switchToLogin(event)">Login here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Include main app.js for authentication modals and functions -->
+    <script src="./app.js"></script>
+    <script src="./mount-kailash-enrollment.js"></script>
+</body>
+</html>

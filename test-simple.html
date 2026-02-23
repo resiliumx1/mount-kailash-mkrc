@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mount Kailash - Simple Test</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: Georgia, serif;
+            background-color: #F5F1E8;
+            color: #1A1816;
+            line-height: 1.6;
+        }
+        
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 45% 55%;
+        }
+        
+        .hero-left {
+            background-color: #3D4A2C;
+            color: #F5F1E8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+        }
+        
+        .hero-right {
+            background: linear-gradient(135deg, #3D4A2C 0%, #B8C4B0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+        }
+        
+        h1 {
+            font-size: 64px;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            background-color: #A0522D;
+            color: #F5F1E8;
+            padding: 20px 40px;
+            border: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background-color: #8B4513;
+        }
+        
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+        
+        .section-title {
+            font-size: 48px;
+            margin-bottom: 30px;
+            color: #3D4A2C;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .card {
+            background-color: white;
+            padding: 30px;
+            border-left: 3px solid #C9A227;
+        }
+        
+        .card h3 {
+            color: #3D4A2C;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-left">
+            <div>
+                <div style="font-size: 12px; letter-spacing: 3px; margin-bottom: 40px; color: #C9A227;">
+                    MOUNT KAILASH SCHOOL
+                </div>
+                <h1>Herbal<br>Physician<br>Certification</h1>
+                <button class="btn">Begin Your Journey</button>
+                <p style="margin-top: 20px; font-size: 12px; letter-spacing: 2px; color: #B8C4B0;">
+                    NEXT COHORT: MARCH 2026
+                </p>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div style="text-align: center; color: white;">
+                <p style="font-size: 18px;">🌿</p>
+                <p style="margin-top: 20px; opacity: 0.7;">Hero Video Placeholder</p>
+                <p style="margin-top: 10px; opacity: 0.7; font-size: 14px;">
+                    Hands preparing herbs,<br>
+                    St. Lucia botanical gardens,<br>
+                    Priest Kailash teaching
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content">
+        <h2 class="section-title">The World Needs Healers</h2>
+        <p style="font-size: 20px; color: #3D4A2C; margin-bottom: 40px;">
+            Modern medicine treats symptoms. People are seeking practitioners who understand the whole person—body, mind, and spirit.
+        </p>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Online Foundation</h3>
+                <p>6 months of live instruction and self-paced learning</p>
+            </div>
+            <div class="card">
+                <h3>St. Lucia Immersion</h3>
+                <p>4 months of hands-on training in the Caribbean</p>
+            </div>
+            <div class="card">
+                <h3>Level 1 Certification</h3>
+                <p>Recognized credential to practice globally</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px;">
+            <button class="btn">ENROLL NOW - $7,400</button>
+        </div>
+    </section>
+
+    <div style="background-color: #1A1816; color: #F5F1E8; padding: 40px; text-align: center;">
+        <h2 style="font-size: 48px; margin-bottom: 20px;">This is a simplified test version</h2>
+        <p>If you see this styled correctly with:</p>
+        <ul style="list-style: none; margin: 20px 0;">
+            <li>✅ Olive green left panel</li>
+            <li>✅ Gradient right panel</li>
+            <li>✅ Terracotta (rust) buttons</li>
+            <li>✅ Beige background below</li>
+        </ul>
+        <p style="margin-top: 20px;"><strong>Then your browser works fine!</strong></p>
+        <p style="margin-top: 10px;">The full version at <code style="background: rgba(255,255,255,0.1); padding: 5px 10px;">mount-kailash-index.html</code> should also work.</p>
+    </div>
+
+    <script>
+        console.log('✅ Mount Kailash Test Page Loaded Successfully!');
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('Button works! In the full version, this goes to the enrollment page.');
+            });
+        });
+    </script>
+</body>
+</html>

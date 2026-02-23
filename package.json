@@ -1,0 +1,10 @@
+{
+  "name": "select-start-gaming-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix select-start-gaming",
+    "build": "npm run build --prefix select-start-gaming",
+    "start": "npm run start --prefix select-start-gaming",
+    "install:all": "cd select-start-gaming && npm install"
+  }
+}

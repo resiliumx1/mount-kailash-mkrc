@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <circle cx="100" cy="100" r="90" fill="none" stroke="#1A1816" stroke-width="3"/>
+  <circle cx="100" cy="100" r="80" fill="none" stroke="#1A1816" stroke-width="1"/>
+  <text x="100" y="85" font-family="serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1A1816">
+    GOVERNMENT OF
+  </text>
+  <text x="100" cy="110" font-family="serif" font-size="18" font-weight="700" text-anchor="middle" fill="#1A1816">
+    SAINT LUCIA
+  </text>
+  <path d="M 100 45 L 105 55 L 95 55 Z" fill="#1A1816"/>
+</svg>

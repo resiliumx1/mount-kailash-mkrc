@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    
+    <!-- Enhanced SEO Meta Tags -->
+    <title>Herbal Physician Certification Program | Government-Recognized Training | Mount Kailash School</title>
+    <meta
+      name="description"
+      content="Earn your Herbal Physician certification in 10 months. Government of Saint Lucia recognized. Study with Johns Hopkins Fellows & master healers. Online + hands-on training in St. Lucia. 2,500+ graduates practicing worldwide."
+    />
+    <meta name="keywords" content="herbal medicine certification, herbal physician training, plant medicine course, herbalist certification, holistic healing certification, natural medicine school, St Lucia herbal school, government recognized herbalist program" />
+    
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:title" content="Become a Certified Herbal Physician | Mount Kailash School" />
+    <meta property="og:description" content="Government-recognized 10-month certification program. Learn from Johns Hopkins Fellows and master healers. Join 2,500+ graduates practicing worldwide." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://schools.mountkailashslu.com" />
+    <meta property="og:image" content="https://schools.mountkailashslu.com/og-image.jpg" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Herbal Physician Certification | Mount Kailash School" />
+    <meta name="twitter:description" content="Government-recognized herbal medicine training. 10 months to certification. Study in St. Lucia." />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://schools.mountkailashslu.com" />
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "Herbal Physician Certification - Level 1",
+      "description": "10-month comprehensive herbal medicine certification program combining online learning with hands-on training in St. Lucia",
+      "provider": {
+        "@type": "EducationalOrganization",
+        "name": "Mount Kailash School of Esoteric Knowledge",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "LC",
+          "addressLocality": "Saint Lucia"
+        }
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "7400",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "blended",
+        "courseWorkload": "PT10M",
+        "startDate": "2026-03-01"
+      }
+    }
+    </script>
+    
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    
+    <!-- Google Sign-In API -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <!-- Top Navigation Bar with Login/Register -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="index.html" class="nav-logo">
+                    <img src="assets/images/logos/mount-kailash-logo-new.png" alt="Mount Kailash School" class="nav-logo-img">
+                    <span class="nav-logo-text">Mount Kailash School</span>
+                </a>
+            </div>
+            <div class="nav-right">
+                <button id="themeToggleTop" class="theme-toggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn-auth btn-login" onclick="openLoginModal()">Login</button>
+                    <button class="btn-auth btn-register" onclick="openRegisterModal()">Register</button>
+                </div>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <div class="user-avatar" onclick="toggleUserDropdown()">
+                        <img src="" alt="User" id="userAvatar" class="avatar-img">
+                        <span id="userName">User</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" class="dropdown-item">
+                            <span class="dropdown-icon">👤</span>
+                            My Profile
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <span class="dropdown-icon">📚</span>
+                            My Courses
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <span class="dropdown-icon">⚙️</span>
+                            Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" onclick="handleLogout()">
+                            <span class="dropdown-icon">🚪</span>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sticky CTA Header (appears after scroll) -->
+    <div id="stickyHeader" class="sticky-header">
+        <div class="sticky-content">
+            <div class="sticky-text">
+                <span class="sticky-title">Herbal Physician Certification</span>
+                <span class="sticky-meta">Cohort starts March 2026 • 50 spots left</span>
+            </div>
+            <div class="header-actions">
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button class="btn btn-primary" onclick="window.location.href='mount-kailash-enrollment.html'">Apply Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 1: Immersive Hero -->
+    <section class="hero">
+        <div class="hero-split">
+            <div class="hero-left">
+                <div class="hero-content">
+                    <div class="hero-logo">
+                        <img src="assets/images/logos/mount-kailash-logo-new.png" alt="Mount Kailash School" class="logo-img">
+                    </div>
+                    <h1 class="hero-title">Become a<br>Certified<br>Herbal Physician</h1>
+                    <p class="hero-subtitle">Government-recognized certification • Johns Hopkins Faculty • 2,500+ Global Alumni</p>
+                    <button class="btn btn-hero" onclick="window.location.href='mount-kailash-enrollment.html'">Start Your Application</button>
+                    <p class="hero-meta">
+                        <span class="meta-icon">📅</span>
+                        <span class="meta-text">March 2026 Cohort • Limited to 50 Students</span>
+                    </p>
+                </div>
+            </div>
+            <div class="hero-right">
+                <!-- Hero Image -->
+                <div class="hero-media">
+                    <img src="assets/images/hero-herbal-composition.png" alt="Herbal Medicine Preparation" class="hero-image" />
+                    <div class="video-overlay"></div>
+                    
+                    <!-- Statistics Panel -->
+                    <div class="hero-stats">
+                        <div class="stat-item stat-featured">
+                            <div class="stat-rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-number">4.9/5</span>
+                            </div>
+                            <div class="stat-label">from 2,500+ graduates</div>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-number">40+</div>
+                                <div class="stat-label">Countries represented</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">10</div>
+                                <div class="stat-label">Expert faculty members</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">200+</div>
+                                <div class="stat-label">Medicinal herbs covered</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Priest Kailash Quote -->
+                    <div class="hero-quote">
+                        <div class="quote-mark">"</div>
+                        <p class="quote-text">All disease is dis-ease. When the body is at ease, health flows naturally through the power of plants.</p>
+                        <p class="quote-author">— Rt. Hon. Priest Kailash</p>
+                        <div class="quote-decoration">🌿</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Section 2: Transformation Promise -->
+    <section class="transformation">
+        <div class="container">
+            <div class="transformation-grid">
+                <div class="transformation-left">
+                    <h2 class="section-title">Why Herbal Physicians Are in Demand</h2>
+                    <p class="transformation-text">The global wellness industry is $4.5 trillion and growing. People worldwide are seeking certified practitioners who bridge ancient plant wisdom with modern clinical understanding.</p>
+                </div>
+                <div class="transformation-right">
+                    <div class="transformation-list">
+                        <div class="transformation-before">
+                            <p class="transform-item">❌ Self-taught herbalists lack recognized credentials</p>
+                            <p class="transform-item">❌ Online courses don't provide hands-on clinical training</p>
+                            <p class="transform-item">❌ No connection to authentic lineage or tradition</p>
+                        </div>
+                        <div class="transformation-after">
+                            <p class="transform-item">✅ Government-recognized professional certification</p>
+                            <p class="transform-item">✅ Real clinical experience with patients in St. Lucia</p>
+                            <p class="transform-item">✅ Study under 25-year master practitioners</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Featured On Authority Strip -->
+    <section class="authority">
+        <div class="container">
+            <p class="authority-label">TRUSTED BY GOVERNMENTS AND INSTITUTIONS WORLDWIDE</p>
+            <div class="logo-marquee">
+                <div class="logo-track">
+                    <div class="logo-slide">
+                        <img src="assets/images/logos/government-saint-lucia.png" alt="Government of Saint Lucia">
+                        <span>Government of Saint Lucia</span>
+                    </div>
+                    <div class="logo-slide">
+                        <img src="assets/images/logos/ministry-of-health.png" alt="Ministry of Health">
+                        <span>Ministry of Health, St. Lucia</span>
+                    </div>
+                    <div class="logo-slide">
+                        <img src="assets/images/logos/johns-hopkins.png" alt="Johns Hopkins University">
+                        <span>Johns Hopkins University</span>
+                    </div>
+                    <div class="logo-slide">
+                        <img src="assets/images/logos/hackney-college.png" alt="Hackney Community College">
+                        <span>Hackney Community College</span>
+                    </div>
+                    <div class="logo-slide">
+                        <img src="assets/images/logos/ubuntu-movement.png" alt="Ubuntu Movement">
+                        <span>Ubuntu Movement</span>
+                    </div>
+                    <div class="logo-slide">
+                        <img src="assets/images/logos/university-west-indies.png" alt="University of the West Indies">
+                        <span>University of the West Indies</span>
+                    </div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="logo-slide">
+                        <img src="assets/images/logos/government-saint-lucia.png" alt="Government of Saint Lucia">
+                        <span>Government of Saint Lucia</span>
+                    </div>
+                    <div class="logo-slide">
+                        <img src="assets/images/logos/ministry-of-health.png" alt="Ministry of Health">
+                        <span>Ministry of Health, St. Lucia</span>
+                    </div>
+                    <div class="logo-slide">
+                        <img src="assets/images/logos/johns-hopkins.png" alt="Johns Hopkins University">
+                        <span>Johns Hopkins University</span>
+                    </div>
+                    <div class="logo-slide">
+                        <img src="assets/images/logos/hackney-college.png" alt="Hackney Community College">
+                        <span>Hackney Community College</span>
+                    </div>
+                    <div class="logo-slide">
+                        <img src="assets/images/logos/ubuntu-movement.png" alt="Ubuntu Movement">
+                        <span>Ubuntu Movement</span>
+                    </div>
+                    <div class="logo-slide">
+                        <img src="assets/images/logos/university-west-indies.png" alt="University of the West Indies">
+                        <span>University of the West Indies</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Meet Your Mentors (ENHANCED WITH FULL BIOS) -->
+    <section class="mentors">
+        <div class="container">
+            <h2 class="section-title-centered">Learn From Master Healers & World-Class Experts</h2>
+            <p class="section-subtitle">Government-recognized faculty with decades of global healing experience</p>
+            
+            <div class="mentors-grid-enhanced">
+                <!-- Featured Instructor 1: Priest Kailash -->
+                <div class="mentor-card-featured spotlight-pulse" data-mentor="kailash">
+                    <div class="mentor-image-wrapper">
+                        <img src="assets/images/instructors/priest-kailash.png" alt="Rt. Hon. Priest Kailash Leonce" class="mentor-photo">
+                        <div class="mentor-overlay">
+                            <button class="btn-view-bio" onclick="openBioModal('kailash')">View Full Biography</button>
+                        </div>
+                    </div>
+                    <div class="mentor-info">
+                        <h3 class="mentor-name">Rt. Honourable Priest Kailash Leonce</h3>
+                        <p class="mentor-title">Founder & Grand Master Herbal Physician</p>
+                        <p class="mentor-bio-short">Renowned global wellness thought leader with 25+ years transforming lives through holistic healing and herbal medicine across multiple countries.</p>
+                        <div class="mentor-credentials">
+                            <span class="credential-badge">🌿 Grand Master Herbalist</span>
+                            <span class="credential-badge">🌍 Global Wellness Leader</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Instructor 2: Goddess Ronda -->
+                <div class="mentor-card-featured spotlight-glow" data-mentor="ronda">
+                    <div class="mentor-image-wrapper">
+                        <img src="assets/images/instructors/goddess-ronda.png" alt="Goddess Ronda Itopia Archer" class="mentor-photo">
+                        <div class="mentor-overlay">
+                            <button class="btn-view-bio" onclick="openBioModal('ronda')">View Full Biography</button>
+                        </div>
+                    </div>
+                    <div class="mentor-info">
+                        <h3 class="mentor-name">Goddess Ronda Itopia Archer</h3>
+                        <p class="mentor-title">Co-Founder & Managing Director</p>
+                        <p class="mentor-bio-short">Revolutionizing healthcare through natural healing. Transformed Great Physician International into a global manufacturer of organic herbal products.</p>
+                        <div class="mentor-credentials">
+                            <span class="credential-badge">🏢 Ubuntu Movement Founder</span>
+                            <span class="credential-badge">💼 International Executive</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3rd Position: Dr. Marcel Archer-Thomas -->
+                <div class="mentor-card-standard" data-mentor="archer">
+                    <div class="mentor-image-wrapper">
+                        <img src="assets/images/instructors/dr-marcel-archer.png" alt="Dr. Marcel Archer-Thomas" class="mentor-photo">
+                        <div class="mentor-overlay">
+                            <button class="btn-view-bio" onclick="openBioModal('archer')">Full Bio</button>
+                        </div>
+                    </div>
+                    <h3 class="mentor-name">Dr. Marcel Archer-Thomas</h3>
+                    <p class="mentor-title">Doctor of Education</p>
+                    <span class="credential-badge-small">University of the West Indies • 30+ Years Education Leadership</span>
+                </div>
+
+                <!-- Regular Faculty -->
+                <div class="mentor-card-standard" data-mentor="rose">
+                    <div class="mentor-image-wrapper">
+                        <img src="assets/images/instructors/ras-wayne-rose.png" alt="Ras Dr. Wayne A. Rose" class="mentor-photo">
+                        <div class="mentor-overlay">
+                            <button class="btn-view-bio" onclick="openBioModal('rose')">Full Bio</button>
+                        </div>
+                    </div>
+                    <h3 class="mentor-name">Ras Dr. Wayne A. Rose</h3>
+                    <p class="mentor-title">PhD African Diaspora History</p>
+                    <span class="credential-badge-small">Johns Hopkins Fellow • Morgan State Professor</span>
+                </div>
+
+                <div class="mentor-card-standard" data-mentor="isaac">
+                    <div class="mentor-image-wrapper">
+                        <img src="assets/images/instructors/priest-ton-isaac.png" alt="Hon. Priest T.O.N. Isaac" class="mentor-photo">
+                        <div class="mentor-overlay">
+                            <button class="btn-view-bio" onclick="openBioModal('isaac')">Full Bio</button>
+                        </div>
+                    </div>
+                    <h3 class="mentor-name">Hon. Priest T.O.N. Isaac</h3>
+                    <p class="mentor-title">Certified Archaeoastronomer & Author</p>
+                    <span class="credential-badge-small">University Lecturer • Thought Leader</span>
+                </div>
+
+                <div class="mentor-card-standard" data-mentor="price">
+                    <div class="mentor-image-wrapper">
+                        <img src="assets/images/instructors/dr-bobby-price.png" alt="Dr. Bobby Price" class="mentor-photo">
+                        <div class="mentor-overlay">
+                            <button class="btn-view-bio" onclick="openBioModal('price')">Full Bio</button>
+                        </div>
+                    </div>
+                    <h3 class="mentor-name">Dr. Bobby Price</h3>
+                    <p class="mentor-title">Doctor of Pharmacy (Dr Holistic)</p>
+                    <span class="credential-badge-small">Plant-Based Nutritionist • Exercise Physiologist</span>
+                </div>
+
+                <div class="mentor-card-standard" data-mentor="emmanuel">
+                    <div class="mentor-image-wrapper">
+                        <img src="assets/images/instructors/verne-emmanuel.png" alt="Ing. Verne Edward Emmanuel" class="mentor-photo">
+                        <div class="mentor-overlay">
+                            <button class="btn-view-bio" onclick="openBioModal('emmanuel')">Full Bio</button>
+                        </div>
+                    </div>
+                    <h3 class="mentor-name">Ing. Verne Edward Emmanuel</h3>
+                    <p class="mentor-title">MEng MPM MAPESL Peng PMP</p>
+                    <span class="credential-badge-small">Chemical Engineer • Environmental Specialist</span>
+                </div>
+
+                <div class="mentor-card-standard" data-mentor="norbert">
+                    <div class="mentor-image-wrapper">
+                        <img src="assets/images/instructors/dylan-norbert.png" alt="Dylan Norbert-Inglis" class="mentor-photo">
+                        <div class="mentor-overlay">
+                            <button class="btn-view-bio" onclick="openBioModal('norbert')">Full Bio</button>
+                        </div>
+                    </div>
+                    <h3 class="mentor-name">Dylan Norbert-Inglis</h3>
+                    <p class="mentor-title">Legal Consultant & Policy Advisor</p>
+                    <span class="credential-badge-small">UWI Law Degree • Hugh Wooding Law School</span>
+                </div>
+
+                <div class="mentor-card-standard" data-mentor="augustine">
+                    <div class="mentor-image-wrapper">
+                        <img src="assets/images/instructors/karl-augustine.png" alt="Karl M. Augustine" class="mentor-photo">
+                        <div class="mentor-overlay">
+                            <button class="btn-view-bio" onclick="openBioModal('augustine')">Full Bio</button>
+                        </div>
+                    </div>
+                    <h3 class="mentor-name">Karl M. Augustine</h3>
+                    <p class="mentor-title">Forest Engineer</p>
+                    <span class="credential-badge-small">15+ Years Sustainable Land Management</span>
+                </div>
+
+                <div class="mentor-card-standard" data-mentor="king">
+                    <div class="mentor-image-wrapper">
+                        <img src="assets/images/instructors/dr-stephen-king.png" alt="Dr. Stephen King" class="mentor-photo">
+                        <div class="mentor-overlay">
+                            <button class="btn-view-bio" onclick="openBioModal('king')">Full Bio</button>
+                        </div>
+                    </div>
+                    <h3 class="mentor-name">Dr. Stephen King</h3>
+                    <p class="mentor-title">Distinguished Pathologist, OBE</p>
+                    <span class="credential-badge-small">Royal College of Physicians, USA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bio Modal -->
+    <div id="bioModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeBioModal()">&times;</span>
+            <div id="bioContent"></div>
+        </div>
+    </div>
+
+    <!-- Section 5: The Curriculum Journey Map (ENHANCED) -->
+    <section class="curriculum-interactive">
+        <div class="container">
+            <h2 class="section-title-centered">Your Transformational Journey</h2>
+            <p class="section-subtitle">Ten months of mastery, divided into five ascending stages</p>
+            
+            <div class="journey-interactive">
+                <div class="journey-stage" data-stage="1">
+                    <div class="stage-marker">
+                        <div class="stage-number">1</div>
+                        <div class="stage-connector"></div>
+                    </div>
+                    <div class="stage-content">
+                        <div class="stage-icon">🌱</div>
+                        <h3 class="stage-title">BASE CAMP 1: The Foundation</h3>
+                        <p class="stage-duration">Months 1-2</p>
+                        <div class="stage-modules">
+                            <div class="module-item">
+                                <span class="module-icon">📖</span>
+                                <span>History & Philosophy of Herbal Medicine</span>
+                            </div>
+                            <div class="module-item">
+                                <span class="module-icon">🔬</span>
+                                <span>Research Skills for Practitioners</span>
+                            </div>
+                            <div class="module-item">
+                                <span class="module-icon">✍️</span>
+                                <span>Academic English for Herbalists</span>
+                            </div>
+                        </div>
+                        <p class="stage-quote">"Before you heal others, understand the lineage of healing."</p>
+                        <button class="btn-expand-stage">Explore This Stage</button>
+                    </div>
+                </div>
+
+                <div class="journey-stage" data-stage="2">
+                    <div class="stage-marker">
+                        <div class="stage-number">2</div>
+                        <div class="stage-connector"></div>
+                    </div>
+                    <div class="stage-content">
+                        <div class="stage-icon">🍃</div>
+                        <h3 class="stage-title">BASE CAMP 2: The Wisdom of Plants</h3>
+                        <p class="stage-duration">Months 3-4</p>
+                        <div class="stage-modules">
+                            <div class="module-item">
+                                <span class="module-icon">🌿</span>
+                                <span>Ethnobotany & Cultural Plant Medicine</span>
+                            </div>
+                            <div class="module-item">
+                                <span class="module-icon">⚗️</span>
+                                <span>Pharmacognosy & Phytochemistry</span>
+                            </div>
+                            <div class="module-item">
+                                <span class="module-icon">🔍</span>
+                                <span>Herb Identification in the Field</span>
+                            </div>
+                        </div>
+                        <p class="stage-quote">"Learn the language of plants and they will teach you their secrets."</p>
+                        <button class="btn-expand-stage">Explore This Stage</button>
+                    </div>
+                </div>
+
+                <div class="journey-stage" data-stage="3">
+                    <div class="stage-marker">
+                        <div class="stage-number">3</div>
+                        <div class="stage-connector"></div>
+                    </div>
+                    <div class="stage-content">
+                        <div class="stage-icon">🔬</div>
+                        <h3 class="stage-title">BASE CAMP 3: The Science</h3>
+                        <p class="stage-duration">Months 5-6</p>
+                        <div class="stage-modules">
+                            <div class="module-item">
+                                <span class="module-icon">🫀</span>
+                                <span>Anatomy & Physiology</span>
+                            </div>
+                            <div class="module-item">
+                                <span class="module-icon">🧬</span>
+                                <span>Biochemistry & Nutrition</span>
+                            </div>
+                            <div class="module-item">
+                                <span class="module-icon">🩺</span>
+                                <span>Pathophysiology & Disease Processes</span>
+                            </div>
+                        </div>
+                        <p class="stage-quote">"Master the body's blueprint to heal with precision."</p>
+                        <button class="btn-expand-stage">Explore This Stage</button>
+                    </div>
+                </div>
+
+                <div class="journey-stage" data-stage="4">
+                    <div class="stage-marker">
+                        <div class="stage-number">4</div>
+                        <div class="stage-connector"></div>
+                    </div>
+                    <div class="stage-content">
+                        <div class="stage-icon">💊</div>
+                        <h3 class="stage-title">BASE CAMP 4: Clinical Practice (Online)</h3>
+                        <p class="stage-duration">Months 7-8</p>
+                        <div class="stage-modules">
+                            <div class="module-item">
+                                <span class="module-icon">⚠️</span>
+                                <span>Pharmacology & Toxicology</span>
+                            </div>
+                            <div class="module-item">
+                                <span class="module-icon">👨‍⚕️</span>
+                                <span>Treatment Protocols & Case Studies</span>
+                            </div>
+                            <div class="module-item">
+                                <span class="module-icon">👶</span>
+                                <span>Special Populations & Safety</span>
+                            </div>
+                        </div>
+                        <p class="stage-quote">"Theory meets practice—begin treating with confidence."</p>
+                        <button class="btn-expand-stage">Explore This Stage</button>
+                    </div>
+                </div>
+
+                <div class="journey-stage journey-summit" data-stage="5">
+                    <div class="stage-marker summit-marker">
+                        <div class="stage-number">🏔️</div>
+                    </div>
+                    <div class="stage-content">
+                        <div class="stage-icon">✨</div>
+                        <h3 class="stage-title">THE SUMMIT: St. Lucia Immersion</h3>
+                        <p class="stage-duration">Months 9-10 • In-Person Training</p>
+                        <div class="stage-modules">
+                            <div class="module-item">
+                                <span class="module-icon">🌴</span>
+                                <span>Hands-On Herb Harvesting & Identification</span>
+                            </div>
+                            <div class="module-item">
+                                <span class="module-icon">👥</span>
+                                <span>Real Patient Consultations</span>
+                            </div>
+                            <div class="module-item">
+                                <span class="module-icon">🎓</span>
+                                <span>Final Certification & Ceremony</span>
+                            </div>
+                        </div>
+                        <p class="stage-quote">"This is where you become a Herbal Physician."</p>
+                        <button class="btn-expand-stage summit-btn">Begin Your Journey</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="journey-stats">
+                <div class="stat-item">
+                    <span class="stat-number">200+</span>
+                    <span class="stat-label">Medicinal Herbs Mastered</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">40+</span>
+                    <span class="stat-label">Clinical Hours</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">10</span>
+                    <span class="stat-label">Months to Certification</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">2,500+</span>
+                    <span class="stat-label">Alumni Worldwide</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Experience Breakdown -->
+    <section class="experience">
+        <div class="container">
+            <div class="experience-grid">
+                <div class="experience-card">
+                    <h3 class="experience-title">Part 1: Online Foundation</h3>
+                    <p class="experience-duration">Months 1-6</p>
+                    <ul class="experience-list">
+                        <li>📅 March 1, 2026 start</li>
+                        <li>💻 Live Zoom sessions</li>
+                        <li>📚 Self-paced modules</li>
+                        <li>📝 Weekly assignments</li>
+                        <li>🎓 Graded presentations</li>
+                    </ul>
+                    <p class="experience-investment">Investment: $3,900 USD</p>
+                </div>
+
+                <div class="experience-card experience-featured">
+                    <h3 class="experience-title">Part 2: In-Person Immersion</h3>
+                    <p class="experience-duration">Months 7-10</p>
+                    <ul class="experience-list">
+                        <li>📅 October 1, 2026 start</li>
+                        <li>🏝️ Mount Kailash Centre, St. Lucia</li>
+                        <li>🌿 Hands-on herb identification</li>
+                        <li>👥 Clinical practice with patients</li>
+                        <li>🔬 Laboratory work</li>
+                    </ul>
+                    <p class="experience-investment">Investment: $4,400 USD (includes accommodation & meals)</p>
+                </div>
+            </div>
+            <p class="experience-total">Total Program Value: $8,300</p>
+        </div>
+    </section>
+
+    <!-- Section 7: Career Outcomes -->
+    <section class="outcomes">
+        <div class="container">
+            <h2 class="section-title-centered">Your Path Forward</h2>
+            <div class="outcomes-grid">
+                <div class="outcomes-column">
+                    <h3 class="outcomes-heading">During Training</h3>
+                    <ul class="outcomes-list">
+                        <li>🎓 Master 200+ medicinal herbs</li>
+                        <li>📖 Study with 10+ expert faculty</li>
+                        <li>🔬 Complete 40+ clinical hours</li>
+                        <li>🏆 Earn Level 1 Certification</li>
+                    </ul>
+                </div>
+                <div class="outcomes-column">
+                    <h3 class="outcomes-heading">After Certification</h3>
+                    <ul class="outcomes-list">
+                        <li>🏥 Open your herbal practice</li>
+                        <li>🌍 Join global practitioner network</li>
+                        <li>📚 Teach herbal medicine courses</li>
+                        <li>💼 Consult for wellness centers</li>
+                        <li>📖 Contribute to research</li>
+                        <li>🌱 Launch herbal product line</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8a: Video Testimonials -->
+    <section class="video-testimonials">
+        <div class="container">
+            <h2 class="section-title-centered">Success Stories From Our Alumni</h2>
+            <p class="section-subtitle">Hear directly from certified graduates now practicing worldwide</p>
+            
+            <div class="video-testimonials-grid">
+                <div class="video-testimonial-card">
+                    <div class="video-wrapper">
+                        <iframe 
+                            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                            title="Graduate Success Story 1" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="video-info">
+                        <h4>From Student to Successful Practitioner</h4>
+                        <p class="video-author">Sarah Martinez, Certified Herbal Physician</p>
+                        <p class="video-location">Toronto, Canada • Class of 2024</p>
+                    </div>
+                </div>
+
+                <div class="video-testimonial-card">
+                    <div class="video-wrapper">
+                        <iframe 
+                            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                            title="Graduate Success Story 2" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="video-info">
+                        <h4>Building a Thriving Herbal Practice</h4>
+                        <p class="video-author">Marcus Johnson, Certified Herbal Physician</p>
+                        <p class="video-location">London, UK • Class of 2023</p>
+                    </div>
+                </div>
+
+                <div class="video-testimonial-card">
+                    <div class="video-wrapper">
+                        <iframe 
+                            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                            title="Graduate Success Story 3" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="video-info">
+                        <h4>My Journey to Certified Herbalist</h4>
+                        <p class="video-author">Amara Patterson, Certified Herbal Physician</p>
+                        <p class="video-location">Kingston, Jamaica • Class of 2024</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-stats">
+                <div class="stat-box">
+                    <span class="stat-big">97%</span>
+                    <span class="stat-label">Graduate Employment Rate</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-big">40+</span>
+                    <span class="stat-label">Countries Represented</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-big">2,500+</span>
+                    <span class="stat-label">Certified Alumni</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8b: Written Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title-centered">What Our Graduates Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"This program transformed me from someone confused by conflicting online information into a confident practitioner running my own herbal clinic. The hands-on training in St. Lucia was life-changing."</p>
+                    <p class="testimonial-author">— Sarah Martinez, Toronto</p>
+                    <p class="testimonial-status">Certified 2024 • Now: Private Practice Owner</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"The combination of scientific rigor and ancient wisdom is what sets Mount Kailash apart. Learning directly from Priest Kailash and studying with Johns Hopkins fellows gave me unmatched credibility."</p>
+                    <p class="testimonial-author">— Marcus Johnson, London</p>
+                    <p class="testimonial-status">Certified 2023 • Now: Herbal Medicine Consultant</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"As someone from the Caribbean, training at Mount Kailash connected me to my roots while giving me international credentials. I now serve 200+ clients monthly with herbal treatments."</p>
+                    <p class="testimonial-author">— Amara Patterson, Kingston</p>
+                    <p class="testimonial-status">Certified 2024 • Now: Community Wellness Center Director</p>
+                </div>
+            </div>
+            <p class="testimonials-note">Join 2,500+ certified practitioners in 40+ countries</p>
+        </div>
+    </section>
+
+    <!-- Section 9: FAQ -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title-centered">Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary class="faq-question">Is this certification recognized?</summary>
+                    <div class="faq-answer">
+                        <p>Yes, by Government of St. Lucia and international herbal medicine associations. Graduates practice worldwide.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Do I need prior experience?</summary>
+                    <div class="faq-answer">
+                        <p>No. The course is designed for beginners with passion, and advanced practitioners seeking credentials.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">What if I can't attend the in-person portion?</summary>
+                    <div class="faq-answer">
+                        <p>Part 2 is required for certification, but can be deferred to the following year if needed.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Are there payment plans?</summary>
+                    <div class="faq-answer">
+                        <p>Yes, 4 flexible options from single payment ($7,400) to 4 payments ($2,075 each).</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">What's the time commitment?</summary>
+                    <div class="faq-answer">
+                        <p>90 minutes live sessions weekly, plus 3-5 hours self-study. Designed for working professionals.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Is there a refund policy?</summary>
+                    <div class="faq-answer">
+                        <p>Please note we operate a no-refund policy on this programme due to limited cohort sizes.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 10: Final CTA -->
+    <section class="final-cta">
+        <div class="cta-background-image"></div>
+        <div class="cta-overlay"></div>
+        <div class="cta-content">
+            <h2 class="cta-title">The world needs <span class="cta-highlight">healers.</span></h2>
+            <p class="cta-subtitle">Are you ready to answer the call?</p>
+            <div class="cta-buttons">
+                <button class="btn btn-cta-primary" onclick="window.location.href='mount-kailash-enrollment.html'">BEGIN YOUR JOURNEY</button>
+                <a href="assets/downloads/herbal-physician-brochure.pdf" download class="btn btn-cta-secondary">
+                    <svg class="download-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 11L4 7H7V3H9V7H12L8 11Z" fill="currentColor"/>
+                        <path d="M3 13H13V14H3V13Z" fill="currentColor"/>
+                    </svg>
+                    DOWNLOAD BROCHURE
+                </a>
+            </div>
+            <p class="cta-meta">
+                <span class="cta-icon">📅</span> NEXT COHORT: MARCH 1, 2026 
+                <span class="cta-divider">•</span> 
+                ONLY 50 SPOTS AVAILABLE
+            </p>
+            <div class="cta-trust">
+                <div class="trust-item">
+                    <span class="trust-icon">🔒</span>
+                    <span class="trust-text">SECURE PAYMENT</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">✓</span>
+                    <span class="trust-text">ACCREDITED CERTIFICATION</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">👥</span>
+                    <span class="trust-text">2,500+ ALUMNI</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer inside CTA section -->
+        <footer class="cta-footer">
+            <div class="footer-left">
+                <h3 class="footer-title">Mount Kailash School</h3>
+                <p class="footer-subtitle">School of Esoteric Knowledge</p>
+            </div>
+            <div class="footer-right">
+                <a href="#" class="footer-link">TERMS OF SERVICE</a>
+                <a href="#" class="footer-link">PRIVACY POLICY</a>
+                <a href="#" class="footer-link">CONTACT</a>
+            </div>
+        </footer>
+    </section>
+
+    <!-- Social Proof Notifications Container -->
+    <div id="socialProofContainer"></div>
+
+    <!-- WhatsApp Widget -->
+    <a href="https://wa.me/17588675355?text=Hello!%20I'm%20interested%20in%20the%20Herbal%20Physician%20Certification%20program" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       class="whatsapp-widget"
+       aria-label="Contact us on WhatsApp">
+        <svg viewBox="0 0 32 32" class="whatsapp-icon">
+            <path fill="currentColor" d="M16 0C7.164 0 0 7.164 0 16c0 2.825.738 5.482 2.029 7.788L.23 30.23l6.617-1.738A15.885 15.885 0 0 0 16 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm0 29.333c-2.547 0-4.96-.713-7-1.954l-.503-.29-5.21 1.367 1.39-5.08-.319-.522A13.238 13.238 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333z"/>
+            <path fill="currentColor" d="M23.566 19.566c-.352-.176-2.08-1.026-2.402-1.144-.32-.117-.554-.176-.787.176-.234.352-.906 1.144-1.11 1.378-.205.234-.41.264-.762.088-.352-.176-1.487-.548-2.831-1.747-1.047-.933-1.754-2.085-1.959-2.437-.205-.352-.022-.542.154-.717.158-.157.352-.41.527-.615.176-.205.234-.352.352-.586.117-.234.059-.44-.03-.615-.087-.176-.787-1.897-1.078-2.599-.283-.683-.57-.59-.787-.601-.205-.01-.44-.013-.674-.013-.234 0-.615.088-.937.44-.322.352-1.23 1.202-1.23 2.932s1.26 3.401 1.435 3.635c.176.234 2.48 3.786 6.005 5.31.84.363 1.496.58 2.006.742.843.268 1.61.23 2.216.14.676-.101 2.08-.851 2.373-1.673.293-.821.293-1.526.205-1.673-.088-.146-.322-.234-.674-.41z"/>
+        </svg>
+        <span class="whatsapp-text">Chat with us</span>
+    </a>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <span class="auth-modal-close" onclick="closeLoginModal()">&times;</span>
+            <h2 class="auth-modal-title">Welcome Back</h2>
+            <p class="auth-modal-subtitle">Login to access your account</p>
+            
+            <div class="google-signin-container">
+                <div id="g_id_onload"
+                     data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+                     data-callback="handleCredentialResponse"
+                     data-auto_prompt="false">
+                </div>
+                <div class="g_id_signin"
+                     data-type="standard"
+                     data-size="large"
+                     data-theme="outline"
+                     data-text="sign_in_with"
+                     data-shape="rectangular"
+                     data-logo_alignment="left"
+                     data-width="320">
+                </div>
+            </div>
+            
+            <div class="auth-divider">
+                <span>or</span>
+            </div>
+            
+            <form class="auth-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" name="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" required placeholder="Enter your password">
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="remember"> Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn-submit">Login</button>
+            </form>
+            
+            <p class="auth-switch">
+                Don't have an account? <a href="#" onclick="switchToRegister(event)">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <span class="auth-modal-close" onclick="closeRegisterModal()">&times;</span>
+            <h2 class="auth-modal-title">Create Your Account</h2>
+            <p class="auth-modal-subtitle">Start your herbal physician journey today</p>
+            
+            <div class="google-signin-container">
+                <div class="g_id_signin"
+                     data-type="standard"
+                     data-size="large"
+                     data-theme="outline"
+                     data-text="signup_with"
+                     data-shape="rectangular"
+                     data-logo_alignment="left"
+                     data-width="320">
+                </div>
+            </div>
+            
+            <div class="auth-divider">
+                <span>or</span>
+            </div>
+            
+            <form class="auth-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" name="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" name="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" name="password" required placeholder="At least 8 characters">
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirm Password</label>
+                    <input type="password" id="registerConfirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="terms" required> I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn-submit">Create Account</button>
+            </form>
+            
+            <p class="auth-switch">
+                Already have an account? <a href="#" onclick="switchToLogin(event)">Login here</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>

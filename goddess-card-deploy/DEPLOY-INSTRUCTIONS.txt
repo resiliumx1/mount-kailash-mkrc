@@ -1,0 +1,16 @@
+NETLIFY DRAG-AND-DROP DEPLOY
+============================
+
+1. Go to: https://app.netlify.com/drop
+
+2. Drag THIS ENTIRE FOLDER ("goddess-card-deploy") onto the page.
+   - Do NOT drag the parent "cursor proj" folder.
+   - Do NOT drag individual files.
+   - The folder must contain: index.html, goddess-photo.png, cosmic-bg.png, mount-kailash-logo.png, ubuntu-movement-logo.png
+
+3. After deploy, if you still see old content:
+   - Hard refresh: Windows Ctrl+Shift+R (or Ctrl+F5)
+   - Or open the site in a private/incognito window
+   - Netlify may cache; wait 1–2 minutes and try again
+
+4. Each time you make changes, copy the updated files into this folder, then drag this folder to Netlify Drop again (new deploy).

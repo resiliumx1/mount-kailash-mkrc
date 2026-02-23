@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build / cache
+dist/
+.cache/
+*.log
+npm-debug.log*
+
+# Nested / cloned repos (add as submodule separately if needed)
+select-start-gaming-github/
+
+# Optional: uncomment if you have large assets you don't want in the repo
+# *.mp4
+# *.psd

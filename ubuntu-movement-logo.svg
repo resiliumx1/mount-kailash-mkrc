@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <circle cx="100" cy="70" r="15" fill="#1A1816"/>
+  <circle cx="70" cy="120" r="15" fill="#1A1816"/>
+  <circle cx="130" cy="120" r="15" fill="#1A1816"/>
+  <line x1="100" y1="85" x2="100" y2="145" stroke="#1A1816" stroke-width="3"/>
+  <line x1="85" y1="110" x2="115" y2="110" stroke="#1A1816" stroke-width="3"/>
+  <text x="100" y="170" font-family="serif" font-size="16" font-weight="700" text-anchor="middle" fill="#1A1816">
+    UBUNTU
+  </text>
+  <text x="100" y="185" font-family="serif" font-size="10" text-anchor="middle" fill="#1A1816">
+    MOVEMENT
+  </text>
+</svg>

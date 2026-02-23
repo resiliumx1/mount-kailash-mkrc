@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@600;700&family=Space+Mono:wght@700&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Background & surface */
+  --bg-dark: #0A0E1A;
+  --surface: #151925;
+  --surface-border: #2A3142;
+
+  /* Accents */
+  --accent-cyan: #00F0FF;
+  --accent-cyan-dark: #00A8FF;
+  --accent-green: #39FF14;
+  --accent-purple: #BD00FF;
+
+  /* Functional */
+  --error: #FF3366;
+  --warning: #FFB800;
+  --success: #00FF94;
+  --info: #4D9FFF;
+
+  /* Text */
+  --text-primary: #FFFFFF;
+  --text-secondary: #B8C0D0;
+  --text-disabled: #5A6478;
+  --text-on-accent: #0A0E1A;
+
+  /* Typography scale */
+  --text-h1: clamp(2.5rem, 5vw, 4.5rem);
+  --text-h2: clamp(2rem, 4vw, 3rem);
+  --text-h3: clamp(1.75rem, 3vw, 2.25rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-cta: 1.125rem;
+
+  /* Spacing & radius */
+  --radius-card: 12px;
+  --radius-button: 8px;
+  --section-padding: clamp(2rem, 5vw, 4rem);
+}
+
+@theme inline {
+  --color-bg-dark: var(--bg-dark);
+  --color-surface: var(--surface);
+  --color-surface-border: var(--surface-border);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-cyan-dark: var(--accent-cyan-dark);
+  --color-accent-green: var(--accent-green);
+  --color-accent-purple: var(--accent-purple);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-info: var(--info);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-disabled: var(--text-disabled);
+  --color-text-on-accent: var(--text-on-accent);
+  --font-heading: 'Rajdhani', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+/* Skip to main content - a11y */
+.skip-to-main {
+  position: absolute;
+  left: -9999px;
+  z-index: 999;
+  padding: 1rem 1.5rem;
+  background: var(--accent-cyan);
+  color: var(--text-on-accent);
+  font-weight: 700;
+  border-radius: var(--radius-button);
+}
+.skip-to-main:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Focus visible for keyboard nav */
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+@keyframes orbit {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg); }
+}
