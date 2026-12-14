@@ -40,7 +40,7 @@ export type RetreatDate = {
   retreat_types?: RetreatType | null;
 };
 
-export type SoloTier = { id: string; min_nights: number; max_nights: number | null; price_per_night_usd: number; [k: string]: unknown };
+export type SoloTier = { id: string; min_nights: number; max_nights: number | null; nightly_rate_usd: number; discount_percent: number | null; [k: string]: unknown };
 export type RetreatGalleryItem = { id: string; image_url: string; caption?: string | null; [k: string]: unknown };
 export type RetreatVideo = { id: string; video_url: string; title?: string | null; category?: string | null; [k: string]: unknown };
 
@@ -58,5 +58,6 @@ export type Webinar = {
 
 export type Article = {
   id: string; slug: string; title: string; excerpt: string | null; author: string | null; body?: string | null; content?: string | null;
+  body_markdown?: string | null;
   published_date: string | null; cover_image: string | null; meta_description: string | null;
 };

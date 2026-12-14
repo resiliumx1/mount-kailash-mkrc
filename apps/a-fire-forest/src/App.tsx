@@ -1,10 +1,111 @@
-import { Routes, Route } from "react-router-dom";
-import { useProducts } from "@shared/lib/data";
-import { useStore } from "@shared/lib/store";
+import { lazy, Suspense, useEffect } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
+import Header from "./components/Header";
+import { ChatEntry, CompareBar, CookieBanner, Footer } from "./components/Chrome";
+import { CompareProvider, useCompare } from "./lib/compare";
+import { ToastProvider } from "./lib/toast";
+import Home from "./pages/Home";
 
-function Home() {
-  const products = useProducts();
-  const { formatPrice } = useStore();
-  return <main className="p-8"><h1 className="text-3xl">Mount Kailash</h1><ul>{products.slice(0, 5).map((p) => <li key={p.id}>{p.name} {formatPrice(p)}</li>)}</ul></main>;
+const Story = lazy(() => import("./pages/Story"));
+const Shop = lazy(() => import("./pages/Shop"));
+const Product = lazy(() => import("./pages/Product"));
+const Cart = lazy(() => import("./pages/Cart"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const OrderConfirmation = lazy(() => import("./pages/OrderConfirmation"));
+const Compare = lazy(() => import("./pages/Compare"));
+const Wholesale = lazy(() => import("./pages/Wholesale"));
+const Retreats = lazy(() => import("./pages/Retreats"));
+const RetreatBook = lazy(() => import("./pages/RetreatBook"));
+const TheAnswer = lazy(() => import("./pages/TheAnswer"));
+const Webinars = lazy(() => import("./pages/Webinars"));
+const Consultations = lazy(() => import("./pages/Consultations"));
+const ConsultManage = lazy(() => import("./pages/ConsultManage"));
+const School = lazy(() => import("./pages/School"));
+const SchoolAscent = lazy(() => import("./pages/SchoolAscent"));
+const SchoolProspectus = lazy(() => import("./pages/SchoolProspectus"));
+const Learn = lazy(() => import("./pages/Learn"));
+const LearnArticle = lazy(() => import("./pages/LearnArticle"));
+const Gate = lazy(() => import("./pages/Gate"));
+const Goddess = lazy(() => import("./pages/Goddess"));
+const Account = lazy(() => import("./pages/Account"));
+const AccountOrders = lazy(() => import("./pages/AccountOrders"));
+const AccountOrder = lazy(() => import("./pages/AccountOrder"));
+const Login = lazy(() => import("./pages/Login"));
+const Legal = lazy(() => import("./pages/Legal"));
+const Pay = lazy(() => import("./pages/Pay"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+/** Pages whose first section is a full-bleed photo that runs under the header. */
+const HERO = [/^\/$/, /^\/retreats$/, /^\/story$/, /^\/school\/herbal-physician$/, /^\/wholesale$/, /^\/webinars$/, /^\/the-answer$/, /^\/gate$/];
+/** Pages that stand alone, without the site footer. */
+const BARE = [/^\/gate$/, /^\/goddess$/];
+
+function Loading() {
+  return <div className="grid min-h-[70vh] place-items-center" aria-busy="true"><span className="h-10 w-10 rounded-full border-2 border-line2 border-t-ember spin" /><span className="sr-only">Loading</span></div>;
 }
-export default function App() { return <Routes><Route path="*" element={<Home />} /></Routes>; }
+
+function Shell() {
+  const { pathname } = useLocation();
+  const { ids, dismissed } = useCompare();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const hero = HERO.some((r) => r.test(pathname));
+  const bare = BARE.some((r) => r.test(pathname));
+  const trayUp = ids.length > 0 && !dismissed && pathname !== "/compare";
+  return (
+    <>
+      {pathname !== "/gate" && <Header overHero={hero} />}
+      <main id="main" className={hero || bare ? "" : "pt-[76px] lg:pt-[96px]"}>
+        <Suspense fallback={<Loading />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/story" element={<Story />} />
+            <Route path="/shop" element={<Shop />} />
+            <Route path="/shop/:slug" element={<Product />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/order-confirmation/:orderNumber" element={<OrderConfirmation />} />
+            <Route path="/compare" element={<Compare />} />
+            <Route path="/wholesale" element={<Wholesale />} />
+            <Route path="/retreats" element={<Retreats />} />
+            <Route path="/retreats/book/:slug" element={<RetreatBook />} />
+            <Route path="/the-answer" element={<TheAnswer />} />
+            <Route path="/webinars" element={<Webinars />} />
+            <Route path="/consultations" element={<Consultations />} />
+            <Route path="/consultations/manage/:token" element={<ConsultManage />} />
+            <Route path="/school" element={<School />} />
+            <Route path="/school/herbal-physician" element={<SchoolAscent />} />
+            <Route path="/school/variant-b" element={<SchoolProspectus />} />
+            <Route path="/learn" element={<Learn />} />
+            <Route path="/learn/:slug" element={<LearnArticle />} />
+            <Route path="/gate" element={<Gate />} />
+            <Route path="/goddess" element={<Goddess />} />
+            <Route path="/account" element={<Account />} />
+            <Route path="/account/orders" element={<AccountOrders />} />
+            <Route path="/account/orders/:orderNumber" element={<AccountOrder />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/privacy-policy" element={<Legal kind="privacy" />} />
+            <Route path="/terms-and-conditions" element={<Legal kind="terms" />} />
+            <Route path="/privacy" element={<Legal kind="privacy" />} />
+            <Route path="/terms" element={<Legal kind="terms" />} />
+            <Route path="/pay/:planId" element={<Pay />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </main>
+      {!bare && <Footer />}
+      <CompareBar />
+      <ChatEntry raised={trayUp} />
+      <CookieBanner />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <ToastProvider>
+      <CompareProvider>
+        <Shell />
+      </CompareProvider>
+    </ToastProvider>
+  );
+}

@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 /** Real business facts, from the live site's settings and code (2026-12-14). */
 export const site = {
   name: "Mount Kailash Rejuvenation Centre",
@@ -56,27 +57,30 @@ export function labelFor(slug: string): { color: string; use: string | null } {
   return { color: "#3D715D", use: null };
 }
 
+/** Base-relative so the same build works at a domain root or a sub-path. */
+const M: string = import.meta.env.BASE_URL;
+
 /** Our own photos (from the Mount Kailash Drive shoots), served from /media. Each has a -sm variant (900px). */
 export const media = {
-  chefFoldingPatties: "/media/chef-folding-patties.webp",
-  chefSlicingBake: "/media/chef-slicing-bake.webp",
-  healerRootCalabash: "/media/healer-root-calabash.webp",
-  gardenTourWide: "/media/garden-tour-cabin-wide.webp",
-  gardenTourAlt: "/media/garden-tour-cabin-alt.webp",
-  coconutMilkWoodfire: "/media/coconut-milk-woodfire.webp",
-  skilletWoodfire: "/media/skillet-woodfire.webp",
-  handsChoppingChives: "/media/hands-chopping-chives.webp",
-  trayOfPatties: "/media/tray-of-patties.webp",
-  quinoaDalCallaloo: "/media/quinoa-dal-callaloo.webp",
-  plantPlateBox: "/media/plant-plate-box.webp",
-  splitPeaPot: "/media/split-pea-pot.webp",
-  kitchenChefsPatties: "/media/kitchen-chefs-patties.webp",
-  symposiumPoster: "/media/symposium-poster.webp",
-  symposiumNightSpeaker: "/media/symposium-night-speaker.webp",
-  symposiumTentStage: "/media/symposium-tent-stage.webp",
-  symposiumElderSpeaker: "/media/symposium-elder-speaker.webp",
-  logoCream: "/media/logo-cream.svg",
-  logoGreen: "/media/logo-green.svg",
+  chefFoldingPatties: M + "media/chef-folding-patties.webp",
+  chefSlicingBake: M + "media/chef-slicing-bake.webp",
+  healerRootCalabash: M + "media/healer-root-calabash.webp",
+  gardenTourWide: M + "media/garden-tour-cabin-wide.webp",
+  gardenTourAlt: M + "media/garden-tour-cabin-alt.webp",
+  coconutMilkWoodfire: M + "media/coconut-milk-woodfire.webp",
+  skilletWoodfire: M + "media/skillet-woodfire.webp",
+  handsChoppingChives: M + "media/hands-chopping-chives.webp",
+  trayOfPatties: M + "media/tray-of-patties.webp",
+  quinoaDalCallaloo: M + "media/quinoa-dal-callaloo.webp",
+  plantPlateBox: M + "media/plant-plate-box.webp",
+  splitPeaPot: M + "media/split-pea-pot.webp",
+  kitchenChefsPatties: M + "media/kitchen-chefs-patties.webp",
+  symposiumPoster: M + "media/symposium-poster.webp",
+  symposiumNightSpeaker: M + "media/symposium-night-speaker.webp",
+  symposiumTentStage: M + "media/symposium-tent-stage.webp",
+  symposiumElderSpeaker: M + "media/symposium-elder-speaker.webp",
+  logoCream: M + "media/logo-cream.svg",
+  logoGreen: M + "media/logo-green.svg",
 };
 export const sm = (src: string) => src.replace(/\.webp$/, "-sm.webp");
 

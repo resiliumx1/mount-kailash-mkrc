@@ -43,7 +43,7 @@ export function StoreProvider({ children, storageKey = "mk-cart" }: { children: 
       if (currency === "XCD") return Number(p.price_xcd ?? (p.price_usd ?? 0) * USD_TO_XCD);
       return Number(p.price_usd ?? 0);
     };
-    const format = (n: number) => `${currency === "XCD" ? "EC$" : "US$"}${n.toFixed(2)}`;
+    const format = (n: number) => `${currency === "XCD" ? "EC$" : "US$"}${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     const lines = raw
       .map((l) => ({ ...l, product: products.find((p) => p.id === l.productId)! }))
       .filter((l) => l.product);
