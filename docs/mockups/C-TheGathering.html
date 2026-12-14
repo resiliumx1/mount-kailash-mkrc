@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C · The gathering</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#193325}
+a{color:#F4EFEA}a:hover{color:#E9C27A}
+@keyframes kb{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.16) translate(-2%,1.5%)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes up{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(233,194,122,.6)}100%{box-shadow:0 0 0 22px rgba(233,194,122,0)}}
+.kb{animation:kb 22s ease-in-out infinite alternate}
+.mq{display:flex;width:max-content;animation:mq 38s linear infinite}
+.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+.zoom{overflow:hidden;border-radius:8px}.zoom img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}a:hover .zoom img{transform:scale(1.07)}
+.pulse{border-radius:50%;animation:pulse 2s ease-out infinite}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.strip>figure{scroll-snap-align:start;flex:0 0 clamp(260px,28vw,380px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: Jost, sans-serif; color: #F4EFEA; background: #193325">
+
+<header style="padding: 20px clamp(20px,4vw,56px) 0; max-width: 1400px; margin: 0 auto; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 15px; padding-bottom: 16px; border-bottom: 1px solid rgba(244,239,234,0.25)">
+<span>Saint Lucia</span>
+<div style="display: flex; flex-wrap: wrap; gap: 24px"><a href="#" style="text-decoration: none">Consultations</a><a href="#" style="text-decoration: none">Retreats</a><a href="#" style="text-decoration: none">School</a><a href="#" style="text-decoration: none">Symposium</a><a href="#" style="text-decoration: none">Shop</a></div>
+</div>
+<div style="display: flex; align-items: center; justify-content: center; gap: clamp(12px,2vw,28px); padding: 24px 0 8px">
+<img src="/_blob/fddc556e039a9fd797170ea686fdb17c" alt="" style="width: clamp(56px,7vw,110px); height: clamp(56px,7vw,110px)">
+<span style="font-family: 'Instrument Serif', serif; font-size: clamp(56px,10.5vw,168px); line-height: 1; letter-spacing: -0.01em">Mount Kailash</span>
+</div>
+</header>
+
+<section style="padding: 40px clamp(20px,4vw,56px) 96px; max-width: 1400px; margin: 0 auto; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(52px,6.5vw,104px); line-height: 0.95">Love the life <i style="color: #E9C27A">you live.</i></h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #d7e2da; max-width: 480px">A healing centre in the hills of Saint Lucia, led by Priest Kailash. Come for a consultation, stay for a retreat, train at the school, or take the remedies home.</p>
+<div style="background: #E9C27A; color: #1b241e; border-radius: 20px; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; max-width: 520px">
+<span style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 500; font-size: 18px">Caribbean Wellness Saint Lucia 2026</b><span style="font-size: 15px">The symposium. [Recap or next date]</span></span>
+<a href="#" style="color: #1b241e; font-weight: 500">Watch the highlights</a>
+</div>
+</div>
+<div style="flex: 1 1 420px; max-width: 100%; height: 680px; overflow: hidden; border-radius: 8px"><img src="/_blob/39316d6df713ce32e686d31debd8e21f" alt="Priest Kailash in a red robe, golden sunset over the hills and sea" class="kb" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%"></div>
+</section>
+
+<div aria-hidden="true" style="overflow: hidden; background: #E9C27A; color: #193325; padding: 14px 0"><div class="mq" style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(40px,5vw,72px); line-height: 1.1"><span style="white-space: nowrap; padding-right: 40px">Love the life you live · Caribbean Wellness Saint Lucia · Love the life you live · Caribbean Wellness Saint Lucia ·</span><span style="white-space: nowrap; padding-right: 40px">Love the life you live · Caribbean Wellness Saint Lucia · Love the life you live · Caribbean Wellness Saint Lucia ·</span></div></div>
+
+<section style="background: #F4EFEA; color: #193325; padding: 96px clamp(20px,4vw,56px)">
+<div style="max-width: 1400px; margin: 0 auto">
+<h2 class="rv" style="margin: 0 0 40px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px,4.5vw,72px); line-height: 1">Four ways in</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px">
+<a href="#" style="text-decoration: none; color: #193325; display: flex; flex-direction: column; gap: 14px"><div class="zoom"><img src="/_blob/abfc4ef52098ff9bdd7a6a6bef576390" alt="Priest Kailash with a calabash bowl" style="width: 100%; aspect-ratio: 3/4; object-fit: cover"></div><span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">Sit with Priest Kailash</span><span style="font-size: 17px; line-height: 1.5; color: #3b5446">A consultation, online or in person. [Length and price.]</span></a>
+<a href="#" style="text-decoration: none; color: #193325; display: flex; flex-direction: column; gap: 14px"><div class="zoom"><img src="/_blob/aa4ef7a66002fa4466a47a58380b00ea" alt="Group outside the wooden cabins" style="width: 100%; aspect-ratio: 3/4; object-fit: cover"></div><span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">Stay for a detox</span><span style="font-size: 17px; line-height: 1.5; color: #3b5446">7, 14 or 21 days in the cabins, fed from the kitchen.</span></a>
+<a href="#" style="text-decoration: none; color: #193325; display: flex; flex-direction: column; gap: 14px"><div class="zoom"><img src="/_blob/3ff64333bdb55317a131b2301f081528" alt="Chef in a robe cutting a tray bake" style="width: 100%; aspect-ratio: 3/4; object-fit: cover"></div><span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">Train at the school</span><span style="font-size: 17px; line-height: 1.5; color: #3b5446">The Herbal Physician School. [Next intake, length, places.]</span></a>
+<a href="#" style="text-decoration: none; color: #193325; display: flex; flex-direction: column; gap: 14px"><div class="zoom"><img src="/_blob/03a83a2d2af009740a6d62dc4598c1e4" alt="The Answer tincture" style="width: 100%; aspect-ratio: 3/4; object-fit: cover"></div><span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">Take it home</span><span style="font-size: 17px; line-height: 1.5; color: #3b5446">49 remedies, wildcrafted on the island and shipped to you.</span></a>
+</div>
+</div>
+</section>
+
+<section style="padding: 96px clamp(20px,4vw,56px); max-width: 1400px; margin: 0 auto; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: baseline; margin-bottom: 32px"><h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px,4.5vw,72px); line-height: 1">From the symposium</h2><a href="#">See the full gallery</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); grid-auto-rows: 260px; gap: 12px">
+<img src="/_blob/a18ca48ce4057a4e699799fa6853a275" alt="The symposium stage and banner" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px; grid-row: span 2">
+<img src="/_blob/c973ba3ae5ee6bba6a067afc6ccb3587" alt="Speaker in an orange turban" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; border-radius: 8px">
+<div style="background: #0f2318; border-radius: 8px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px"><span style="font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1.1">Student testimonies</span><a href="#" style="display: flex; align-items: center; gap: 12px; text-decoration: none"><svg aria-hidden="true" class="pulse" width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="none" stroke="#E9C27A" stroke-width="1.5"></circle><path d="M18 15l12 7-12 7z" fill="#E9C27A"></path></svg><span>Play the video</span></a></div>
+<img src="/_blob/9ccec44221ffa5cd6e57641b232d338a" alt="Evening speaker" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px; grid-column: span 2">
+</div>
+</section>
+
+<section style="background: #0f2318; padding: 96px clamp(20px,4vw,56px)">
+<div style="max-width: 1400px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px,4.5vw,72px); line-height: 1">What we eat is <i style="color: #E9C27A">medicine too.</i></h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #d7e2da">Plant-based, island-grown and cooked over wood. Breadfruit, callaloo, dal, turmeric patties.</p>
+</div>
+<div style="flex: 1 1 560px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px">
+<img src="/_blob/b2e5c6332e3129eab9b30d7c241edc56" alt="Skillet over a smoking fire" style="width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 8px">
+<img src="/_blob/192174fe157e82c303eb34a87d7a668e" alt="Quinoa, callaloo and dal" style="width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 8px">
+<img src="/_blob/451c9913ed668c141cf8fd00344772e0" alt="Two chefs with patties and salad" style="width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 8px">
+</div>
+</div>
+</section>
+
+<section style="padding: 96px clamp(20px,4vw,56px) 96px; max-width: 1400px; margin: 0 auto; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: baseline; margin-bottom: 28px"><h2 class="rv" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px,4.5vw,72px); line-height: 1">A day on the mountain</h2><span style="font-size: 15px; color: #c9d6ce">Scroll sideways</span></div>
+<div class="strip">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><img src="/_blob/c0ba0bb5ac570684be26080323ffcae5" alt="Chopping chives" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px"><figcaption style="display: flex; flex-direction: column; gap: 4px"><span style="color: #E9C27A; font-size: 15px">Morning</span><span style="font-family: 'Instrument Serif', serif; font-size: 28px">Herbs cut for the pot</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><img src="/_blob/553c7bf110c8c92b79124ddbfb94b8fe" alt="Priest Kailash with the group" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px"><figcaption style="display: flex; flex-direction: column; gap: 4px"><span style="color: #E9C27A; font-size: 15px">Mid-morning</span><span style="font-family: 'Instrument Serif', serif; font-size: 28px">Teaching outside the cabins</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><img src="/_blob/5c4f8f914e86d35152424f6acc26f7b5" alt="Coconut milk over the wood fire" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px"><figcaption style="display: flex; flex-direction: column; gap: 4px"><span style="color: #E9C27A; font-size: 15px">Midday</span><span style="font-family: 'Instrument Serif', serif; font-size: 28px">Cooking on the fire</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><img src="/_blob/90603b053ea2bbbc2340c61441b58a0b" alt="Breadfruit, beans and plantain" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px"><figcaption style="display: flex; flex-direction: column; gap: 4px"><span style="color: #E9C27A; font-size: 15px">Lunch</span><span style="font-family: 'Instrument Serif', serif; font-size: 28px">Breadfruit, beans, plantain</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><img src="/_blob/9ccec44221ffa5cd6e57641b232d338a" alt="Evening talk" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px"><figcaption style="display: flex; flex-direction: column; gap: 4px"><span style="color: #E9C27A; font-size: 15px">Evening</span><span style="font-family: 'Instrument Serif', serif; font-size: 28px">Talks and reasoning</span></figcaption></figure>
+</div>
+</section>
+
+<section style="padding: 0 clamp(20px,4vw,56px) 96px; max-width: 1400px; margin: 0 auto; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: baseline; margin-bottom: 32px"><h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px,4.5vw,64px); line-height: 1">The apothecary</h2><a href="#">Shop all</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="5">
+<a href="#" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px"><div class="zoom" style="border-radius: 999px 999px 8px 8px"><img src="{{p.img}}" alt="{{p.name}}" style="width: 100%; aspect-ratio: 1; object-fit: cover; display: block"></div><span style="font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1.05">{{p.name}}</span><span style="font-size: 16px; color: #E9C27A">{{p.price}}</span></a>
+</sc-for>
+</div>
+</section>
+
+<footer style="border-top: 1px solid rgba(244,239,234,0.25); padding: 40px clamp(20px,4vw,56px); display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; font-size: 15px; color: #c9d6ce"><span>Nature's answers for optimum health and wellbeing</span><span>[Address to confirm: Marc, Castries or Soufrière]</span></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4900}}'>
+class Component extends DCLogic {
+renderVals() {
+return { products: [
+{ name: 'The Answer', price: 'US$25', img: '/_blob/03a83a2d2af009740a6d62dc4598c1e4' },
+{ name: 'Blue Vervaine', price: '$20', img: '/_blob/86fa31d9c716b1e075e2daa87cb82fd4' },
+{ name: 'Restful Tea', price: '$35', img: '/_blob/17485f8a6cd915afa337ed8bcd59f761' },
+{ name: 'Gut Balance', price: '$35.70', img: '/_blob/8e5c63ae4793493e74985eb8399bac1d' },
+{ name: 'Seamoss Soaps', price: '$25', img: '/_blob/37f07d0e094039bfb04e7e178a4be4b6' }
+] };
+}
+}
+</script>
+</body>
+</html>

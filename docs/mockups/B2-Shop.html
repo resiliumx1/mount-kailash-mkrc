@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B · Shop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF9F6}
+a{color:#193325}a:hover{color:#3D715D}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.pc{animation:pop .5s cubic-bezier(.2,.7,.2,1) both;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.pc:hover{transform:translateY(-8px);box-shadow:0 24px 40px rgba(25,51,37,.12)}
+.pc img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.pc:hover img{transform:scale(1.1) rotate(-4deg)}
+.wash{transition:background-color .6s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: Jost, sans-serif; color: #193325; background: #FBF9F6">
+<nav style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; padding: 20px clamp(20px,4vw,48px); border-bottom: 1px solid #e6e0d8">
+<a href="B-LabelApothecary.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><img src="/_blob/dfde1a157db12b0d3e2415385b6c9420" alt="" style="width: 40px; height: 40px"><span style="font-size: 15px; font-weight: 600; letter-spacing: 0.04em">MOUNT KAILASH</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 16px"><a href="#" style="text-decoration: none; font-weight: 500">Shop by need</a><a href="#" style="text-decoration: none">Bundles</a><a href="#" style="text-decoration: none">Consultations</a><a href="B4-Cart.dc.html" style="text-decoration: none; background: #193325; color: #fff; padding: 10px 18px; border-radius: 999px">Cart ({{count}})</a></div>
+</nav>
+<header class="wash" style="{{wash}}">
+<div style="max-width: 1360px; margin: 0 auto; padding: 56px clamp(20px,4vw,48px) 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 16px; color: #536b5d">The shop</span><h1 style="margin: 0; font-size: clamp(48px,6vw,88px); line-height: 0.95; font-weight: 400; letter-spacing: -0.03em">{{heading}}</h1></div>
+<span style="font-size: 17px; color: #3b5446">{{shownCount}} remedies</span>
+</div>
+</header>
+<div style="max-width: 1360px; margin: 0 auto; padding: 32px clamp(20px,4vw,48px) 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<aside style="flex: 1 1 220px; max-width: 280px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; color: #536b5d; margin-bottom: 4px">Filter by need</span>
+<sc-for list="{{needs}}" as="n" hint-placeholder-count="7"><button type="button" onClick="{{n.pick}}" style="{{n.style}}"><span style="{{n.dot}}"></span>{{n.label}}</button></sc-for>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #536b5d; margin-top: 20px">Sort<select onChange="{{sort}}" style="font: inherit; font-size: 16px; color: #193325; background: #fff; border: 1px solid #ddd5cb; border-radius: 12px; padding: 12px; min-height: 46px"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="az">Name, A to Z</option></select></label>
+</aside>
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px">
+<sc-for list="{{shown}}" as="p" hint-placeholder-count="9">
+<article class="pc" style="background: #fff; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #ece6de">
+<a href="B3-Product.dc.html" style="{{p.plate}}"><img src="{{p.img}}" alt="{{p.name}}" style="width: 70%; aspect-ratio: 1; object-fit: cover; border-radius: 18px"></a>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="{{p.chip}}">{{p.cat}}</span>
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><h2 style="margin: 0; font-size: 18px; font-weight: 500; line-height: 1.25">{{p.name}}</h2><span style="font-size: 17px">{{p.priceText}}</span></div>
+<button type="button" onClick="{{p.add}}" style="{{p.btnStyle}}">{{p.btn}}</button>
+</div>
+</article>
+</sc-for>
+<a href="#" style="grid-column: 1 / -1; position: relative; min-height: 260px; border-radius: 24px; overflow: hidden; text-decoration: none; display: flex; align-items: flex-end"><img src="/_blob/451c9913ed668c141cf8fd00344772e0" alt="The kitchen team" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(25,51,37,0.85), rgba(25,51,37,0))"></span><span style="position: relative; padding: 32px; color: #fff; display: flex; flex-direction: column; gap: 8px; max-width: 520px"><span style="font-size: 34px; line-height: 1.05">Not sure what you need?</span><span style="font-size: 17px">Book a consultation with Priest Kailash</span></span></a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { cat: 'all', sort: 'featured', cart: {} }; }
+renderVals() {
+const C = {
+ pain: { label: 'Inflammation and pain', solid: '#C8571B', tint: '#FBE4D6' },
+ gut: { label: 'Gut and digestion', solid: '#2F7D3A', tint: '#DDF0DA' },
+ immune: { label: 'Immune defence', solid: '#0F7F93', tint: '#D5EFF3' },
+ calm: { label: 'Stress and sleep', solid: '#6A4BA8', tint: '#E9E1F6' },
+ women: { label: 'For women', solid: '#B83A6F', tint: '#FBE3EC' },
+ men: { label: 'For men', solid: '#8A6408', tint: '#FCF1CF' }
+};
+const P = [
+ { name: 'The Answer', price: 25, c: 'immune', img: '/_blob/03a83a2d2af009740a6d62dc4598c1e4' },
+ { name: 'Gully Root Leaves', price: 20, c: 'pain', img: '/_blob/686ff0fad88f1842901b8820fb0a2bc2' },
+ { name: 'Anamu Leaves', price: 75, c: 'pain', img: '/_blob/c40004abfc9f78cf5c700c03c2b919e2' },
+ { name: 'Gut Balance', price: 35.70, c: 'gut', img: '/_blob/8e5c63ae4793493e74985eb8399bac1d' },
+ { name: 'Pure Green', price: 45, c: 'gut', img: '/_blob/3988acdc7af2cbbb5c623efd8e617446' },
+ { name: 'Soursop Leaves', price: 20, c: 'immune', img: '/_blob/1980166888f84e23f62dce66926342d0' },
+ { name: 'Blue Vervaine', price: 20, c: 'immune', img: '/_blob/86fa31d9c716b1e075e2daa87cb82fd4' },
+ { name: 'Restful Tea', price: 35, c: 'calm', img: '/_blob/17485f8a6cd915afa337ed8bcd59f761' },
+ { name: 'Tranquility', price: 60, c: 'calm', img: '/_blob/52483120eb89542c89341ea01358426a' },
+ { name: 'Nerve Tonic Capsules', price: 100, c: 'calm', img: '/_blob/4eddf0f65d76fed3be425b2829abec99' },
+ { name: 'Queenly Tea Bundle', price: 99, c: 'women', img: '/_blob/85857cc20eabc529519fa248207568c3' },
+ { name: 'Super Female Wellness Package', price: 290, c: 'women', img: '/_blob/d372f28ce4377bcd7dd6f73847cc4af1' },
+ { name: 'Seamoss Soaps', price: 25, c: 'women', img: '/_blob/37f07d0e094039bfb04e7e178a4be4b6' },
+ { name: 'Viril-i-Tea', price: 33, c: 'men', img: '/_blob/cc6255c5f5fb39769722967ac2a53265' },
+ { name: 'Male Potency Kit', price: 130, c: 'men', img: '/_blob/9cc0457929579f760a3bea9e14b6b8a6' }
+];
+const money = (n) => '$' + (Math.round(n * 100) % 100 ? n.toFixed(2) : String(n));
+
+const st = this.state, cur = st.cat, cart = st.cart;
+const needs = [['all', 'All remedies', '#193325']].concat(Object.keys(C).map(k => [k, C[k].label, C[k].solid])).map(([k, label, col]) => ({ label,
+ pick: () => this.setState({ cat: k }),
+ style: `font: inherit; font-size: 16px; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 14px; border-radius: 14px; border: 0; color: #193325; background: ${cur === k ? (k === 'all' ? '#ece6de' : C[k].tint) : 'transparent'}; font-weight: ${cur === k ? 500 : 400}`,
+ dot: `width: 12px; height: 12px; border-radius: 50%; flex: none; background: ${col}` }));
+let list = P.filter(p => cur === 'all' || p.c === cur);
+if (st.sort === 'low') list = list.slice().sort((a, b) => a.price - b.price);
+if (st.sort === 'high') list = list.slice().sort((a, b) => b.price - a.price);
+if (st.sort === 'az') list = list.slice().sort((a, b) => a.name.localeCompare(b.name));
+const shown = list.map(p => ({ ...p, cat: C[p.c].label, priceText: money(p.price),
+ add: () => this.setState({ cart: { ...cart, [p.name]: (cart[p.name] || 0) + 1 } }),
+ btn: cart[p.name] ? `In cart (${cart[p.name]})` : 'Add to cart',
+ btnStyle: `margin-top: auto; font: inherit; font-size: 15px; cursor: pointer; border: 0; border-radius: 999px; padding: 12px; min-height: 44px; color: #fff; background: ${cart[p.name] ? C[p.c].solid : '#193325'}; transition: background .3s`,
+ plate: `aspect-ratio: 5/4; background: ${C[p.c].tint}; display: flex; align-items: center; justify-content: center`,
+ chip: `align-self: flex-start; font-size: 13px; font-weight: 500; color: ${C[p.c].solid}; border: 1px solid ${C[p.c].solid}; border-radius: 999px; padding: 3px 10px` }));
+return { needs, shown, shownCount: shown.length, heading: cur === 'all' ? 'All remedies' : C[cur].label,
+ wash: `background-color: ${cur === 'all' ? '#F4EFEA' : C[cur].tint}`,
+ count: Object.values(cart).reduce((a, b) => a + b, 0), sort: (e) => this.setState({ sort: e.target.value }) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+[
+ {
+  "category": "group_retreat",
+  "created_at": "2026-03-04T05:25:27.0277+00:00",
+  "description": null,
+  "display_order": 0,
+  "id": "ca2fbf8d-480e-4b23-810c-7e4c27c2204d",
+  "is_featured": false,
+  "thumbnail_url": null,
+  "title": "Family Reel ",
+  "video_url": "https://streamable.com/x76rx7"
+ },
+ {
+  "category": "experience",
+  "created_at": "2026-03-04T05:22:52.680919+00:00",
+  "description": null,
+  "display_order": 0,
+  "id": "8861912b-d763-47cb-aa91-86a351323b56",
+  "is_featured": false,
+  "thumbnail_url": null,
+  "title": "Fire talk (Retreat)",
+  "video_url": "https://streamable.com/w9h7za"
+ }
+]

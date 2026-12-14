@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A · Product page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0d120e}
+a{color:#F4EFEA}a:hover{color:#E8A36B}
+@keyframes glow{0%,100%{box-shadow:0 0 80px 10px rgba(232,163,107,.16)}50%{box-shadow:0 0 150px 34px rgba(232,163,107,.32)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.glow{animation:glow 5s ease-in-out infinite}.float{animation:float 6s ease-in-out infinite}
+.fade{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
+.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+.card{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.card:hover{transform:translateY(-8px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: Jost, sans-serif; color: #F4EFEA; background: #0d120e">
+<nav style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 24px clamp(20px,4vw,56px); border-bottom: 1px solid #222a23">
+<a href="A-FireAndForest.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none"><img src="/_blob/fddc556e039a9fd797170ea686fdb17c" alt="" style="width: 40px; height: 40px"><span style="font-size: 16px; font-weight: 500; letter-spacing: 0.04em">MOUNT KAILASH</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 16px"><a href="#" style="text-decoration: none">Remedies</a><a href="A3-Retreats.dc.html" style="text-decoration: none">Retreats</a><a href="A3-Retreats.dc.html" style="text-decoration: none">Consultations</a><a href="A4-Story.dc.html" style="text-decoration: none">Our story</a><a href="#" style="text-decoration: none">Cart ({{count}})</a></div>
+</nav>
+
+<section style="padding: 48px clamp(20px,4vw,56px) 96px; max-width: 1360px; margin: 0 auto; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 16px">
+<div class="glow" style="aspect-ratio: 1; border-radius: 32px; background: radial-gradient(circle at 50% 62%, #6a3a1a 0%, #2a1a10 42%, #111711 75%); display: flex; align-items: center; justify-content: center"><img class="float" src="/_blob/03a83a2d2af009740a6d62dc4598c1e4" alt="The Answer, vervine tincture" style="width: 58%; aspect-ratio: 1; object-fit: cover; border-radius: 24px"></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px"><img src="/_blob/5c4f8f914e86d35152424f6acc26f7b5" alt="The wood fire" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px"><img src="/_blob/c0ba0bb5ac570684be26080323ffcae5" alt="Herbs cut by hand" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px"><img src="/_blob/abfc4ef52098ff9bdd7a6a6bef576390" alt="Priest Kailash with a calabash" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px"></div>
+</div>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 24px; position: sticky; top: 24px">
+<span style="font-size: 15px; color: #a9a196"><a href="#" style="color: #a9a196">Remedies</a> / Flagship</span>
+<h1 style="margin: 0; font-size: clamp(56px,6vw,96px); line-height: 0.95; font-weight: 300; letter-spacing: -0.03em">The Answer</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #cfc7bc">Wildcrafted vervine, made into a tincture on the mountain. [One line from Priest Kailash on what it is for.]</p>
+<div style="display: flex; align-items: baseline; gap: 14px"><span style="font-size: 40px; font-weight: 300">US$25</span><span style="font-size: 19px; color: #8f897f; text-decoration: line-through">$34.50</span><span style="font-size: 16px; color: #8f897f">EC$67.50</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<div style="display: flex; align-items: center; border: 1px solid #3a433b; border-radius: 999px"><button type="button" aria-label="One fewer" onClick="{{dec}}" style="font: inherit; font-size: 22px; cursor: pointer; background: none; color: #F4EFEA; border: 0; width: 48px; height: 48px">−</button><span style="min-width: 28px; text-align: center; font-size: 18px">{{qty}}</span><button type="button" aria-label="One more" onClick="{{inc}}" style="font: inherit; font-size: 22px; cursor: pointer; background: none; color: #F4EFEA; border: 0; width: 48px; height: 48px">+</button></div>
+<button type="button" onClick="{{add}}" style="flex: 1; font: inherit; font-size: 17px; cursor: pointer; background: #E8A36B; color: #1a120b; border: 0; border-radius: 999px; min-height: 52px; padding: 0 28px; font-weight: 500">{{addLabel}}</button>
+</div>
+<div role="tablist" style="display: flex; gap: 8px; border-bottom: 1px solid #2b332c">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+</div>
+<sc-if value="{{tabStory}}" hint-placeholder-val="{{ true }}"><p class="fade" style="margin: 0; font-size: 18px; line-height: 1.65; color: #d2cabd">Vervine grows wild on the hills around the centre. It is gathered by hand, cut, and steeped into a tincture in small batches. [How long it steeps, who makes it, what the name means.]</p></sc-if>
+<sc-if value="{{tabUse}}" hint-placeholder-val="{{ false }}"><div class="fade" style="display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; font-size: 16px"><span style="background: #161d17; border-radius: 16px; padding: 16px">Dose<br><b style="font-weight: 500">[drops, times a day]</b></span><span style="background: #161d17; border-radius: 16px; padding: 16px">Best with<br><b style="font-weight: 500">[water, tea, before meals]</b></span><span style="background: #161d17; border-radius: 16px; padding: 16px">Size<br><b style="font-weight: 500">[ml]</b></span><span style="background: #161d17; border-radius: 16px; padding: 16px">Lasts<br><b style="font-weight: 500">[weeks]</b></span></div></sc-if>
+<sc-if value="{{tabIn}}" hint-placeholder-val="{{ false }}"><p class="fade" style="margin: 0; font-size: 18px; line-height: 1.65; color: #d2cabd">Wildcrafted vervine. [Full ingredient list and base.] Made in Saint Lucia.</p></sc-if>
+<p style="margin: 0; font-size: 15px; color: #8f897f; display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8A36B" stroke-width="1.6"><path d="M3 7h13v10H3zM16 10h4l1 3v4h-5"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="18" cy="18" r="1.6"></circle></svg>Ships from Saint Lucia. [Delivery times and regions.]</p>
+</div>
+</section>
+
+<section style="position: relative; min-height: 520px; display: flex; align-items: center; overflow: hidden">
+<img src="/_blob/b2e5c6332e3129eab9b30d7c241edc56" alt="Smoke rising from a skillet over the fire" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,18,14,0.92) 0%, rgba(13,18,14,0.4) 70%)"></div>
+<div class="rv" style="position: relative; padding: 64px clamp(20px,4vw,56px); max-width: 640px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: clamp(40px,4.5vw,68px); line-height: 1; font-weight: 300">Not sure it is the right one for you?</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #e5ddd2">Priest Kailash will tell you what to take and what to skip.</p>
+<a href="A3-Retreats.dc.html" style="align-self: flex-start; text-decoration: none; background: #F4EFEA; color: #0d120e; padding: 14px 26px; border-radius: 999px; font-weight: 500">Book a consultation</a>
+</div>
+</section>
+
+<section style="padding: 96px clamp(20px,4vw,56px); max-width: 1360px; margin: 0 auto; box-sizing: border-box">
+<h2 style="margin: 0 0 28px; font-size: 36px; font-weight: 300">Taken alongside</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px">
+<sc-for list="{{related}}" as="p" hint-placeholder-count="4">
+<a href="#" class="card" style="text-decoration: none; background: #161d17; border-radius: 24px; padding: 16px 16px 22px; display: flex; flex-direction: column; gap: 14px"><div style="aspect-ratio: 1; border-radius: 16px; background: radial-gradient(circle at 50% 70%, #3a2a1c 0%, #161d17 70%); display: flex; align-items: center; justify-content: center"><img src="{{p.img}}" alt="{{p.name}}" style="width: 76%; aspect-ratio: 1; object-fit: cover; border-radius: 14px"></div><div style="display: flex; justify-content: space-between; gap: 12px"><span style="font-size: 19px">{{p.name}}</span><span style="color: #E8A36B">{{p.price}}</span></div></a>
+</sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { qty: 1, tab: 'story', inCart: 0 }; }
+renderVals() {
+const st = this.state;
+const tabs = [['story', 'The story'], ['use', 'How to take it'], ['in', 'What is in it']].map(([k, label]) => ({ label, pick: () => this.setState({ tab: k }),
+ style: `font: inherit; font-size: 16px; cursor: pointer; background: none; border: 0; padding: 12px 6px; min-height: 44px; color: ${st.tab === k ? '#F4EFEA' : '#8f897f'}; border-bottom: 2px solid ${st.tab === k ? '#E8A36B' : 'transparent'}` }));
+return {
+ qty: st.qty, count: st.inCart, tabs, tabStory: st.tab === 'story', tabUse: st.tab === 'use', tabIn: st.tab === 'in',
+ inc: () => this.setState({ qty: st.qty + 1 }), dec: () => this.setState({ qty: Math.max(1, st.qty - 1) }),
+ add: () => this.setState({ inCart: st.inCart + st.qty }),
+ addLabel: st.inCart ? `Added (${st.inCart}) · add ${st.qty} more` : `Add to cart · US$${(25 * st.qty).toFixed(2)}`,
+ related: [
+  { name: 'Blue Vervaine', price: '$20', img: '/_blob/86fa31d9c716b1e075e2daa87cb82fd4' },
+  { name: 'Nerve Tonic Capsules', price: '$100', img: '/_blob/4eddf0f65d76fed3be425b2829abec99' },
+  { name: 'Restful Tea', price: '$35', img: '/_blob/17485f8a6cd915afa337ed8bcd59f761' },
+  { name: 'Soursop Leaves', price: '$20', img: '/_blob/1980166888f84e23f62dce66926342d0' }
+ ] };
+}
+}
+</script>
+</body>
+</html>

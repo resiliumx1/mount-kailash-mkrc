@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B · Colour-coded apothecary</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF9F6}
+a{color:#193325}a:hover{color:#3D715D}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes toast{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.pc{animation:pop .5s cubic-bezier(.2,.7,.2,1) both;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.pc:hover{transform:translateY(-8px);box-shadow:0 24px 40px rgba(25,51,37,.12)}
+.pc img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.pc:hover img{transform:scale(1.1) rotate(-4deg)}
+.tile{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.tile:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tile img{transition:transform .5s}.tile:hover img{transform:scale(1.15) rotate(8deg)}
+.bob{animation:bob 5s ease-in-out infinite}
+.wash{transition:background-color .6s ease}
+.toast{animation:toast .35s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: Jost, sans-serif; color: #193325; background: #FBF9F6">
+
+<nav style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; padding: 20px clamp(20px,4vw,48px); border-bottom: 1px solid #e6e0d8">
+<a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><img src="/_blob/dfde1a157db12b0d3e2415385b6c9420" alt="" style="width: 40px; height: 40px"><span style="font-size: 15px; font-weight: 600; letter-spacing: 0.04em">MOUNT KAILASH</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 16px"><a href="B2-Shop.dc.html" style="text-decoration: none">Shop by need</a><a href="#" style="text-decoration: none">Bundles</a><a href="#" style="text-decoration: none">Consultations</a><a href="#" style="text-decoration: none">Retreats</a><a href="B4-Cart.dc.html" style="text-decoration: none; background: #193325; color: #fff; padding: 10px 18px; border-radius: 999px">Cart ({{cartCount}})</a></div>
+</nav>
+
+<div class="wash" style="{{washStyle}}">
+<section style="padding: 64px clamp(20px,4vw,48px) 48px; max-width: 1360px; margin: 0 auto; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: stretch">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
+<h1 style="margin: 0; font-size: clamp(48px,6vw,96px); line-height: 0.95; font-weight: 400; letter-spacing: -0.03em">Find what your body is asking for.</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.5; max-width: 460px; color: #3b5446">Every Mount Kailash remedy wears a colour. Pick the colour for what you are dealing with and the shop, the bundles and the advice all follow it.</p>
+<div style="display: flex; align-items: center; gap: 16px; background: #fff; border-radius: 20px; padding: 14px; max-width: 520px; border: 1px solid #e6e0d8">
+<img src="/_blob/03a83a2d2af009740a6d62dc4598c1e4" alt="The Answer tincture" class="bob" style="width: 88px; height: 88px; object-fit: cover; border-radius: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px; flex: 1"><span style="font-size: 18px; font-weight: 500">The Answer</span><span style="font-size: 15px; color: #536b5d">Wildcrafted vervine tincture</span></div>
+<span style="font-size: 18px; font-weight: 500">US$25</span>
+</div>
+</div>
+<div style="flex: 1 1 520px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="6">
+<button type="button" class="tile" onClick="{{t.pick}}" style="{{t.tileStyle}}">
+<span style="display: flex; flex-direction: column; gap: 6px; text-align: left"><span style="font-size: 22px; font-weight: 500; line-height: 1.1">{{t.label}}</span><span style="font-size: 15px; opacity: 0.8">{{t.hint}}</span></span>
+<img src="{{t.img}}" alt="" style="width: 72px; height: 72px; object-fit: cover; border-radius: 50%; align-self: flex-end">
+</button>
+</sc-for>
+</div>
+</section>
+
+</div>
+<section style="padding: 40px clamp(20px,4vw,48px) 64px; max-width: 1360px; margin: 0 auto; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; align-items: center">
+<sc-for list="{{pills}}" as="c" hint-placeholder-count="7">
+<button type="button" onClick="{{c.pick}}" style="{{c.pillStyle}}">{{c.label}}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px">
+<sc-for list="{{shown}}" as="p" hint-placeholder-count="8">
+<article class="pc" style="background: #fff; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #ece6de">
+<div style="{{p.plate}}"><img src="{{p.img}}" alt="{{p.name}}" style="width: 70%; aspect-ratio: 1; object-fit: cover; border-radius: 18px"></div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px">
+<span style="{{p.chip}}">{{p.cat}}</span>
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><h3 style="margin: 0; font-size: 19px; font-weight: 500">{{p.name}}</h3><span style="font-size: 18px">{{p.price}}</span></div>
+<button type="button" onClick="{{p.add}}" style="{{p.btnStyle}}">{{p.btn}}</button>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section style="position: relative; margin: 0 clamp(20px,4vw,48px); border-radius: 32px; overflow: hidden; min-height: 520px; display: flex; align-items: flex-end">
+<img src="/_blob/c0ba0bb5ac570684be26080323ffcae5" alt="Hands chopping fresh herbs" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(25,51,37,0.85) 0%, rgba(25,51,37,0) 70%)"></div>
+<div style="position: relative; padding: clamp(28px,4vw,56px); color: #fff; max-width: 720px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(36px,4vw,60px); line-height: 1; font-weight: 400">Every bottle starts as a leaf on the mountain.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.5">Wildcrafted and prepared by hand in Saint Lucia. [How long from harvest to bottle.]</p>
+</div>
+</section>
+
+<section style="padding: 96px clamp(20px,4vw,48px); max-width: 1360px; margin: 0 auto; box-sizing: border-box">
+<h2 style="margin: 0 0 28px; font-size: clamp(32px,3.5vw,48px); font-weight: 400">Bundles that do the choosing for you</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<a href="#" style="text-decoration: none; background: #FBE3EC; border-radius: 28px; padding: 28px; display: flex; gap: 20px; align-items: center"><img src="/_blob/d372f28ce4377bcd7dd6f73847cc4af1" alt="Super Female Wellness Package" style="width: 120px; height: 120px; object-fit: cover; border-radius: 20px"><span style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 21px; font-weight: 500">Super Female Wellness</span><span style="font-size: 17px">$290</span></span></a>
+<a href="#" style="text-decoration: none; background: #FCF1CF; border-radius: 28px; padding: 28px; display: flex; gap: 20px; align-items: center"><img src="/_blob/9cc0457929579f760a3bea9e14b6b8a6" alt="Male Potency Kit" style="width: 120px; height: 120px; object-fit: cover; border-radius: 20px"><span style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 21px; font-weight: 500">Male Potency Kit</span><span style="font-size: 17px">$130</span></span></a>
+<a href="#" style="text-decoration: none; background: #E9E1F6; border-radius: 28px; padding: 28px; display: flex; gap: 20px; align-items: center"><img src="/_blob/85857cc20eabc529519fa248207568c3" alt="Queenly Tea Bundle" style="width: 120px; height: 120px; object-fit: cover; border-radius: 20px"><span style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 21px; font-weight: 500">Queenly Tea Bundle</span><span style="font-size: 17px">$99</span></span></a>
+</div>
+</section>
+
+<section style="background: #193325; color: #F4EFEA; display: flex; flex-wrap: wrap">
+<img src="/_blob/553c7bf110c8c92b79124ddbfb94b8fe" alt="Priest Kailash with a group outside the cabins" style="flex: 1 1 480px; min-height: 420px; max-width: 100%; object-fit: cover">
+<div style="flex: 1 1 420px; padding: clamp(32px,5vw,72px); display: flex; flex-direction: column; justify-content: center; gap: 20px">
+<h2 style="margin: 0; font-size: clamp(36px,4vw,56px); line-height: 1; font-weight: 400">Not sure which colour is yours?</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #d7e2da">Book a consultation with Priest Kailash, online or on the mountain. [Length and price.]</p>
+<a href="#" style="align-self: flex-start; text-decoration: none; background: #F4EFEA; color: #193325; padding: 14px 26px; border-radius: 999px; font-weight: 500">Book a consultation</a>
+</div>
+</section>
+
+<footer style="padding: 40px clamp(20px,4vw,48px); display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; font-size: 15px; color: #536b5d"><span>Nature's answers for optimum health and wellbeing</span><span>Product colours and need tags are a guess for this mockup; real tags come from the shop data.</span></footer>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+<div class="toast" role="status" style="position: fixed; right: 24px; bottom: 24px; z-index: 10; background: #193325; color: #fff; border-radius: 18px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; box-shadow: 0 20px 40px rgba(0,0,0,.2)"><img src="{{toastImg}}" alt="" style="width: 48px; height: 48px; border-radius: 10px; object-fit: cover"><span style="display: flex; flex-direction: column"><b style="font-weight: 500">{{toastName}} added</b><span style="font-size: 14px; opacity: .8">{{cartCount}} in your cart · {{cartTotal}}</span></span></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { cat: 'all', cart: {}, last: null }; }
+renderVals() {
+const C = {
+ pain: { label: 'Inflammation and pain', hint: 'Joints, aches', solid: '#C8571B', tint: '#FBE4D6', img: '/_blob/686ff0fad88f1842901b8820fb0a2bc2' },
+ gut: { label: 'Gut and digestion', hint: 'Bloating, balance', solid: '#2F7D3A', tint: '#DDF0DA', img: '/_blob/8e5c63ae4793493e74985eb8399bac1d' },
+ immune: { label: 'Immune defence', hint: 'Colds, recovery', solid: '#0F7F93', tint: '#D5EFF3', img: '/_blob/1980166888f84e23f62dce66926342d0' },
+ calm: { label: 'Stress and sleep', hint: 'Nerves, rest', solid: '#6A4BA8', tint: '#E9E1F6', img: '/_blob/17485f8a6cd915afa337ed8bcd59f761' },
+ women: { label: 'For women', hint: 'Cycle, fertility', solid: '#B83A6F', tint: '#FBE3EC', img: '/_blob/d372f28ce4377bcd7dd6f73847cc4af1' },
+ men: { label: 'For men', hint: 'Vitality', solid: '#8A6408', tint: '#FCF1CF', img: '/_blob/cc6255c5f5fb39769722967ac2a53265' }
+};
+const P = [
+ { name: 'Gully Root Leaves', price: '$20', c: 'pain', img: '/_blob/686ff0fad88f1842901b8820fb0a2bc2' },
+ { name: 'Anamu Leaves', price: '$75', c: 'pain', img: '/_blob/c40004abfc9f78cf5c700c03c2b919e2' },
+ { name: 'Gut Balance', price: '$35.70', c: 'gut', img: '/_blob/8e5c63ae4793493e74985eb8399bac1d' },
+ { name: 'Pure Green', price: '$45', c: 'gut', img: '/_blob/3988acdc7af2cbbb5c623efd8e617446' },
+ { name: 'Soursop Leaves', price: '$20', c: 'immune', img: '/_blob/1980166888f84e23f62dce66926342d0' },
+ { name: 'Blue Vervaine', price: '$20', c: 'immune', img: '/_blob/86fa31d9c716b1e075e2daa87cb82fd4' },
+ { name: 'Restful Tea', price: '$35', c: 'calm', img: '/_blob/17485f8a6cd915afa337ed8bcd59f761' },
+ { name: 'Tranquility', price: '$60', c: 'calm', img: '/_blob/52483120eb89542c89341ea01358426a' },
+ { name: 'Nerve Tonic Capsules', price: '$100', c: 'calm', img: '/_blob/4eddf0f65d76fed3be425b2829abec99' },
+ { name: 'Queenly Tea Bundle', price: '$99', c: 'women', img: '/_blob/85857cc20eabc529519fa248207568c3' },
+ { name: 'Viril-i-Tea', price: '$33', c: 'men', img: '/_blob/cc6255c5f5fb39769722967ac2a53265' },
+ { name: 'Seamoss Soaps', price: '$25', c: 'women', img: '/_blob/37f07d0e094039bfb04e7e178a4be4b6' }
+];
+const cur = this.state.cat;
+const cart = this.state.cart;
+const add = (p) => () => { const n = { ...cart, [p.name]: (cart[p.name] || 0) + 1 }; this.setState({ cart: n, last: p.name }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ last: null }), 2600); };
+const cartCount = Object.values(cart).reduce((a, b) => a + b, 0);
+const total = P.reduce((a, p) => a + (cart[p.name] || 0) * parseFloat(p.price.replace('$', '')), 0);
+const lastP = P.find(p => p.name === this.state.last);
+const pick = (k) => () => this.setState({ cat: cur === k ? 'all' : k });
+const keys = Object.keys(C);
+const tiles = keys.map(k => ({ ...C[k], pick: pick(k),
+ tileStyle: `font: inherit; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; padding: 20px; min-height: 150px; border-radius: 24px; border: 2px solid ${cur === k ? C[k].solid : 'transparent'}; background: ${C[k].tint}; color: #1b241e` }));
+const pills = [{ k: 'all', label: 'All remedies', solid: '#193325' }].concat(keys.map(k => ({ k, label: C[k].label, solid: C[k].solid }))).map(o => ({ label: o.label,
+ pick: () => this.setState({ cat: o.k }),
+ pillStyle: `font: inherit; font-size: 15px; cursor: pointer; min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1.5px solid ${o.solid}; background: ${cur === o.k ? o.solid : '#fff'}; color: ${cur === o.k ? '#fff' : o.solid}` }));
+const shown = P.filter(p => cur === 'all' || p.c === cur).map(p => ({ ...p, cat: C[p.c].label, add: add(p),
+ btn: cart[p.name] ? `In cart (${cart[p.name]}) · add another` : 'Add to cart',
+ btnStyle: `font: inherit; font-size: 15px; cursor: pointer; border: 0; border-radius: 999px; padding: 12px; min-height: 44px; transition: background .3s; background: ${cart[p.name] ? C[p.c].solid : '#193325'}; color: #fff`,
+ plate: `aspect-ratio: 5/4; background: ${C[p.c].tint}; display: flex; align-items: center; justify-content: center`,
+ chip: `align-self: flex-start; font-size: 13px; font-weight: 500; color: ${C[p.c].solid}; border: 1px solid ${C[p.c].solid}; border-radius: 999px; padding: 3px 10px` }));
+const washStyle = `background-color: ${cur === 'all' ? '#FBF9F6' : C[cur].tint}`;
+return { tiles, pills, shown, cartCount, washStyle, toast: !!lastP, toastName: lastP ? lastP.name : '', toastImg: lastP ? lastP.img : '', cartTotal: '$' + total.toFixed(2) };
+}
+}
+</script>
+</body>
+</html>

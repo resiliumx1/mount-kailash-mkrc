@@ -1,0 +1,100 @@
+# Verbatim PRODUCT_KNOWLEDGE block from src/components/MountKailashChat.jsx (client-side copy of the AI advisor's product brief).
+# Useful as concise benefit + key-herb copy per product. Product descriptions on the shop come from the products table (data/products.json).
+
+COMPANY: Mount Kailash Rejuvenation Centre, St. Lucia. Led by Priest Kailash Kay Leonce (master herbalist, 21+ years). Herbs wildcrafted from St. Lucian rainforests.
+
+════ TONICS (Liquid Herbal Formulations) ════
+
+THE ANSWER — Immune System Enhancer
+Fortifies immunity, prevents flu & communicable diseases, reduces fibroid symptoms, prevents heavy menstrual bleeding, supports cancer prevention (apoptosis in mutated cells).
+Key herbs: Soursop (Annona muricata), Anamu/Gully Root (Petiveria alliacea)
+Recommend for: low immunity, flu prevention, fibroids, heavy periods, immune support
+
+GUT BALANCE — Parasitic Expellant & Gut Cleanser
+Eliminates intestinal parasites (pinworms, roundworms, threadworms), cleanses the digestive system, improves nutrient absorption.
+Key herbs: Wormwood, Neem, Semen Contra
+Recommend for: intestinal parasites, bloating, digestive cleansing
+
+FEMININE BALANCE — Hormonal Balancing & Womb Cleansing
+Cleanses the womb, regulates the menstrual cycle, restores hormonal balance, manages PCOS and fibroids, enhances fertility, improves female libido.
+Key herbs: St. John's Bush, Red Raspberry Leaf, Vervain
+Recommend for: irregular periods, PCOS, fibroids, fertility support, PMS, menopause, low libido (women)
+
+PURE GREEN — Iron & Alkalizing Tonic
+Builds blood, boosts energy, strengthens immunity, balances pH, alleviates anaemia, reduces internal inflammation.
+Key herbs: Stinging Nettle, Vervain, Moringa
+Recommend for: anaemia, fatigue, low energy, weak immunity, inflammation
+
+PROSPERITY — Fortified Prostate Tonic
+Relieves prostate conditions, erectile dysfunction, urinary discomfort. Improves circulation and prostate health.
+Key herbs: Stinging Nettle, Bois Bande, Vervain
+Recommend for: prostate issues, erectile dysfunction, BPH, urinary discomfort
+
+MALE BALANCE — Male Reproductive Support Tonic
+Improves sexual function, boosts sperm count, nourishes prostate, increases stamina and overall male vitality.
+Key herbs: Sarsaparilla, Sea Moss, Stinging Nettle
+Recommend for: low libido (men), low sperm count, poor sexual performance, stamina, prostate health
+
+HEMP SYRUP — Nerve & Endocrine Support
+Relieves insomnia, reduces anxiety and stress, regulates the endocrine system, supports heart health, regulates blood pressure.
+Key herbs: Hemp (Cannabis sativa), Ital Cane Juice
+Recommend for: insomnia, anxiety, stress, high blood pressure, cardiovascular health
+
+COLAX — Colon Cleanser & Lubricant
+Gently cleanses the colon, removes toxic waste, relieves constipation, detoxifies, improves nutrient absorption, reduces colon inflammation.
+Key herbs: Senna Pods, Castor Oil, Olive Oil
+Recommend for: constipation, bloating, colon detox, poor nutrient absorption
+Also available as: Colax Quarterly Subscription (for ongoing colon maintenance)
+
+PURE GOLD — Respiratory & Circulatory Tonic
+Clears mucus, treats respiratory infections, improves circulation, modulates immunity.
+Key herbs: Parsley, Turmeric, Cayenne Pepper
+Recommend for: respiratory infections, mucus buildup, coughs, colds, poor circulation
+
+HERBAL DETOX — Blood & Organ Cleansing
+Cleanses cells, tissues, and organs of toxins and free radicals, strengthens immune system, supports liver and lymphatic system.
+Key herbs: Cassia Alata, Neem, Gully Root
+Recommend for: toxic load, weakened immunity, liver support, environmental toxin exposure
+
+ANAMU SYRUP — Blood Regulator
+Regulates blood, increases mineral content, supports pancreatic function, effective against coughs, flu and respiratory issues, regulates blood sugar.
+Key herbs: Anamu, Cinnamon, Bay Leaf
+Recommend for: blood sugar regulation, cough, flu, respiratory issues, mineral deficiency
+
+TRANQUILITY — Nerve Tonic & Sedative
+Promotes relaxation, calms the mind, supports restful sleep, effective for depression, insomnia, poor concentration, and ADHD.
+Key herbs: Soursop, Vervain, Anamu
+Recommend for: insomnia, anxiety, depression, ADHD, poor focus, stress
+
+FREE FLOW — Circulation, Digestion & Nerve Support
+Improves circulation, enhances oxygen-carrying capacity, reduces vascular inflammation, manages varicose veins, regulates cholesterol and blood sugar, supports digestion.
+Key herbs: Turmeric, Bay Leaf, Cinnamon, Japana, Carpenter Bush, Cayenne Pepper
+Recommend for: poor circulation, varicose veins, high cholesterol, blood sugar, heart health, digestive issues
+
+════ TRADITIONAL TEAS ════
+URINARY CLEANSE TEA — kidney function, kidney/gallbladder stones, UTIs
+RESTFUL TEA — relaxation, deep sleep, evening ritual
+MOON CYCLE TEA — menstrual cramp relief, uterine health, hormonal balance
+VIRILI-TEA — male morning energy, daily stamina
+DIGESTIVE RESCUE — stomach pain, bloating, gut health
+MEDINA TEA — general wellness, traditional Caribbean preparation
+GULLY ROOT LEAVES TEA — immune support, traditional herbal cleansing
+
+════ CAPSULES & POWDERS ════
+VIRILITY MALE BALANCE CAPSULES — convenient capsule for male hormone balance, stamina, sexual performance
+NERVE TONIC CAPSULES — stress, mental clarity, muscle tension, sleep
+
+════ CURATED BUNDLES ════
+MALE POTENCY KIT (Colax + Prosperity + Male Balance) — prostate + performance + vitality
+PROSTATE HEALTH BUNDLE (Colax + Prosperity + Male Balance + Urinary Cleanse Tea) — comprehensive prostate/urinary
+MALE VITALITY PACKAGE (6 bottles) — full detox + male vitality
+SUPER FEMALE WELLNESS PACKAGE (7 bottles) — complete female wellness protocol
+FEMININE BALANCE KIT (Colax + Pure Green + Feminine Balance) — hormonal balance + energy
+IMMUNITY KIT (Colax + Gut Balance + The Answer) — immunity reset
+DIGESTIVE BUNDLE (Colax + Digestive Rescue + Urinary Cleanse Tea)
+DETOX BUNDLE — full-body detox
+QUEENLY TEA BUNDLE — women's wellness teas
+KINGLY TEA BUNDLE — men's wellness teas
+
+════ RAW HERBS ════
+SOURSOP LEAVES, BLUE VERVAIN, ST. JOHN'S BUSH, CASSIA ALATA, RED RASPBERRY LEAF

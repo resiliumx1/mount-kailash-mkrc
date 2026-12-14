@@ -1,0 +1,40 @@
+[
+ {
+  "id": "ef45d9a0-96a8-4056-bab0-82e177ab8b51",
+  "key": "currency_rate",
+  "updated_at": "2026-01-31T17:01:41.709265+00:00",
+  "value": {
+   "usd_to_xcd": 2.7
+  }
+ },
+ {
+  "id": "cb98cf63-20c7-4d32-bfc0-a05d7312477e",
+  "key": "whatsapp",
+  "updated_at": "2026-01-31T17:01:41.709265+00:00",
+  "value": {
+   "number": "+17582855195",
+   "sales_manager": "Goddess Itopia Archer"
+  }
+ },
+ {
+  "id": "1f2acc3b-0031-4afa-8cd0-785be0178d74",
+  "key": "store_info",
+  "updated_at": "2026-01-31T17:01:41.709265+00:00",
+  "value": {
+   "email": "goddessitopia@mountkailashslu.com",
+   "phone": "+13059429407"
+  }
+ },
+ {
+  "id": "5cb205bc-15d9-4f68-a171-b2157db7c02e",
+  "key": "saint_lucia_phone_1",
+  "updated_at": "2026-04-08T04:18:56.970549+00:00",
+  "value": "+17582855195"
+ },
+ {
+  "id": "7190cb23-ebcc-458e-bbc7-5ea332a22d2c",
+  "key": "saint_lucia_phone_2",
+  "updated_at": "2026-04-08T04:18:56.970549+00:00",
+  "value": "+17587223660"
+ }
+]

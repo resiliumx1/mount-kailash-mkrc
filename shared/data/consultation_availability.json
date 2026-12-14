@@ -1,0 +1,9 @@
+{
+  "_note": "SELECT snapshot 2026-12-14. Weekly schedule of practitioner 'Rt. Hon. Priest Kailash' (timezone America/St_Lucia). day_of_week 0=Sun. No future overrides exist. No intake questions exist (consultation_intake_questions is empty). consultation_settings.consultation (legacy Calendly-era values, not used by the wizard): title 'Private Healing Consultation', fee_usd 150, notice_hours 24, duration_minutes 30. The consultation_notifications key holds an admin notify email and was not exported.",
+  "weekly": [
+    {"day_of_week": 2, "day": "Tuesday", "start_time": "14:00", "end_time": "17:00", "is_active": true},
+    {"day_of_week": 4, "day": "Thursday", "start_time": "14:00", "end_time": "17:00", "is_active": true}
+  ],
+  "overrides_future": [],
+  "intake_questions": []
+}

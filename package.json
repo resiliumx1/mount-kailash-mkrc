@@ -1,0 +1,8 @@
+{
+  "name": "mount-kailash-redesign",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "build:all": "npm run build --workspaces --if-present"
+  }
+}

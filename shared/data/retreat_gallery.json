@@ -1,0 +1,112 @@
+[
+ {
+  "category": "experience",
+  "created_at": "2026-03-04T05:10:53.829985+00:00",
+  "custom_category_label": null,
+  "description": null,
+  "display_order": 0,
+  "id": "61bee189-17b8-419a-8022-a25d9b25517a",
+  "image_url": "https://mcwthjcpcajhvhwpuvvs.supabase.co/storage/v1/object/public/retreat-images/fe6293f8-5861-4309-8e9c-0929280c6754.webp",
+  "is_featured": false,
+  "title": "Yoga"
+ },
+ {
+  "category": "healing",
+  "created_at": "2026-03-04T05:11:33.547869+00:00",
+  "custom_category_label": null,
+  "description": null,
+  "display_order": 1,
+  "id": "45315c96-9f83-473a-9764-0bc3306e936b",
+  "image_url": "https://mcwthjcpcajhvhwpuvvs.supabase.co/storage/v1/object/public/retreat-images/b0419b6b-8b1a-42a8-b610-7f1fdf215ef7.webp",
+  "is_featured": false,
+  "title": "yoga"
+ },
+ {
+  "category": "experience",
+  "created_at": "2026-03-04T05:12:04.463689+00:00",
+  "custom_category_label": null,
+  "description": null,
+  "display_order": 2,
+  "id": "97b64560-2707-4aec-b1dc-531dd9f0f53a",
+  "image_url": "https://mcwthjcpcajhvhwpuvvs.supabase.co/storage/v1/object/public/retreat-images/e0831115-dffd-4f8e-8dd2-e2ab4c58def5.webp",
+  "is_featured": false,
+  "title": "Men's retreat"
+ },
+ {
+  "category": "experience",
+  "created_at": "2026-03-04T05:12:42.607415+00:00",
+  "custom_category_label": null,
+  "description": null,
+  "display_order": 3,
+  "id": "3b36ec89-bf30-41e9-8308-bc2fd3b00c7c",
+  "image_url": "https://mcwthjcpcajhvhwpuvvs.supabase.co/storage/v1/object/public/retreat-images/e35607e7-57a9-4a46-a459-b72e150235f4.webp",
+  "is_featured": false,
+  "title": "Sulfur Springs"
+ },
+ {
+  "category": "food",
+  "created_at": "2026-03-04T05:13:07.772742+00:00",
+  "custom_category_label": null,
+  "description": null,
+  "display_order": 4,
+  "id": "782481a6-aed1-4869-8323-ef94f11672bb",
+  "image_url": "https://mcwthjcpcajhvhwpuvvs.supabase.co/storage/v1/object/public/retreat-images/0a393640-fefe-4722-89bd-db991324736c.webp",
+  "is_featured": true,
+  "title": "Retreat Food"
+ },
+ {
+  "category": "food",
+  "created_at": "2026-03-04T05:13:27.620724+00:00",
+  "custom_category_label": null,
+  "description": null,
+  "display_order": 5,
+  "id": "ce384e50-3add-40ac-83b9-b42f4f2cde88",
+  "image_url": "https://mcwthjcpcajhvhwpuvvs.supabase.co/storage/v1/object/public/retreat-images/85a75941-3f13-463e-a16a-70dd4ac09e34.webp",
+  "is_featured": false,
+  "title": "Food"
+ },
+ {
+  "category": "experience",
+  "created_at": "2026-03-04T05:13:46.428851+00:00",
+  "custom_category_label": null,
+  "description": null,
+  "display_order": 6,
+  "id": "10bed275-5b7e-485d-b495-73818538c990",
+  "image_url": "https://mcwthjcpcajhvhwpuvvs.supabase.co/storage/v1/object/public/retreat-images/5ce49534-895b-4452-8606-74ef74469777.webp",
+  "is_featured": true,
+  "title": "Group photo"
+ },
+ {
+  "category": "experience",
+  "created_at": "2026-03-04T05:14:05.351841+00:00",
+  "custom_category_label": null,
+  "description": null,
+  "display_order": 7,
+  "id": "59e7d95a-e690-45c9-9cfd-c1abaccf7cb1",
+  "image_url": "https://mcwthjcpcajhvhwpuvvs.supabase.co/storage/v1/object/public/retreat-images/996ff181-3e2c-43cc-8d5d-26c245b4b725.webp",
+  "is_featured": true,
+  "title": "Group Retreat"
+ },
+ {
+  "category": "experience",
+  "created_at": "2026-03-04T05:14:47.302276+00:00",
+  "custom_category_label": null,
+  "description": null,
+  "display_order": 8,
+  "id": "44339bd3-cc28-4320-9f2a-096d46c2b010",
+  "image_url": "https://mcwthjcpcajhvhwpuvvs.supabase.co/storage/v1/object/public/retreat-images/baf5eb15-e522-4f71-bff2-e289ad3f3b5b.webp",
+  "is_featured": false,
+  "title": "Walk"
+ },
+ {
+  "category": "experience",
+  "created_at": "2026-03-04T05:15:07.894226+00:00",
+  "custom_category_label": null,
+  "description": null,
+  "display_order": 9,
+  "id": "0d941efc-0140-47b3-be08-3cf57e4005cf",
+  "image_url": "https://mcwthjcpcajhvhwpuvvs.supabase.co/storage/v1/object/public/retreat-images/ac3fb45d-c7df-42ff-84a0-16d0b8762930.webp",
+  "is_featured": false,
+  "title": "Scenery"
+ }
+]

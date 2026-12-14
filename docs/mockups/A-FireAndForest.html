@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A · Fire and forest</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0d120e}
+a{color:#F4EFEA}a:hover{color:#E8A36B}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1.5%,-2%)}}
+@keyframes rise{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:1}100%{transform:translateY(-760px) translateX(40px) scale(0.3);opacity:0}}
+@keyframes flick{0%,100%{opacity:.55}50%{opacity:.85}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes glow{0%,100%{box-shadow:0 0 80px 10px rgba(232,163,107,.18)}50%{box-shadow:0 0 140px 30px rgba(232,163,107,.32)}}
+.kb{animation:kb 26s ease-in-out infinite alternate}
+.ember{position:absolute;bottom:-10px;border-radius:50%;background:#FFB46B;box-shadow:0 0 10px 3px rgba(255,140,60,.8);animation:rise linear infinite}
+.heat{animation:flick 3.5s ease-in-out infinite}
+.w{display:inline-block;animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+.mq{display:flex;width:max-content;animation:mq 40s linear infinite}
+.row .t{transition:transform .5s cubic-bezier(.2,.7,.2,1),color .3s}.row:hover .t{transform:translateX(24px);color:#E8A36B}
+.row img{transition:transform .5s}.row:hover img{transform:scale(1.25) rotate(-6deg)}
+.card{transition:transform .5s cubic-bezier(.2,.7,.2,1),background .4s}.card:hover{transform:translateY(-10px);background:#1f2a20}
+.card img{transition:transform .6s}.card:hover img{transform:scale(1.08) rotate(-3deg)}
+.glow{animation:glow 5s ease-in-out infinite}
+.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: Jost, sans-serif; color: #F4EFEA; background: #0d120e">
+
+<section style="position: relative; min-height: 860px; display: flex; flex-direction: column; overflow: hidden">
+<img src="/_blob/5c4f8f914e86d35152424f6acc26f7b5" alt="Coconut milk poured into a skillet over a wood fire" class="kb" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%">
+<div class="heat" style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 85%, rgba(255,120,40,0.35) 0%, rgba(255,120,40,0) 55%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none"><sc-for list="{{embers}}" as="e" hint-placeholder-count="18"><span class="ember" style="{{e.s}}"></span></sc-for></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,18,14,0.55) 0%, rgba(13,18,14,0.05) 35%, rgba(13,18,14,0.2) 60%, #0d120e 100%)"></div>
+<nav style="position: relative; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 24px clamp(20px,4vw,56px)">
+<a href="#" style="display: flex; align-items: center; gap: 12px; text-decoration: none"><img src="/_blob/fddc556e039a9fd797170ea686fdb17c" alt="" style="width: 44px; height: 44px"><span style="font-size: 16px; font-weight: 500; letter-spacing: 0.04em">MOUNT KAILASH</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 16px"><a href="A2-Product.dc.html" style="text-decoration: none">Remedies</a><a href="A3-Retreats.dc.html" style="text-decoration: none">Retreats</a><a href="A3-Retreats.dc.html" style="text-decoration: none">Consultations</a><a href="A4-Story.dc.html" style="text-decoration: none">Our story</a><a href="#" style="text-decoration: none">Cart (0)</a></div>
+</nav>
+<div style="position: relative; margin-top: auto; padding: 0 clamp(20px,4vw,56px) 72px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
+<h1 style="margin: 0; font-size: clamp(56px,9vw,148px); line-height: 0.92; font-weight: 300; letter-spacing: -0.035em; max-width: 1000px"><span class="w" style="animation-delay: .1s">Medicine</span> <span class="w" style="animation-delay: .3s">starts</span> <span class="w" style="animation-delay: .5s">at</span> <span class="w" style="animation-delay: .7s">the</span> <span class="w" style="animation-delay: .9s; color: #FFC58F">fire.</span></h1>
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 360px">
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #e5ddd2">Wildcrafted remedies, plant-based food and healing stays from the hills of Saint Lucia.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="#" style="text-decoration: none; background: #E8A36B; color: #1a120b; padding: 14px 24px; border-radius: 999px; font-weight: 500">Shop remedies</a><a href="#" style="text-decoration: none; border: 1px solid rgba(244,239,234,0.5); padding: 14px 24px; border-radius: 999px">Book a consultation</a></div>
+</div>
+</div>
+</section>
+<div aria-hidden="true" style="overflow: hidden; border-top: 1px solid #2b332c; border-bottom: 1px solid #2b332c; padding: 18px 0; color: #8f897f; font-size: 22px; font-weight: 300"><div class="mq"><span style="white-space: nowrap; padding-right: 48px">Vervine · Anamu · Soursop leaf · Gully root · Bay leaf · Red raspberry leaf · Seamoss · Blue vervaine · Wildcrafted in Saint Lucia ·</span><span style="white-space: nowrap; padding-right: 48px">Vervine · Anamu · Soursop leaf · Gully root · Bay leaf · Red raspberry leaf · Seamoss · Blue vervaine · Wildcrafted in Saint Lucia ·</span></div></div>
+
+<section style="padding: 96px clamp(20px,4vw,56px); display: flex; flex-wrap: wrap; gap: 56px; align-items: center; max-width: 1320px; margin: 0 auto; box-sizing: border-box">
+<div class="glow rv" style="flex: 1 1 420px; position: relative; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 55%, #6a3a1a 0%, #2a1a10 45%, #0d120e 72%); display: flex; align-items: center; justify-content: center">
+<img src="/_blob/03a83a2d2af009740a6d62dc4598c1e4" alt="The Answer, wildcrafted vervine tincture" style="width: 62%; aspect-ratio: 1; object-fit: cover; border-radius: 50%">
+</div>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
+<span style="color: #E8A36B; font-size: 17px">The flagship</span>
+<h2 style="margin: 0; font-size: clamp(44px,5vw,80px); line-height: 1; font-weight: 300; letter-spacing: -0.02em">The Answer</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #cfc7bc">Wildcrafted vervine, made into a tincture on the mountain. [One line from Priest Kailash on what it is for.]</p>
+<div style="display: flex; align-items: baseline; gap: 14px"><span style="font-size: 34px">US$25</span><span style="font-size: 18px; color: #8f897f; text-decoration: line-through">$34.50</span><span style="font-size: 16px; color: #8f897f">EC$67.50</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" style="font: inherit; cursor: pointer; background: #F4EFEA; color: #0d120e; border: 0; padding: 14px 28px; border-radius: 999px; font-weight: 500">Add to cart</button><a href="A2-Product.dc.html" style="padding: 14px 8px">How it is made</a></div>
+</div>
+</section>
+
+<section style="padding: 0 clamp(20px,4vw,56px) 96px; max-width: 1320px; margin: 0 auto; box-sizing: border-box">
+<h2 style="margin: 0 0 32px; font-size: 22px; font-weight: 400; color: #a9a196">What are you dealing with?</h2>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #2b332c">
+<a href="#" class="row" style="text-decoration: none; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 28px 0; border-bottom: 1px solid #2b332c"><span class="t" style="font-size: clamp(36px,4.5vw,64px); font-weight: 300; letter-spacing: -0.02em">Inflammation and pain</span><span style="display: flex; gap: 8px"><img src="/_blob/686ff0fad88f1842901b8820fb0a2bc2" alt="" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover"><img src="/_blob/c40004abfc9f78cf5c700c03c2b919e2" alt="" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover"></span></a>
+<a href="#" class="row" style="text-decoration: none; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 28px 0; border-bottom: 1px solid #2b332c"><span class="t" style="font-size: clamp(36px,4.5vw,64px); font-weight: 300; letter-spacing: -0.02em">Gut and digestion</span><span style="display: flex; gap: 8px"><img src="/_blob/8e5c63ae4793493e74985eb8399bac1d" alt="" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover"><img src="/_blob/3988acdc7af2cbbb5c623efd8e617446" alt="" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover"></span></a>
+<a href="#" class="row" style="text-decoration: none; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 28px 0; border-bottom: 1px solid #2b332c"><span class="t" style="font-size: clamp(36px,4.5vw,64px); font-weight: 300; letter-spacing: -0.02em">Immune defence</span><span style="display: flex; gap: 8px"><img src="/_blob/1980166888f84e23f62dce66926342d0" alt="" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover"><img src="/_blob/86fa31d9c716b1e075e2daa87cb82fd4" alt="" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover"></span></a>
+<a href="#" class="row" style="text-decoration: none; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 28px 0; border-bottom: 1px solid #2b332c"><span class="t" style="font-size: clamp(36px,4.5vw,64px); font-weight: 300; letter-spacing: -0.02em">Stress and sleep</span><span style="display: flex; gap: 8px"><img src="/_blob/17485f8a6cd915afa337ed8bcd59f761" alt="" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover"><img src="/_blob/52483120eb89542c89341ea01358426a" alt="" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover"></span></a>
+</div>
+</section>
+
+<section style="padding: 0 clamp(20px,4vw,56px) 112px; max-width: 1320px; margin: 0 auto; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: baseline; margin-bottom: 28px"><h2 style="margin: 0; font-size: 36px; font-weight: 300">Made this season</h2><a href="#">All 49 remedies</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="4">
+<a href="#" class="card" style="text-decoration: none; background: #161d17; border-radius: 24px; padding: 16px 16px 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="aspect-ratio: 1; border-radius: 16px; background: radial-gradient(circle at 50% 70%, #3a2a1c 0%, #161d17 70%); display: flex; align-items: center; justify-content: center"><img src="{{p.img}}" alt="{{p.name}}" style="width: 78%; aspect-ratio: 1; object-fit: cover; border-radius: 14px"></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><span style="font-size: 19px">{{p.name}}</span><span style="font-size: 17px; color: #E8A36B">{{p.price}}</span></div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0">
+<img src="/_blob/80f61f53a445032dc2e9b84a4f317ae6" alt="Chef folding a patty, rainforest behind" style="width: 100%; height: 720px; object-fit: cover">
+<div style="background: #1d2a1f; padding: clamp(32px,5vw,80px); display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<h2 class="rv" style="margin: 0; font-size: clamp(40px,4.5vw,68px); line-height: 1; font-weight: 300; letter-spacing: -0.02em">The kitchen is part of the cure.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #d2cabd">Turmeric patties, breadfruit, callaloo, dal from the pot. Every stay is fed plant-based from the kitchen, cooked on wood where it can be.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px"><img src="/_blob/827665e1dabd6e900871ccdb85272133" alt="Turmeric patties" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px"><img src="/_blob/90603b053ea2bbbc2340c61441b58a0b" alt="Breadfruit plate" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px"><img src="/_blob/1199f72f379a6d68f45007080c0f09bb" alt="Dal" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px"></div>
+</div>
+</section>
+
+<section style="position: relative; min-height: 640px; display: flex; align-items: flex-end; overflow: hidden">
+<img src="/_blob/aa4ef7a66002fa4466a47a58380b00ea" alt="Priest Kailash leading a group outside the cabins" class="kb" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,18,14,0.88) 0%, rgba(13,18,14,0.3) 60%, rgba(13,18,14,0) 100%)"></div>
+<div style="position: relative; padding: 64px clamp(20px,4vw,56px); max-width: 620px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: clamp(44px,5vw,80px); line-height: 0.95; font-weight: 300">Stay on the mountain.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #e5ddd2">7, 14 and 21-day detox stays in the cabins, guided by Priest Kailash. [Next dates and price per stay.]</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="A3-Retreats.dc.html" style="text-decoration: none; background: #F4EFEA; color: #0d120e; padding: 14px 24px; border-radius: 999px; font-weight: 500">See retreat dates</a><a href="#" style="text-decoration: none; border: 1px solid rgba(244,239,234,0.5); padding: 14px 24px; border-radius: 999px">Ask a question</a></div>
+</div>
+</section>
+
+<section style="padding: 112px clamp(20px,4vw,56px); max-width: 1320px; margin: 0 auto; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<img src="/_blob/abfc4ef52098ff9bdd7a6a6bef576390" alt="Priest Kailash holding a calabash bowl" style="flex: 1 1 340px; max-width: 460px; aspect-ratio: 4/5; object-fit: cover; border-radius: 240px 240px 24px 24px">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
+<span style="color: #E8A36B; font-size: 17px">The herbalist</span>
+<h2 style="margin: 0; font-size: clamp(40px,4.5vw,68px); font-weight: 300; line-height: 1">Priest Kailash</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #cfc7bc">[Two or three lines in his own words: where he learned, how long he has practised, why the mountain.]</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="#" style="text-decoration: none; background: #E8A36B; color: #1a120b; padding: 14px 24px; border-radius: 999px; font-weight: 500">Book a consultation</a><a href="#" style="padding: 14px 8px">Herbal Physician School</a></div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #2b332c; padding: 48px clamp(20px,4vw,56px); display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: center; color: #a9a196; font-size: 15px">
+<span style="display: flex; align-items: center; gap: 12px"><img src="/_blob/fddc556e039a9fd797170ea686fdb17c" alt="" style="width: 36px; height: 36px">Nature's answers for optimum health and wellbeing</span>
+<span>Saint Lucia · [address to confirm]</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4900}}'>
+class Component extends DCLogic {
+renderVals() {
+const embers = Array.from({ length: 18 }, (_, i) => { const sz = 2 + (i * 7 % 5); return { s: `left: ${(i * 53) % 100}%; width: ${sz}px; height: ${sz}px; animation-duration: ${7 + (i * 3 % 8)}s; animation-delay: ${-(i * 1.3)}s` }; });
+return { embers, products: [
+{ name: 'Blue Vervaine', price: '$20', img: '/_blob/86fa31d9c716b1e075e2daa87cb82fd4' },
+{ name: 'Nerve Tonic Capsules', price: '$100', img: '/_blob/4eddf0f65d76fed3be425b2829abec99' },
+{ name: 'Gut Balance', price: '$35.70', img: '/_blob/8e5c63ae4793493e74985eb8399bac1d' },
+{ name: 'Tranquility', price: '$60', img: '/_blob/52483120eb89542c89341ea01358426a' }
+] };
+}
+}
+</script>
+</body>
+</html>

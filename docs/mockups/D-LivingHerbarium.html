@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D · Living herbarium</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Instrument+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:#1d2a22}a:hover{color:#2F5A3F}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fill{from{opacity:0}to{opacity:1}}
+@keyframes stamp{0%{opacity:0;transform:rotate(-6deg) scale(1.8)}60%{opacity:1;transform:rotate(-6deg) scale(.94)}100%{opacity:1;transform:rotate(-6deg) scale(1)}}
+@keyframes flip{from{transform:rotateY(80deg);opacity:.2}to{transform:none;opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.draw{stroke-dasharray:3200;stroke-dashoffset:3200;animation:draw 4s cubic-bezier(.4,0,.2,1) .3s forwards}
+.fill{opacity:0;animation:fill 1.6s ease 2.4s forwards}
+.stamp{opacity:0;animation:stamp .7s cubic-bezier(.2,.7,.2,1) 1.2s forwards}
+.sway{transform-origin:50% 0;animation:sway 9s ease-in-out infinite}
+.flip{animation:flip .45s cubic-bezier(.2,.7,.2,1) both}
+.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+.fn img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s;filter:saturate(.85)}.fn:hover img{transform:scale(1.04);filter:saturate(1.1)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.fill,.stamp{opacity:1}}
+</style>
+</helmet>
+<div style="font-family: 'Instrument Sans', sans-serif; color: #1d2a22; background: #E9E6DF">
+
+<nav style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; padding: 20px clamp(20px,4vw,56px)">
+<a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><img src="/_blob/dfde1a157db12b0d3e2415385b6c9420" alt="" style="width: 40px; height: 40px"><span style="font-family: Gloock, serif; font-size: 22px">Mount Kailash</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 16px"><a href="#" style="text-decoration: none">The collection</a><a href="#" style="text-decoration: none">Field notes</a><a href="#" style="text-decoration: none">Visit</a><a href="#" style="text-decoration: none">Consult</a><a href="#" style="text-decoration: none">Basket (0)</a></div>
+</nav>
+
+<section style="padding: 24px clamp(20px,4vw,56px) 0; max-width: 1400px; margin: 0 auto; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 24px; padding-bottom: 40px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #2F5A3F">Saint Lucia · 13.9° N, 61.0° W</span>
+<h1 style="margin: 0; font-family: Gloock, serif; font-weight: 400; font-size: clamp(52px,7vw,112px); line-height: 0.95; letter-spacing: -0.015em">Collected on the ridge. Prepared by hand.</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; max-width: 520px; color: #3a463e">Remedies wildcrafted from the forest around the centre, written up like specimens so you know exactly what is in the bottle and where it grew.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="#" style="text-decoration: none; background: #1F3A2B; color: #F1EEE7; padding: 14px 24px; border-radius: 4px; font-weight: 500">Open the collection</a><a href="#" style="text-decoration: none; background: #E3D34A; color: #1d2a22; padding: 14px 24px; border-radius: 4px; font-weight: 500">Book a consultation</a></div>
+</div>
+<div style="flex: 1 1 420px; position: relative; display: flex; justify-content: center">
+<img src="/_blob/80f61f53a445032dc2e9b84a4f317ae6" alt="Chef folding a patty, rainforest through the window" class="sway" style="width: min(100%, 460px); aspect-ratio: 4/5; object-fit: cover; border: 12px solid #F6F4EF; box-shadow: 0 20px 40px rgba(29,42,34,0.18)">
+<span class="stamp" style="position: absolute; right: 4%; bottom: -18px; transform: rotate(-6deg); border: 2px solid #A8262B; color: #A8262B; font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 4px; background: rgba(246,244,239,0.9)">KITCHEN · DAILY</span>
+</div>
+</div>
+<svg role="img" aria-label="Ridge line of the mountain" viewBox="0 0 1400 140" preserveAspectRatio="none" style="display: block; width: 100%; height: 120px; margin-top: 48px"><path class="fill" d="M0 120 L140 96 L230 104 L330 70 L420 86 L520 40 L600 62 L690 18 L770 54 L860 44 L960 80 L1060 58 L1160 92 L1270 76 L1400 110 L1400 140 L0 140 Z" fill="#1F3A2B"></path><path class="draw" d="M0 120 L140 96 L230 104 L330 70 L420 86 L520 40 L600 62 L690 18 L770 54 L860 44 L960 80 L1060 58 L1160 92 L1270 76 L1400 110" fill="none" stroke="#1F3A2B" stroke-width="2.5" vector-effect="non-scaling-stroke"></path><path class="stamp" d="M690 18 L700 4 L710 18" fill="none" stroke="#E3D34A" stroke-width="3"></path></svg>
+</section>
+
+<section style="background: #1F3A2B; color: #F1EEE7; padding: 72px clamp(20px,4vw,56px) 96px">
+<div style="max-width: 1400px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: baseline; margin-bottom: 36px"><h2 style="margin: 0; font-family: Gloock, serif; font-weight: 400; font-size: clamp(40px,4.5vw,68px)">The collection</h2><a href="#" style="color: #E3D34A">All 49 specimens</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{specimens}}" as="s" hint-placeholder-count="6">
+<article style="background: #F6F4EF; color: #1d2a22; border-radius: 4px; padding: 14px; display: flex; flex-direction: column; gap: 14px; min-height: 460px; perspective: 900px">
+<sc-if value="{{s.front}}" hint-placeholder-val="{{ true }}">
+<div class="flip" style="display: flex; flex-direction: column; gap: 14px; flex: 1">
+<div style="{{s.plate}}"><img src="{{s.img}}" alt="{{s.name}}" style="width: 72%; aspect-ratio: 1; object-fit: cover; border-radius: 2px"></div>
+<div style="border: 1px solid #1d2a22; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-family: 'IBM Plex Mono', monospace; font-size: 13px">
+<span style="grid-column: span 2; padding: 10px 12px; border-bottom: 1px solid #1d2a22; font-family: Gloock, serif; font-size: 22px">{{s.name}}</span>
+<span style="padding: 8px 12px; border-right: 1px solid #1d2a22">Need<br><b style="font-weight: 500">{{s.need}}</b></span>
+<span style="padding: 8px 12px">Price<br><b style="font-weight: 500">{{s.price}}</b></span>
+</div>
+<div style="display: flex; gap: 8px; margin-top: auto"><button type="button" style="flex: 1; font: inherit; font-size: 15px; cursor: pointer; background: #1F3A2B; color: #F1EEE7; border: 0; border-radius: 4px; min-height: 44px">Add to basket</button><button type="button" onClick="{{s.turn}}" style="font: inherit; font-size: 15px; cursor: pointer; background: transparent; color: #1d2a22; border: 1px solid #1d2a22; border-radius: 4px; min-height: 44px; padding: 0 14px">Turn over</button></div>
+</div>
+</sc-if>
+<sc-if value="{{s.back}}" hint-placeholder-val="{{ false }}">
+<div class="flip" style="display: flex; flex-direction: column; gap: 12px; flex: 1; border: 1px dashed #1d2a22; padding: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.6">
+<span style="font-family: Gloock, serif; font-size: 26px; line-height: 1.1">{{s.name}}</span>
+<span style="color: #A8262B; font-weight: 500">FIELD NOTE</span>
+<span>Plant: [common and Latin name]</span>
+<span>Part used: [leaf, root, bark]</span>
+<span>Gathered: Saint Lucia, wildcrafted</span>
+<span>Traditionally used for: [from Priest Kailash]</span>
+<span>How to take: [dose and method]</span>
+<button type="button" onClick="{{s.turn}}" style="margin-top: auto; font: inherit; font-size: 15px; cursor: pointer; background: #E3D34A; color: #1d2a22; border: 0; border-radius: 4px; min-height: 44px">Turn back</button>
+</div>
+</sc-if>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 96px clamp(20px,4vw,56px); max-width: 1400px; margin: 0 auto; box-sizing: border-box">
+<h2 style="margin: 0 0 12px; font-family: Gloock, serif; font-weight: 400; font-size: clamp(40px,4.5vw,68px)">Field notes</h2>
+<p style="margin: 0 0 36px; font-size: 19px; line-height: 1.55; max-width: 620px; color: #3a463e">How a day on the mountain goes, in photographs from the centre.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+<figure class="fn rv" style="margin: 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden"><img src="/_blob/c0ba0bb5ac570684be26080323ffcae5" alt="Chopping chives into calabash bowls" style="width: 100%; aspect-ratio: 3/4; object-fit: cover"><figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #3a463e">Morning · herbs cut for the pot</figcaption></figure>
+<figure class="fn rv" style="margin: 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden"><img src="/_blob/5c4f8f914e86d35152424f6acc26f7b5" alt="Coconut milk into a skillet over wood" style="width: 100%; aspect-ratio: 3/4; object-fit: cover"><figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #3a463e">Midday · coconut milk on the wood fire</figcaption></figure>
+<figure class="fn rv" style="margin: 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden"><img src="/_blob/abfc4ef52098ff9bdd7a6a6bef576390" alt="Priest Kailash with a calabash bowl" style="width: 100%; aspect-ratio: 3/4; object-fit: cover"><figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #3a463e">Afternoon · Priest Kailash, calabash in hand</figcaption></figure>
+<figure class="fn rv" style="margin: 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden"><img src="/_blob/90603b053ea2bbbc2340c61441b58a0b" alt="Breadfruit, beans, plantain and salad" style="width: 100%; aspect-ratio: 3/4; object-fit: cover"><figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #3a463e">Evening · breadfruit, beans, plantain</figcaption></figure>
+</div>
+</section>
+
+<section style="padding: 0 clamp(20px,4vw,56px) 96px; max-width: 1400px; margin: 0 auto; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<div style="background: #E3D34A; border-radius: 4px; padding: clamp(28px,4vw,48px); display: flex; flex-direction: column; gap: 16px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px">Visit</span><h3 style="margin: 0; font-family: Gloock, serif; font-weight: 400; font-size: 44px; line-height: 1">Stay 7, 14 or 21 days</h3><p style="margin: 0; font-size: 18px; line-height: 1.55">Detox stays in the cabins. [Next dates and price.]</p><a href="#" style="font-weight: 600">See dates</a></div>
+<div style="background: #F6F4EF; border-radius: 4px; padding: clamp(28px,4vw,48px); display: flex; flex-direction: column; gap: 16px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px">Consult</span><h3 style="margin: 0; font-family: Gloock, serif; font-weight: 400; font-size: 44px; line-height: 1">Sit with Priest Kailash</h3><p style="margin: 0; font-size: 18px; line-height: 1.55">Online or on the mountain. [Length and price.]</p><a href="#" style="font-weight: 600">Book a time</a></div>
+<div style="background: #1F3A2B; color: #F1EEE7; border-radius: 4px; padding: clamp(28px,4vw,48px); display: flex; flex-direction: column; gap: 16px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px">Learn</span><h3 style="margin: 0; font-family: Gloock, serif; font-weight: 400; font-size: 44px; line-height: 1">Herbal Physician School</h3><p style="margin: 0; font-size: 18px; line-height: 1.55">[Next intake, length, places, price.]</p><a href="#" style="font-weight: 600; color: #E3D34A">About the school</a></div>
+</section>
+
+<footer style="border-top: 1px solid #c9c4b9; padding: 40px clamp(20px,4vw,56px); display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #3a463e"><span>Nature's answers for optimum health and wellbeing</span><span>Need tags are placeholders for this mockup</span></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { flipped: {} }; }
+renderVals() {
+const tint = { pain: '#F2D9C4', gut: '#D6E6CF', immune: '#CFE4E6', calm: '#DED6EC', women: '#F1D6E0' };
+const S = [
+ { name: 'The Answer', need: 'Flagship', price: 'US$25', t: 'pain', img: '/_blob/03a83a2d2af009740a6d62dc4598c1e4' },
+ { name: 'Blue Vervaine', need: 'Immune', price: '$20', t: 'immune', img: '/_blob/86fa31d9c716b1e075e2daa87cb82fd4' },
+ { name: 'Gut Balance', need: 'Gut', price: '$35.70', t: 'gut', img: '/_blob/8e5c63ae4793493e74985eb8399bac1d' },
+ { name: 'Restful Tea', need: 'Sleep', price: '$35', t: 'calm', img: '/_blob/17485f8a6cd915afa337ed8bcd59f761' },
+ { name: 'Anamu Leaves', need: 'Pain', price: '$75', t: 'pain', img: '/_blob/c40004abfc9f78cf5c700c03c2b919e2' },
+ { name: 'Queenly Tea Bundle', need: 'Women', price: '$99', t: 'women', img: '/_blob/85857cc20eabc529519fa248207568c3' }
+];
+const f = this.state.flipped;
+return { specimens: S.map(s => ({ ...s, front: !f[s.name], back: !!f[s.name], turn: () => this.setState({ flipped: { ...f, [s.name]: !f[s.name] } }), plate: `aspect-ratio: 5/4; background: ${tint[s.t]}; display: flex; align-items: center; justify-content: center` })) };
+}
+}
+</script>
+</body>
+</html>
