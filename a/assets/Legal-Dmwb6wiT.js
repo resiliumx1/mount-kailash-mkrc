@@ -1,4 +1,4 @@
-import{u as f,j as e,E as g,L as p,r}from"./index-DwyBdWOV.js";const b={privacy:`# Privacy Policy
+import{u as f,j as e,E as g,L as p,r}from"./index-CoTbV9Wt.js";const b={privacy:`# Privacy Policy
 For Mount Kailash Rejuvenation Centre
 
 **Effective Date:** May 19, 2026
