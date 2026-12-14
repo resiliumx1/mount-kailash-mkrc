@@ -1,0 +1,1 @@
+const i=t=>Number(t.nightly_rate_usd??t.price_per_night_usd??0),c=t=>Number(t.discount_percent??0);function u(t,o){if(t<3||!o.length)return null;const e=o.slice().sort((n,r)=>n.min_nights-r.min_nights),s=e.find(n=>t>=n.min_nights&&t<=(n.max_nights??999))??e[e.length-1];return{rate:i(s),total:i(s)*t,pct:c(s)}}export{i as n,u as s};
