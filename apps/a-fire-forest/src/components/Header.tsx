@@ -116,7 +116,7 @@ export default function Header({ overHero }: { overHero: boolean }) {
             <span className="text-[15px] font-medium tracking-[0.04em] sm:text-[16px]">MOUNT KAILASH</span>
           </Link>
 
-          <div className="hidden items-center gap-7 text-[16px] lg:flex">
+          <div className="hidden items-center gap-7 text-[16px] xl:flex">
             {NAV.map((n) => (
               <NavLink key={n.to} to={n.to} className={({ isActive }) => `relative py-2 no-underline transition-colors hover:text-ember ${isActive ? "text-ember" : ""}`}>{n.label}</NavLink>
             ))}
@@ -138,16 +138,16 @@ export default function Header({ overHero }: { overHero: boolean }) {
 
           <div className="flex items-center gap-1 sm:gap-2">
             <button type="button" onClick={() => setSearch(true)} aria-label="Search" className="grid h-11 w-11 place-items-center rounded-full hover:text-ember"><ISearch size={21} /></button>
-            <div className="hidden lg:block"><Currency /></div>
-            <Link to="/account" aria-label="Your account" className="hidden h-11 w-11 place-items-center rounded-full hover:text-ember lg:grid"><IUser size={21} /></Link>
+            <div className="hidden xl:block"><Currency /></div>
+            <Link to="/account" aria-label="Your account" className="hidden h-11 w-11 place-items-center rounded-full hover:text-ember xl:grid"><IUser size={21} /></Link>
             <CartLink />
-            <button type="button" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-controls="mobile-menu" aria-label={menu ? "Close menu" : "Open menu"} className="grid h-11 w-11 place-items-center rounded-full border border-line2 lg:hidden">{menu ? <IClose /> : <IMenu />}</button>
+            <button type="button" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-controls="mobile-menu" aria-label={menu ? "Close menu" : "Open menu"} className="grid h-11 w-11 place-items-center rounded-full border border-line2 xl:hidden">{menu ? <IClose /> : <IMenu />}</button>
           </div>
         </nav>
       </header>
 
       {menu && (
-        <div id="mobile-menu" className="fadein fixed inset-0 z-40 overflow-y-auto bg-night pt-[76px] lg:hidden">
+        <div id="mobile-menu" className="fadein fixed inset-0 z-40 overflow-y-auto bg-night pt-[76px] xl:hidden">
           <div className="px-site flex min-h-full flex-col pb-10">
             <ul className="m-0 list-none border-t border-line p-0">
               {[{ to: "/", label: "Home" }, ...NAV, ...MORE].map((n, i) => (
