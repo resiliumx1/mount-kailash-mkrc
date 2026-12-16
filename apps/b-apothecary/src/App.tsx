@@ -4,6 +4,7 @@ import { Routes, Route, useLocation, Navigate, useParams } from "react-router-do
 import { Header } from "./components/Header";
 import { Footer, ChatFab, ToastHost, CompareTray } from "./components/Chrome";
 import { UIProvider } from "./lib/ui";
+import { StoreProvider } from "@shared/lib/store";
 import Home from "./pages/Home";
 
 const Shop = lazy(() => import("./pages/Shop"));
@@ -32,6 +33,8 @@ const Login = lazy(() => import("./pages/Login"));
 const Legal = lazy(() => import("./pages/Legal"));
 const Pay = lazy(() => import("./pages/Pay"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+// Staff portal: its own chunk, its own layout (no public header, footer, chat or compare tray).
+const AdminApp = lazy(() => import("./admin/AdminApp"));
 
 function ScrollTop() {
   const { pathname, hash } = useLocation();
@@ -74,6 +77,17 @@ function ProductRoute() {
 
 export default function App() {
   return (
+    <Routes>
+      <Route path="/admin/*" element={<Suspense fallback={<Loading />}><AdminApp /></Suspense>} />
+      <Route path="*" element={<PublicApp />} />
+    </Routes>
+  );
+}
+
+/** The public site. The shop store (and its live catalogue refresh) only runs here, never in the admin. */
+function PublicApp() {
+  return (
+    <StoreProvider>
     <MotionConfig reducedMotion="user">
     <UIProvider>
       <ScrollTop />
@@ -123,5 +137,6 @@ export default function App() {
       </Suspense>
     </UIProvider>
     </MotionConfig>
+    </StoreProvider>
   );
 }

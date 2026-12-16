@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { Shell } from "@/components/Shell";
 import { UIProvider } from "@/lib/ui-state";
 import Home from "@/pages/Home";
@@ -31,6 +31,8 @@ const Login = lazy(() => import("@/pages/Login"));
 const Legal = lazy(() => import("@/pages/Legal"));
 const Pay = lazy(() => import("@/pages/Pay"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
+/** Staff admin: its own chunk and layout, never inside the public Shell. */
+const AdminApp = lazy(() => import("@/admin/AdminApp"));
 
 function Loading() {
   return (
@@ -41,6 +43,10 @@ function Loading() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    return <Suspense fallback={<Loading />}><AdminApp /></Suspense>;
+  }
   return (
     <UIProvider>
       <Shell>

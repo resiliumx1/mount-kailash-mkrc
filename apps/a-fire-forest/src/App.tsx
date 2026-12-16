@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import { ChatEntry, CompareBar, Footer } from "./components/Chrome";
 import { CompareProvider, useCompare } from "./lib/compare";
 import { ToastProvider } from "./lib/toast";
+import { StoreProvider } from "@shared/lib/store";
 import Home from "./pages/Home";
 
 const Story = lazy(() => import("./pages/Story"));
@@ -34,6 +35,8 @@ const Login = lazy(() => import("./pages/Login"));
 const Legal = lazy(() => import("./pages/Legal"));
 const Pay = lazy(() => import("./pages/Pay"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+/** Staff admin: its own layout (no public header, footer or chat) and its own lazy chunk. */
+const AdminApp = lazy(() => import("./admin/AdminApp"));
 
 /** Pages whose first section is a full-bleed photo that runs under the header. */
 const HERO = [/^\/$/, /^\/retreats$/, /^\/story$/, /^\/school\/herbal-physician$/, /^\/wholesale$/, /^\/webinars$/, /^\/the-answer$/];
@@ -102,11 +105,17 @@ function Shell() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    return <Suspense fallback={<div className="min-h-screen bg-night" aria-busy="true" />}><AdminApp /></Suspense>;
+  }
   return (
-    <ToastProvider>
-      <CompareProvider>
-        <Shell />
-      </CompareProvider>
-    </ToastProvider>
+    <StoreProvider>
+      <ToastProvider>
+        <CompareProvider>
+          <Shell />
+        </CompareProvider>
+      </ToastProvider>
+    </StoreProvider>
   );
 }

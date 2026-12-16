@@ -31,6 +31,7 @@ const Login = lazy(() => import("./pages/Login"));
 const Legal = lazy(() => import("./pages/Legal"));
 const Pay = lazy(() => import("./pages/Pay"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const AdminApp = lazy(() => import("./admin/AdminApp"));
 
 function Loading() {
   return (
@@ -42,7 +43,8 @@ function Loading() {
 
 function Frame({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  if (pathname === "/gate") return <Suspense fallback={<Loading />}>{children}</Suspense>;
+  // Staff admin and the gate render without the public header, footer, compare bar and chat button.
+  if (pathname === "/gate" || pathname === "/admin" || pathname.startsWith("/admin/")) return <Suspense fallback={<Loading />}>{children}</Suspense>;
   return (
     <>
       <Header />
@@ -90,6 +92,7 @@ export default function App() {
           <Route path="/privacy-policy" element={<Legal kind="privacy" />} />
           <Route path="/terms-and-conditions" element={<Legal kind="terms" />} />
           <Route path="/pay/:planId" element={<Pay />} />
+          <Route path="/admin/*" element={<AdminApp />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Frame>
