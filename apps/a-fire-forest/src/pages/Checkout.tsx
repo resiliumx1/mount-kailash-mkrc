@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useStore } from "@shared/lib/store";
-import { Btn, Checkbox, Eyebrow, Fda, Field, Plate, PreviewRibbon, isEmail, useTitle } from "../lib/ui";
-import { ICheck, ILock, IMinus, IPlus } from "../lib/icons";
+import { Btn, Checkbox, Eyebrow, Fda, Field, Plate, PreviewRibbon, isEmail, useTitle, scrollBehavior } from "../lib/ui";
+import { ICheck, ILock, IMinus, IPlus, IShield } from "../lib/icons";
+import { delivery, returnsPolicy } from "@shared/lib/policy";
 
 const COUNTRIES = ["Saint Lucia", "United States", "Canada", "United Kingdom", "Australia", "New Zealand", "Antigua and Barbuda", "Bahamas", "Barbados", "Belize", "Bermuda", "Cayman Islands", "Dominica", "Dominican Republic", "Grenada", "Guyana", "Haiti", "Jamaica", "Saint Kitts and Nevis", "Saint Vincent and the Grenadines", "Suriname", "Trinidad and Tobago", "Turks and Caicos Islands", "U.S. Virgin Islands"];
 const ZIP_REQ = ["United States", "Canada", "United Kingdom"];
-type Method = "" | "pickup" | "local" | "intl";
+type Method = "" | "pickup" | "local" | "international";
 
 function Card({ n, title, done, children }: { n: number; title: string; done: boolean; children: React.ReactNode }) {
   return (
@@ -36,7 +37,8 @@ export default function Checkout() {
   const t = (k: string) => tried || touched[k];
   const u = (k: keyof typeof f) => ({ value: f[k], onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value }), onBlur: () => setTouched({ ...touched, [k]: true }) });
 
-  const shipUsd = !physical || method === "pickup" || !method ? 0 : method === "local" ? 30 / 2.7 : 30;
+  const opt = delivery.options.find((o) => o.id === method);
+  const shipUsd = !physical || !opt ? 0 : opt.usd;
   const shipping = currency === "XCD" ? (method === "local" ? 30 : shipUsd * 2.7) : shipUsd;
   const total = subtotal + shipping;
   const usdTotal = lines.reduce((s, l) => s + Number(l.product.price_usd ?? 0) * l.quantity, 0) + shipUsd;
@@ -60,7 +62,7 @@ export default function Checkout() {
 
   const submit = (ev: React.FormEvent) => {
     ev.preventDefault(); setTried(true);
-    if (!ok) { document.querySelector('[aria-invalid="true"]')?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (!ok) { document.querySelector('[aria-invalid="true"]')?.scrollIntoView({ behavior: scrollBehavior(), block: "center" }); return; }
     setBusy(true);
     try { sessionStorage.setItem("mk-a-preview-order", JSON.stringify({ lines: lines.map((l) => ({ id: l.product.id, q: l.quantity })), method, email: f.email, name: f.name, shipping })); } catch { /* */ }
     setTimeout(() => nav("/order-confirmation/PREVIEW-1234"), 900);
@@ -87,12 +89,12 @@ export default function Checkout() {
       </div>
       <div className="mt-6"><PreviewRibbon>Preview: no card is charged and nothing is sent. Completing the form shows the confirmation page the live site would show.</PreviewRibbon></div>
 
-      <form noValidate onSubmit={submit} className="mt-8 grid gap-6 lg:grid-cols-[1fr_420px]">
-        <aside className="order-first h-fit rounded-[28px] bg-moss2 p-6 sm:p-7 lg:order-last lg:sticky lg:top-[110px]">
+      <form noValidate onSubmit={submit} className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px]">
+        <aside className="order-first h-fit min-w-0 rounded-[28px] bg-moss2 p-5 sm:p-7 lg:order-last lg:sticky lg:top-[110px]">
           <h2 className="m-0 mb-5 text-[26px] font-light">Your order</h2>
           <ul className="m-0 flex list-none flex-col gap-4 p-0">
             {lines.map(({ product: p, quantity }) => (
-              <li key={p.id} className="grid grid-cols-[64px_1fr_auto] items-center gap-4">
+              <li key={p.id} className="grid grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-3 sm:grid-cols-[64px_minmax(0,1fr)_auto] sm:gap-4">
                 <Plate p={p} size="thumb" />
                 <div className="min-w-0"><p className="m-0 truncate text-[17px]">{p.name}</p>
                   <div className="mt-1 flex items-center gap-1 text-ash">
@@ -107,7 +109,7 @@ export default function Checkout() {
           </ul>
           <dl className="m-0 mt-6 flex flex-col gap-2.5 border-t border-line2 pt-5 text-[16px]">
             <div className="flex justify-between"><dt className="text-ash">Subtotal</dt><dd className="m-0">{format(subtotal)}</dd></div>
-            {physical && <div className="flex justify-between"><dt className="text-ash">Shipping</dt><dd className="m-0">{!method ? "Choose a method" : shipping ? format(shipping) : "Free"}</dd></div>}
+            {physical && <div className="flex justify-between gap-4"><dt className="text-ash">Delivery</dt><dd className="m-0 text-right">{!opt ? "Choose below" : shipping ? format(shipping) : "Free"}</dd></div>}
             <div className="flex items-baseline justify-between pt-2"><dt className="text-[18px]">Total</dt><dd className="m-0 text-[32px] font-light">{format(total)}</dd></div>
             <p className="m-0 text-right text-[13px] text-stone">Charged in USD: US${usdTotal.toFixed(2)}</p>
           </dl>
@@ -123,16 +125,19 @@ export default function Checkout() {
 
           {physical && (
             <Card n={2} title="Delivery" done={steps[1]}>
-              <div className="flex flex-col gap-3 sm:col-span-2" role="radiogroup" aria-label="Delivery method">
-                {([["pickup", "Pickup at Mount Kailash, Saint Lucia", "Free"], ["local", "Local delivery in Saint Lucia", "EC$30"], ["intl", "International shipping", "US$30"]] as const).map(([k, l, pr]) => (
-                  <button key={k} type="button" role="radio" aria-checked={method === k} onClick={() => { setMethod(k); if (k !== "intl") setF({ ...f, country: "Saint Lucia" }); }}
-                    className={`flex min-h-[60px] items-center justify-between gap-4 rounded-2xl border-2 px-5 text-left transition-colors ${method === k ? "border-ember bg-char" : "border-line2 hover:border-stone"}`}>
-                    <span className="flex items-center gap-3"><span className={`grid h-5 w-5 place-items-center rounded-full border-2 ${method === k ? "border-ember" : "border-stone"}`}>{method === k && <span className="h-2.5 w-2.5 rounded-full bg-ember" />}</span><span className="text-[17px]">{l}</span></span>
-                    <span className="text-[16px] text-ash">{pr}</span>
+              <div className="flex flex-col gap-3 sm:col-span-2" role="radiogroup" aria-label="Delivery method" aria-describedby="delivery-note">
+                {/* No silent preselection (review S6): the note is always visible and a choice is required. */}
+                <p id="delivery-note" className="m-0 rounded-2xl bg-char/70 px-4 py-3 text-[15px] leading-relaxed text-flame">{delivery.defaultNote}</p>
+                {delivery.options.map((o) => (
+                  <button key={o.id} type="button" role="radio" aria-checked={method === o.id} onClick={() => { setMethod(o.id as Method); if (o.id !== "international") setF({ ...f, country: "Saint Lucia" }); }}
+                    className={`flex min-h-[64px] items-center justify-between gap-4 rounded-2xl border-2 px-4 py-3 text-left transition-colors sm:px-5 ${method === o.id ? "border-ember bg-char" : "border-line2 hover:border-stone"}`}>
+                    <span className="flex min-w-0 items-start gap-3"><span className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${method === o.id ? "border-ember" : "border-stone"}`}>{method === o.id && <span className="h-2.5 w-2.5 rounded-full bg-ember" />}</span>
+                      <span className="flex min-w-0 flex-col"><span className="text-[17px]">{o.label}</span><span className="text-[14px] leading-snug text-ash">{o.detail}</span></span></span>
+                    <span className="shrink-0 text-right text-[15px] text-cream">{o.price}</span>
                   </button>
                 ))}
                 {tried && e.method && <span className="text-[14px] text-[#f0a08a]" role="alert">{e.method}</span>}
-                {method === "pickup" && <p className="m-0 text-[15px] text-ash">Pickup means you collect the order yourself in Saint Lucia. Nothing will be posted to you.</p>}
+                <p className="m-0 flex flex-wrap gap-x-4 text-[14px]"><Link to="/terms-and-conditions#shipping" target="_blank" className="link-u inline-flex min-h-[44px] items-center">Shipping details</Link><Link to="/terms-and-conditions#returns" target="_blank" className="link-u inline-flex min-h-[44px] items-center">Returns policy</Link></p>
               </div>
               {method && method !== "pickup" && <>
                 <Field label="Address line 1 *" error={t("a1") && e.a1} className="sm:col-span-2"><input className="field" autoComplete="address-line1" aria-invalid={!!(t("a1") && e.a1)} {...u("a1")} /></Field>
@@ -144,6 +149,8 @@ export default function Checkout() {
               </>}
             </Card>
           )}
+
+          <p className="m-0 flex items-start gap-3 rounded-[20px] bg-moss px-5 py-4 text-[15px] leading-relaxed text-body"><IShield size={18} className="mt-0.5 shrink-0 text-ember" /><span>{returnsPolicy.short} <Link to="/terms-and-conditions#returns" target="_blank" className="link-u text-cream">Returns policy</Link></span></p>
 
           <Card n={physical ? 3 : 2} title="Payment" done={steps[2]}>
             {physical && method !== "pickup" ? <div className="sm:col-span-2"><Checkbox checked={sameBilling} onChange={setSameBilling}>My billing address is the same as my delivery address</Checkbox></div>

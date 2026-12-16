@@ -4,15 +4,15 @@ import { useTitle } from "@/lib/hooks";
 import { Botanical } from "@/components/Botanical";
 import { Accordion, Icon, Img, PreviewDone, PreviewRibbon, Reveal, SectionHead, Stamp } from "@/components/ui";
 
-const LIVE = "https://mountkailashslu.com";
-const CATALOGUE = LIVE + "/mount-kailash-product-catalogue.pdf";
-const BULK = LIVE + "/__l5e/assets-v1/0a4588ab-bab4-40c5-9707-b650d7b0ba66/MKRC_Bulk_Pricing_Final.pdf";
+/** What the enquiry is about. Buttons around the page open the form with one of these preselected. */
+const REQUESTS = ["General wholesale enquiry", "Wholesale catalogue and price list", "Sample request", "Compliance documents", "Shipping information", "Private label / custom formulation"] as const;
+type Req = (typeof REQUESTS)[number];
 const HELLO = "Hi, I'm interested in wholesale botanicals from St. Lucia for my business. Can you help with availability and custom pricing?";
 
 const PROBLEMS = [
-  { p: "Inconsistent quality", s: "Single-origin St. Lucian harvesting. Meet your farmer, inspect your batch.", img: liveAssets.bushMedicineBasket },
-  { p: "Documentation delays", s: "COAs and import documents prepared with the shipment, so it is customs-ready.", img: liveAssets.bottleLineupWholesale },
-  { p: "Unpredictable lead times", s: "Miami warehouse stock. Order today, receive this week.", img: liveAssets.miamiWarehouse },
+  { p: "Unknown origin", s: "Single-origin Saint Lucian herbs. Ask where and how your batch was gathered.", img: liveAssets.bushMedicineBasket },
+  { p: "Paperwork surprises", s: "Tell us what your country or customer needs and we confirm which documents we can supply before you order.", img: liveAssets.bottleLineupWholesale },
+  { p: "Unclear lead times", s: "Freight is quoted per shipment, so you know the route and the cost before you commit.", img: liveAssets.miamiWarehouse },
 ];
 const DRAWERS = [
   { t: "Ocean botanicals", code: "OB", img: liveAssets.oceanBotanicals, items: ["Golden seamoss & bladderwrack", "Full spectrum sea capsules", "Handcrafted seamoss soaps"] },
@@ -23,19 +23,18 @@ const DRAWERS = [
 const STEPS = [
   ["Tell us your needs", "A brief consultation to understand your product requirements and volume."],
   ["Receive a custom quote", "Tailored pricing and availability built around your specific volume."],
-  ["Sample approval", "100g samples with full documentation. Evaluate before you commit."],
-  ["Direct delivery", "Miami warehouse or farm-direct shipping to your door."],
+  ["Sample approval", "Ask for samples to evaluate before you commit."],
+  ["Delivery", "Shipped from Saint Lucia; freight is quoted per shipment."],
 ];
 const DOCS = [
-  ["Batch-level COAs", "Certificate of analysis paperwork for each batch, on request."],
-  ["Origin certificates", "Harvest origin and batch identifiers for your own records."],
-  ["Export-compliant labelling", "Prepared for US and UK import requirements."],
-  ["100% natural", "No synthetics or additives."],
+  ["Batch and origin details", "Harvest origin and batch identifiers for your own records."],
+  ["Documents you need", "Tell us what your importer or regulator asks for; we confirm what we can supply before you order."],
+  ["Labelling", "Ingredients and directions as on our retail labels; private-label wording agreed with you."],
 ];
 const GUARANTEES = [
-  ["Sample programme", "Evaluate quality before committing. 100g samples with full COAs."],
-  ["Origin guarantee", "Every batch traceable to Sulphur Ridge farms in St. Lucia."],
-  ["Dedicated support", "A Miami-based account manager assigned to your business."],
+  ["Samples first", "Evaluate quality before committing to a volume."],
+  ["Saint Lucian origin", "Herbs gathered and prepared in Saint Lucia."],
+  ["One contact", "The sales team, led by Goddess Itopia Archer, handles your account."],
 ];
 const TYPES = ["Wellness Clinic / Practitioner", "Herbal Apothecary / Store", "Retail Boutique / Brick & Mortar", "E-commerce / Online Retail", "White Label / Private Brand", "Distributor / Reseller", "Other"];
 const VOLUMES = ["Sample / Trial order", "Under 50 units / month", "50 – 200 units / month", "200 – 1,000 units / month", "1,000+ units / month", "Not sure yet"];
@@ -43,19 +42,19 @@ const INTEREST = ["The Answer", "Kingly Tea Bundle", "Anamu (Foy Duran)", "Blue 
 export const wholesaleFaqs = [
   { q: "What does Mount Kailash Rejuvenation Centre supply at wholesale?", a: "Mount Kailash Rejuvenation Centre wholesales single-origin Saint Lucia botanicals: herbal tinctures, sea moss preparations, syrups, capsules, teas and selected raw herbs. Supply is aimed at clinics, practitioners, dispensaries and wellness retailers." },
   { q: "Who can open a wholesale account?", a: "Licensed practitioners, clinics, spas, retailers and wellness brands can open an account. Each partnership starts with a short conversation about your patient or customer base rather than a fixed online form." },
-  { q: "How fast do wholesale orders reach the United States?", a: "Most United States wholesale orders arrive in roughly three business days from the Miami fulfilment point. Caribbean and international freight is quoted per shipment." },
-  { q: "Do you provide certificates of analysis and batch documentation?", a: "Yes. Every batch ships with documentation, including certificate of analysis paperwork on request, plus harvest origin and batch identifiers for your own record-keeping." },
+  { q: "How long do wholesale orders take to arrive?", a: "It depends on the destination and the freight method, so every shipment is quoted individually. You see the route, the cost and an estimated time before you confirm." },
+  { q: "What documentation can you provide?", a: "Harvest origin and batch identifiers for your records. If your importer or regulator needs specific documents, choose \"Compliance documents\" in the enquiry form and we confirm what we can supply before you order." },
   { q: "Is private label or white label production available?", a: "Yes. Mount Kailash Rejuvenation Centre produces private-label formulations under your own brand, including bespoke blends developed with Rt. Hon. Priest Kailash K. Leonce." },
   { q: "How is wholesale pricing structured?", a: "Pricing is tiered and scales with case volume across the catalogue rather than published as a single public rate card. You receive a written quote for your specific mix after the first conversation." },
 ];
 
-function LeadForm() {
+function LeadForm({ req, setReq }: { req: Req; setReq: (r: Req) => void }) {
   const [f, setF] = useState({ name: "", email: "", type: "", volume: "", note: "" });
   const [picks, setPicks] = useState<string[]>([]);
   const [err, setErr] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
-  const msg = ["Hello Mount Kailash — wholesale inquiry", `Business: ${f.name}`, `Email: ${f.email}`, `Business type: ${f.type}`, `Estimated volume: ${f.volume || "—"}`, `Products of interest: ${picks.join(", ") || "—"}`, `Notes: ${f.note}`].join("\n");
+  const msg = ["Hello Mount Kailash — wholesale inquiry", `Request: ${req}`, `Business: ${f.name}`, `Email: ${f.email}`, `Business type: ${f.type}`, `Estimated volume: ${f.volume || "—"}`, `Products of interest: ${picks.join(", ") || "—"}`, `Notes: ${f.note}`].join("\n");
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const x: Record<string, string> = {};
@@ -76,6 +75,8 @@ function LeadForm() {
   );
   return (
     <form onSubmit={submit} noValidate className="grid gap-5 sm:grid-cols-2">
+      <label className="field sm:col-span-2"><span>What do you need? *</span>
+        <select id="wl-req" className="input" value={req} onChange={(e) => setReq(e.target.value as Req)}>{REQUESTS.map((r) => <option key={r}>{r}</option>)}</select></label>
       <label className="field sm:col-span-2"><span>Business / practice name *</span>
         <input id="wl-name" className="input" value={f.name} onChange={set("name")} placeholder="Your business name" aria-invalid={!!err.name} aria-describedby={err.name ? "wl-name-e" : undefined} />
         {err.name && <span id="wl-name-e" className="err">{err.name}</span>}</label>
@@ -113,7 +114,8 @@ function LeadForm() {
 
 export default function Wholesale() {
   useTitle("Wholesale Caribbean Botanicals | Mount Kailash");
-  const toForm = () => document.getElementById("quote-form")?.scrollIntoView({ behavior: "smooth" });
+  const [req, setReq] = useState<Req>(REQUESTS[0]);
+  const toForm = (r: Req = REQUESTS[0]) => { setReq(r); document.getElementById("quote-form")?.scrollIntoView({ behavior: "smooth" }); };
 
   return (
     <>
@@ -124,25 +126,23 @@ export default function Wholesale() {
             <p className="tag-mono mb-6 text-ink-soft">Trade docket · Wholesale & private label</p>
             <h1 className="h-display text-[clamp(52px,7.4vw,112px)]">
               <span className="sr-only">Wholesale Caribbean Botanicals & Wellness Medicine Supplier — </span>
-              Eliminate batch <em className="text-moss">variability.</em>
+              Caribbean botanicals, <em className="text-moss">from source.</em>
             </h1>
-            <p className="lede mt-6 max-w-[560px]">Direct-from-farm Caribbean botanicals with full documentation and Miami warehousing. Custom solutions for your volume.</p>
+            <p className="lede mt-6 max-w-[560px]">Herbs, tinctures, teas and sea moss from Saint Lucia for clinics, practitioners and retailers. Pricing and freight quoted for your volume.</p>
             <ul className="mt-6 flex flex-wrap gap-2">
-              {["US & UK export ready", "Batch-level traceability", "Miami 3-day shipping"].map((t) => <li key={t} className="rounded-full border border-ink/40 px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.06em]">{t}</li>)}
+              {["Single origin, Saint Lucia", "Samples on request", "Private label"].map((t) => <li key={t} className="rounded-full border border-ink/40 px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.06em]">{t}</li>)}
             </ul>
             <div className="mt-9 flex flex-wrap gap-3">
               <a href={site.whatsappLink(HELLO)} target="_blank" rel="noreferrer" className="btn-ink"><Icon.whatsapp className="h-5 w-5" /> Speak with our sourcing team</a>
-              <a href={CATALOGUE} target="_blank" rel="noreferrer" className="btn-line">Product catalogue <span className="font-mono text-[11px]">PDF</span></a>
-              <a href={BULK} target="_blank" rel="noreferrer" className="btn-line">Bulk pricing <span className="font-mono text-[11px]">PDF</span></a>
+              <button type="button" onClick={() => toForm("Wholesale catalogue and price list")} className="btn-line">Request the wholesale catalogue</button>
             </div>
           </div>
           <div className="relative">
             <div className="tilt-img relative bg-card p-3 pb-14 shadow-[0_24px_50px_rgba(29,42,34,.18)]">
-              <Img src={liveAssets.wholesaleWarehouseHero} alt="Cases of Mount Kailash botanicals ready to ship" eager className="aspect-[4/3] w-full object-cover" />
-              <div className="absolute bottom-3 left-4 right-4 flex justify-between font-mono text-[12px] text-ink-soft"><span>Consignment · Soufrière → Miami</span><span>Lot ledger</span></div>
+              <Img src={liveAssets.wholesaleWarehouseHero} alt="Priest Kailash with guests in the garden outside the cabin" eager className="aspect-[4/3] w-full object-cover" />
+              <div className="absolute bottom-3 left-4 right-4 flex justify-between font-mono text-[12px] text-ink-soft"><span>From Saint Lucia</span><span>Trade docket</span></div>
             </div>
             <span className="tape absolute -top-3 left-10 h-7 w-28 rotate-[-4deg]" aria-hidden />
-            <Stamp className="absolute -bottom-5 -left-4 sm:-left-8" rotate={-8}>Batch traceable</Stamp>
           </div>
         </div>
       </section>
@@ -151,7 +151,7 @@ export default function Wholesale() {
       <section className="border-y border-ink/20 bg-paper">
         <div className="wrap grid gap-6 py-14 md:grid-cols-[280px_1fr]">
           <p className="font-mono text-[13px] uppercase tracking-[0.08em] text-moss">What does Mount Kailash wholesale offer?</p>
-          <p className="max-w-[880px] font-display text-[clamp(22px,2.4vw,32px)] leading-[1.3]">Mount Kailash wholesales single-origin Caribbean botanicals from Soufrière, Saint Lucia — herbal tinctures, sea moss, syrups, capsules, teas and selected raw herbs — to clinics, practitioners and wellness retailers. Every batch ships with documentation, tiered pricing scales with case volume, and most U.S. orders arrive in roughly three business days from our Miami fulfilment point.</p>
+          <p className="max-w-[880px] font-display text-[clamp(22px,2.4vw,32px)] leading-[1.3]">Mount Kailash wholesales single-origin Caribbean botanicals from Soufrière, Saint Lucia — herbal tinctures, sea moss, syrups, capsules, teas and selected raw herbs — to clinics, practitioners and wellness retailers. Pricing scales with volume and freight is quoted per shipment.</p>
         </div>
       </section>
 
@@ -176,7 +176,7 @@ export default function Wholesale() {
       {/* drawers */}
       <section className="on-dark bg-canopy text-paper">
         <div className="wrap py-24">
-          <SectionHead dark eyebrow={<span className="text-sulfur">Product categories</span>} title="Caribbean botanicals, sourced at origin." intro="Single-origin St. Lucian herbs, naturally harvested with full documentation for every batch." />
+          <SectionHead dark eyebrow={<span className="text-sulfur">Product categories</span>} title="Caribbean botanicals, sourced at origin." intro="Single-origin Saint Lucian herbs and formulas. Ask for the catalogue and price list for the full range." />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {DRAWERS.map((d, i) => (
               <Reveal key={d.t} delay={i * 0.08} className="drawer-pull group flex flex-col border border-paper/25 bg-canopy-deep">
@@ -185,7 +185,7 @@ export default function Wholesale() {
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="font-display text-[28px] leading-[1.05]">{d.t}</h3>
                   <ul className="mt-4 flex-1 space-y-2 text-[16px] text-paper/80">{d.items.map((it) => <li key={it} className="flex gap-2"><span className="text-sulfur" aria-hidden>—</span>{it}</li>)}</ul>
-                  <button type="button" onClick={toForm} className="mt-5 inline-flex min-h-[44px] items-center gap-2 self-start font-medium text-sulfur underline-offset-4 hover:underline">Request a quote <Icon.arrow className="h-4 w-4" /></button>
+                  <button type="button" onClick={() => toForm()} className="mt-5 inline-flex min-h-[44px] items-center gap-2 self-start font-medium text-sulfur underline-offset-4 hover:underline">Request a quote <Icon.arrow className="h-4 w-4" /></button>
                 </div>
               </Reveal>
             ))}
@@ -213,7 +213,7 @@ export default function Wholesale() {
       <section className="bg-paper">
         <div className="wrap grid gap-14 py-24 lg:grid-cols-2">
           <div>
-            <SectionHead eyebrow="Compliance & trust" title="Documentation for US & UK customs." intro="Every shipment includes batch documentation, origin details and export-compliant labelling. No surprises at the border." />
+            <SectionHead eyebrow="Documents and shipping" title="Ask before you order." intro="Tell us what your importer, regulator or customer needs and we confirm what we can provide." />
             <dl className="ruled border-t border-ink/30">
               {DOCS.map(([t, d]) => (
                 <div key={t} className="grid gap-1 border-b border-ink/30 py-4 sm:grid-cols-[220px_1fr]">
@@ -222,16 +222,21 @@ export default function Wholesale() {
                 </div>
               ))}
             </dl>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button type="button" onClick={() => toForm("Compliance documents")} className="btn-line !min-h-[44px]">Compliance documents</button>
+              <button type="button" onClick={() => toForm("Sample request")} className="btn-line !min-h-[44px]">Sample request</button>
+              <button type="button" onClick={() => toForm("Shipping information")} className="btn-line !min-h-[44px]">Shipping information</button>
+            </div>
           </div>
           <div id="private-label" className="relative scroll-mt-28 bg-card p-6 shadow-[0_18px_40px_rgba(29,42,34,.12)] sm:p-9">
-            <Img src={liveAssets.bottleLineupWholesale} alt="Mount Kailash herbal tincture lineup — Pure Gold, Pure Green, Colax, Male Balance, Anamu Syrup, Herbal Detox" className="aspect-[16/10] w-full object-cover" />
+            <Img src={liveAssets.bottleLineupWholesale} alt="Hands chopping fresh herbs over calabash bowls" className="aspect-[16/10] w-full object-cover" />
             <p className="eyebrow mt-7">Private label & custom manufacturing</p>
             <h2 className="h-display mt-3 text-[clamp(34px,3.6vw,52px)]">Your formulations, our infrastructure.</h2>
-            <p className="mt-4 text-[17px] leading-[1.6] text-ink-soft">Use our St. Lucian processing facility and two decades of formulation work to bring your own blend to market.</p>
+            <p className="mt-4 text-[17px] leading-[1.6] text-ink-soft">Work with the Mount Kailash team in Saint Lucia to bring your own blend to market under your brand.</p>
             <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-              {["Custom blends from 50 units", "White-label ready packaging", "Regulatory support", "MOQ flexibility for growing brands"].map((t) => <li key={t} className="flex items-center gap-2 text-[16px]"><Icon.check className="h-4 w-4 text-moss" />{t}</li>)}
+              {["Custom blends", "Your own label", "Minimums agreed with you", "Samples before production"].map((t) => <li key={t} className="flex items-center gap-2 text-[16px]"><Icon.check className="h-4 w-4 text-moss" />{t}</li>)}
             </ul>
-            <button type="button" onClick={toForm} className="btn-line mt-7">Discuss custom manufacturing</button>
+            <button type="button" onClick={() => toForm("Private label / custom formulation")} className="btn-line mt-7">Discuss custom manufacturing</button>
             <Botanical kind="fern" seed={41} className="pointer-events-none absolute -right-6 -top-10 hidden h-48 w-28 text-moss/60 sm:block" sway label="" />
           </div>
         </div>
@@ -246,15 +251,14 @@ export default function Wholesale() {
             <p className="mt-5 text-[18px] leading-[1.6] text-ink-soft">Wholesale & white-label access to Caribbean botanical formulations.</p>
             <p className="mt-2 font-display text-[20px] italic text-ink-soft">Custom supply solutions for clinics, apothecaries and conscious retailers.</p>
             <div className="mt-8 space-y-3 border-t border-ink/25 pt-6 text-[16px]">
-              <p className="flex items-center gap-2"><Icon.clock className="h-4 w-4 text-moss" /> Our partnership team replies within 24 business hours.</p>
-              <p className="flex items-center gap-2"><Icon.mail className="h-4 w-4 text-moss" /> <a className="link-u" href={`mailto:${site.infoEmail}`}>{site.infoEmail}</a></p>
+              <p className="flex items-center gap-2"><Icon.mail className="h-4 w-4 text-moss" /> <a className="link-u break-all" href={`mailto:${site.serviceEmail}`}>{site.serviceEmail}</a></p>
               {site.phones.map((p) => <p key={p.tel} className="flex items-center gap-2"><Icon.phone className="h-4 w-4 text-moss" /> <a className="link-u" href={`tel:${p.tel}`}>{p.display}</a> <span className="font-mono text-[12px] text-ink-mute">{p.label}</span></p>)}
-              <p className="font-mono text-[12px] leading-[1.7] text-ink-mute">Miami, FL (fulfilment) · St. Lucia, West Indies (farm & processing)<br />Miami office Mon–Fri 9:00–17:00 EST · WhatsApp any time</p>
+              <p className="font-mono text-[12px] leading-[1.7] text-ink-soft">{site.places.registered} · WhatsApp any time</p>
             </div>
           </div>
           <div id="coa" className="relative scroll-mt-28 border border-ink/25 bg-card p-6 sm:p-9">
             <span className="absolute -top-3 left-6 bg-ash px-2 font-mono text-[12px] uppercase tracking-[0.08em] text-ink-soft">Form W-01 · Wholesale enquiry</span>
-            <LeadForm />
+            <LeadForm req={req} setReq={setReq} />
           </div>
         </div>
       </section>
@@ -269,11 +273,11 @@ export default function Wholesale() {
               <Reveal key={t} delay={i * 0.1} className="bg-canopy-deep p-7">
                 <p className="font-mono text-[12px] text-sulfur">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-3 font-display text-[28px]">{t}</h3>
-                <p className="mt-2 text-[17px] leading-[1.6] text-paper/80">{d}</p>
+                <p className="mt-2 text-[17px] leading-[1.6] text-paper/90">{d}</p>
               </Reveal>
             ))}
           </div>
-          <p className="mt-10 max-w-[760px] font-mono text-[12px] leading-[1.7] text-paper/60">For manufacturing and formulation use only. Not for retail consumer resale without proper labelling. Custom pricing subject to availability and certification verification.</p>
+          <p className="mt-10 max-w-[760px] font-mono text-[12px] leading-[1.7] text-paper/85">For manufacturing and formulation use only. Not for retail consumer resale without proper labelling. Custom pricing subject to availability.</p>
         </div>
       </section>
 

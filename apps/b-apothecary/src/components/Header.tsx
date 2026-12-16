@@ -8,20 +8,25 @@ import { Dot, Plate } from "./bits";
 import { SECTION } from "../lib/colour";
 import { useProductMeta } from "../lib/ui";
 
+/** Primary header links: kept to five so the header stays calm. The rest live in the menu and the footer. */
 export const NAV = [
   { to: "/shop", label: "Shop", c: SECTION.shop },
   { to: "/the-answer", label: "The Answer", c: SECTION.answer },
   { to: "/retreats", label: "Retreats", c: SECTION.retreats },
   { to: "/consultations", label: "Consultations", c: SECTION.consult },
   { to: "/school", label: "School", c: SECTION.school },
+];
+const MORE = [
   { to: "/webinars", label: "Webinars", c: SECTION.webinars },
+  { to: "/learn", label: "Articles", c: SECTION.learn },
   { to: "/wholesale", label: "Wholesale", c: SECTION.wholesale },
 ];
 
 export const PAGES = [
-  ...NAV.map((n) => ({ to: n.to, label: n.label })),
-  { to: "/learn", label: "Learn: articles" },
-  { to: "/school/herbal-physician", label: "Herbal Physician Certification" },
+  ...[...NAV, ...MORE].map((n) => ({ to: n.to, label: n.label })),
+  { to: "/school/herbal-physician", label: "Herbal Physician programme" },
+  { to: "/terms-and-conditions#shipping", label: "Shipping and delivery" },
+  { to: "/terms-and-conditions#returns", label: "Returns" },
   { to: "/account", label: "Your account" },
   { to: "/cart", label: "Cart" },
   { to: "/compare", label: "Compare products" },
@@ -143,7 +148,7 @@ export function Header() {
           <CurrencySwitch className="hidden md:flex" />
           <Link to="/account" className="hidden h-11 w-11 place-items-center rounded-full hover:bg-sand sm:grid" aria-label="Your account"><Icon name="user" /></Link>
           <CartPill />
-          <button type="button" onClick={() => setMenu(true)} className="grid h-11 w-11 place-items-center rounded-full hover:bg-sand xl:hidden" aria-label="Open menu" aria-expanded={menu}>
+          <button type="button" onClick={() => setMenu(true)} className="grid h-11 w-11 place-items-center rounded-full hover:bg-sand" aria-label="Open menu" aria-expanded={menu}>
             <Icon name="menu" />
           </button>
         </div>
@@ -170,10 +175,14 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
             {n.label}<Icon name="arrow" size={22} />
           </NavLink>
         ))}
+        <ul className="m-0 mt-2 flex list-none flex-col p-0">
+          {MORE.map((n) => (
+            <li key={n.to}><NavLink to={n.to} onClick={onClose} className="flex min-h-[52px] items-center gap-3 px-1 text-[20px] no-underline"><Dot color={n.c.base} size={10} />{n.label}</NavLink></li>
+          ))}
+        </ul>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <CurrencySwitch />
           <Link to="/account" onClick={onClose} className="btn-line min-h-[44px]"><Icon name="user" size={18} />Account</Link>
-          <Link to="/learn" onClick={onClose} className="btn-line min-h-[44px]">Learn</Link>
         </div>
         <a href={site.whatsappLink()} target="_blank" rel="noreferrer" className="btn mt-3 bg-[#1f7a4a] text-white hover:bg-[#17633b]"><WhatsAppIcon />Chat with an herbalist</a>
       </nav>

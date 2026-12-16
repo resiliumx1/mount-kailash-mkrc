@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useStore } from "@shared/lib/store";
+import { useStore, USD_TO_XCD } from "@shared/lib/store";
+import { delivery, returnsPolicy } from "@shared/lib/policy";
 import { FDA, Field, I, PreviewNote, ProductPlate, cx } from "../components/ui";
 import { emailOk, useTitle } from "../lib/util";
 
 const COUNTRIES = ["Saint Lucia", "United States", "Canada", "United Kingdom", "Australia", "New Zealand", "Antigua and Barbuda", "Bahamas", "Barbados", "Belize", "Bermuda", "Cayman Islands", "Dominica", "Dominican Republic", "Grenada", "Guyana", "Haiti", "Jamaica", "Saint Kitts and Nevis", "Saint Vincent and the Grenadines", "Suriname", "Trinidad and Tobago", "Turks and Caicos Islands", "U.S. Virgin Islands"];
 const ZIP_REQ = ["United States", "Canada", "United Kingdom"];
-type Method = "" | "pickup" | "local" | "intl";
+type Method = "" | "pickup" | "local" | "international";
 
 const luhn = (n: string) => {
   const s = n.replace(/\D/g, "");
@@ -34,8 +35,9 @@ export default function Checkout() {
   const set = (k: keyof typeof f, v: string | boolean) => setF((s) => ({ ...s, [k]: v, ...(k === "method" && (v === "local" || v === "pickup") ? { country: "Saint Lucia" } : {}) }));
   const blur = (k: string) => () => setTouched((t) => ({ ...t, [k]: true }));
 
-  const shipUsd = !physical || f.method === "pickup" || !f.method ? 0 : f.method === "local" ? 30 / 2.7 : 30;
-  const ship = currency === "XCD" ? (f.method === "local" ? 30 : shipUsd * 2.7) : shipUsd;
+  const opt = delivery.options.find((o) => o.id === f.method);
+  const shipUsd = !physical || !opt ? 0 : opt.usd;
+  const ship = currency === "XCD" ? (f.method === "local" ? 30 : shipUsd * USD_TO_XCD) : shipUsd;
   const total = subtotal + ship;
 
   const errors = useMemo(() => {
@@ -43,7 +45,7 @@ export default function Checkout() {
     if (!f.name.trim()) e.name = "Please enter your name.";
     if (!emailOk(f.email)) e.email = "Enter a valid email address — your confirmation goes here.";
     if (physical && f.phone.replace(/\D/g, "").length < 7) e.phone = "We need a number for delivery updates.";
-    if (physical && !f.method) e.method = "Please choose a delivery method. Orders outside Saint Lucia need International Shipping.";
+    if (physical && !f.method) e.method = "Please choose how you'd like to receive your order. Orders outside Saint Lucia need International shipping.";
     const shipping = physical && f.method && f.method !== "pickup";
     if (shipping) {
       if (!f.a1.trim()) e.a1 = "Please enter an address.";
@@ -117,21 +119,21 @@ export default function Checkout() {
 
           {physical && (
             <Block n="02" title="Delivery">
-              <fieldset className="grid gap-3" aria-describedby="m-hint">
-                <legend className="sr-only">Delivery method</legend>
-                {([
-                  ["pickup", "Pickup in person at Mount Kailash, Saint Lucia", "Free"],
-                  ["local", "Local delivery in Saint Lucia", currency === "XCD" ? "EC$30.00" : "EC$30 (≈ US$11.11)"],
-                  ["intl", "International shipping", currency === "XCD" ? "EC$81.00" : "US$30.00"],
-                ] as const).map(([v, l, pr]) => (
-                  <label key={v} className={cx("flex min-h-[64px] cursor-pointer items-center gap-4 rounded-2xl border px-5 py-3 transition-colors", f.method === v ? "border-gold bg-gold/10" : "border-cream/20 hover:border-cream/50")}>
-                    <input type="radio" name="method" value={v} checked={f.method === v} onChange={() => set("method", v)} />
-                    <span className="flex-1 text-[16px]">{l}</span><span className="text-[15px] text-gold">{pr}</span>
+              <p id="m-note" className="m-0 mb-4 rounded-2xl border border-gold/40 bg-gold/10 px-5 py-4 text-[15px] leading-relaxed text-cream">{delivery.defaultNote}</p>
+              <fieldset className="grid gap-3" aria-describedby="m-note m-hint">
+                <legend className="mb-1 text-[15px] text-mist">Choose one. Nothing is selected for you, and your total updates as you choose.</legend>
+                {delivery.options.map((o) => (
+                  <label key={o.id} className={cx("flex min-h-[64px] cursor-pointer items-start gap-4 rounded-2xl border px-5 py-4 transition-colors", f.method === o.id ? "border-gold bg-gold/10" : "border-cream/20 hover:border-cream/50")}>
+                    <input type="radio" name="method" className="mt-1" value={o.id} checked={f.method === o.id} onChange={() => set("method", o.id)} aria-invalid={!!show("method")} />
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <span className="flex flex-wrap justify-between gap-x-3 text-[16px]"><span>{o.label}</span><span className="text-gold">{currency === "XCD" ? (o.id === "local" ? "EC$30.00" : o.usd ? `EC$${(o.usd * USD_TO_XCD).toFixed(2)}` : "Free") : o.price}</span></span>
+                      <span className="text-[14px] text-mist">{o.detail}</span>
+                    </span>
                   </label>
                 ))}
-                {show("method") && <small id="m-hint" className="err">{errors.method}</small>}
-                {f.method === "pickup" && <p className="m-0 text-[14px] text-mist">Pickup means you collect the order yourself in Saint Lucia. Nothing will be posted to you.</p>}
+                <small id="m-hint" className="err">{show("method") ? errors.method : ""}</small>
               </fieldset>
+              <p className="m-0 mt-3 text-[14px] text-mist">{returnsPolicy.short} <Link to="/terms-and-conditions#shipping" target="_blank" className="link-u text-cream">Shipping</Link> · <Link to="/terms-and-conditions#returns" target="_blank" className="link-u text-cream">Returns</Link></p>
               {f.method && f.method !== "pickup" && (
                 <div className="mt-6 grid gap-5 sm:grid-cols-2">
                   <Field label="Address line 1 *" error={show("a1") || undefined} className="sm:col-span-2"><input className="input" autoComplete="address-line1" value={f.a1} onChange={(e) => set("a1", e.target.value)} onBlur={blur("a1")} aria-invalid={!!show("a1")} /></Field>
@@ -193,30 +195,30 @@ export default function Checkout() {
             <h2 className="m-0 font-serif text-[32px]">Your order <span className="text-ink-mute">({count})</span></h2>
             <ul className="m-0 mt-5 flex list-none flex-col gap-4 p-0">
               {lines.map((l) => (
-                <li key={l.productId} className="grid grid-cols-[60px_1fr_auto] items-center gap-4">
-                  <ProductPlate p={l.product} shape="round" className="h-[60px] w-[60px]" />
+                <li key={l.productId} className="grid grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-3 sm:grid-cols-[60px_minmax(0,1fr)_auto] sm:gap-4">
+                  <ProductPlate p={l.product} shape="round" className="h-12 w-12 sm:h-[60px] sm:w-[60px]" />
                   <div className="min-w-0">
-                    <p className="m-0 truncate font-serif text-[21px] leading-tight">{l.product.name}</p>
+                    <p className="m-0 break-words font-serif text-[21px] leading-tight">{l.product.name}</p>
                     <div className="mt-1 flex items-center gap-1 text-[14px]">
-                      <button type="button" onClick={() => setQty(l.productId, l.quantity - 1)} aria-label={`Decrease quantity of ${l.product.name}`} className="grid h-8 w-8 place-items-center rounded-full border border-green/20">{I.minus({ size: 12 })}</button>
+                      <button type="button" onClick={() => setQty(l.productId, l.quantity - 1)} aria-label={`Decrease quantity of ${l.product.name}`} className="grid h-9 w-9 place-items-center rounded-full border border-green/20">{I.minus({ size: 12 })}</button>
                       <span className="w-6 text-center">{l.quantity}</span>
-                      <button type="button" onClick={() => setQty(l.productId, l.quantity + 1)} aria-label={`Increase quantity of ${l.product.name}`} className="grid h-8 w-8 place-items-center rounded-full border border-green/20">{I.plus({ size: 12 })}</button>
-                      <button type="button" onClick={() => remove(l.productId)} aria-label={`Remove ${l.product.name}`} className="ml-1 grid h-8 w-8 place-items-center rounded-full text-ink-mute hover:text-green">{I.close({ size: 14 })}</button>
+                      <button type="button" onClick={() => setQty(l.productId, l.quantity + 1)} aria-label={`Increase quantity of ${l.product.name}`} className="grid h-9 w-9 place-items-center rounded-full border border-green/20">{I.plus({ size: 12 })}</button>
+                      <button type="button" onClick={() => remove(l.productId)} aria-label={`Remove ${l.product.name}`} className="ml-1 grid h-9 w-9 flex-none place-items-center rounded-full border border-green/20 text-green hover:bg-green hover:text-cream">{I.close({ size: 14 })}</button>
                     </div>
                   </div>
                   <span className="text-[15px]">{format(price(l.product) * l.quantity)}</span>
                 </li>
               ))}
             </ul>
-            <div className="mt-6 flex gap-2">
+            <div className="mt-6 flex min-w-0 gap-2">
               <label className="sr-only" htmlFor="code">Discount or referral code</label>
-              <input id="code" className="input min-h-[44px] uppercase" placeholder="Discount or referral code" value={code} onChange={(e) => { setCode(e.target.value.toUpperCase()); setCodeMsg(""); }} />
+              <input id="code" className="input min-h-[44px] min-w-0 uppercase" placeholder="Discount or referral code" value={code} onChange={(e) => { setCode(e.target.value.toUpperCase()); setCodeMsg(""); }} />
               <button type="button" className="btn-ghost-dark min-h-[44px] px-4" onClick={() => setCodeMsg(code.trim() ? "Preview: codes are checked on the live site." : "Enter a code first.")}>Apply</button>
             </div>
             {codeMsg && <p className="m-0 mt-2 text-[13px] text-ink-soft">{codeMsg}</p>}
             <dl className="m-0 mt-6 grid gap-2.5 border-t border-green/15 pt-5 text-[16px]">
               <div className="flex justify-between"><dt>Subtotal</dt><dd className="m-0">{format(subtotal)}</dd></div>
-              {physical && <div className="flex justify-between"><dt>Shipping</dt><dd className="m-0">{!f.method ? "Choose a method" : ship === 0 ? "Free" : format(ship)}</dd></div>}
+              {physical && <div className="flex justify-between gap-4"><dt>{opt ? opt.label : "Delivery"}</dt><dd className="m-0 text-right">{!f.method ? "Choose above" : ship === 0 ? "Free" : format(ship)}</dd></div>}
               <div className="mt-2 flex items-end justify-between border-t border-green/15 pt-4"><dt className="font-serif text-[26px]">Total</dt><dd className="m-0 font-serif text-[34px] leading-none">{format(total)}</dd></div>
             </dl>
           </div>

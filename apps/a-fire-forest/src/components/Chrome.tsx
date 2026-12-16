@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { media, site } from "@shared/lib/site";
+import { media, site, sm } from "@shared/lib/site";
+import { shopLinks } from "@shared/lib/policy";
 import { useProducts } from "@shared/lib/data";
 import { useCompare } from "../lib/compare";
 import { IClose, IInstagram, IMail, IPhone, IPin, IScale, IWhatsApp, IYouTube } from "../lib/icons";
@@ -8,9 +9,9 @@ import { IClose, IInstagram, IMail, IPhone, IPin, IScale, IWhatsApp, IYouTube } 
 /* ---------------- footer ---------------- */
 export function Footer() {
   const cols: [string, [string, string][]][] = [
-    ["Remedies", [["All remedies", "/shop"], ["The Answer", "/the-answer"], ["Compare", "/compare"], ["Wholesale", "/wholesale"]]],
-    ["Come and learn", [["Retreats", "/retreats"], ["Consultations", "/consultations"], ["Herbal Physician School", "/school"], ["Webinars", "/webinars"], ["Learn", "/learn"], ["Our story", "/story"]]],
-    ["Your orders", [["Cart", "/cart"], ["Account", "/account"], ["Order lookup", "/account"], ["Sign in", "/login"]]],
+    ["Shop", [["All remedies", shopLinks.all], ["Liquid tinctures", shopLinks.tinctures], ["Capsules & powders", shopLinks.capsules], ["Traditional teas", shopLinks.teas], ["Raw herbs", shopLinks.rawHerbs], ["Bundles", shopLinks.bundles], ["Best sellers", shopLinks.bestSellers], ["Shop by condition", shopLinks.byCondition], ["The Answer", "/the-answer"]]],
+    ["Come and learn", [["Retreats", "/retreats"], ["Consultations", "/consultations"], ["Herbal Physician School", "/school"], ["The programme", "/school/herbal-physician"], ["Webinars", "/webinars"], ["Learn", "/learn"], ["Our story", "/story"], ["Wholesale", "/wholesale"]]],
+    ["Help", [["Cart", "/cart"], ["Order lookup", "/account"], ["Sign in", "/login"], ["Shipping & delivery", "/terms-and-conditions#shipping"], ["Returns", "/terms-and-conditions#returns"], ["Compare remedies", "/compare"]]],
   ];
   return (
     <footer className="relative border-t border-line bg-night">
@@ -37,9 +38,9 @@ export function Footer() {
           <div className="col-span-2 sm:col-span-1">
             <h2 className="m-0 mb-4 text-[14px] font-normal uppercase tracking-[0.14em] text-stone">Reach us</h2>
             <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[15px] text-body">
-              <li><a href={`mailto:${site.email}`} className="flex items-start gap-2 [overflow-wrap:anywhere] no-underline hover:text-ember"><IMail size={18} className="mt-0.5 shrink-0 text-ember" />{site.email}</a></li>
+              <li><a href={`mailto:${site.serviceEmail}`} className="flex items-start gap-2 [overflow-wrap:anywhere] no-underline hover:text-ember"><IMail size={18} className="mt-0.5 shrink-0 text-ember" />{site.serviceEmail}</a></li>
               {site.phones.map((p) => <li key={p.tel}><a href={`tel:${p.tel}`} className="flex items-center gap-2 no-underline hover:text-ember"><IPhone size={18} className="shrink-0 text-ember" /><span><span className="text-stone">{p.label} </span>{p.display}</span></a></li>)}
-              <li className="flex items-start gap-2"><IPin size={18} className="mt-0.5 shrink-0 text-ember" />{site.address}</li>
+              <li className="flex items-start gap-2"><IPin size={18} className="mt-0.5 shrink-0 text-ember" /><span>{site.places.registered}<span className="mt-1 block text-stone">Retreats: {site.places.retreatVenue}</span></span></li>
             </ul>
           </div>
         </div>
@@ -47,28 +48,9 @@ export function Footer() {
       <div className="wrap flex flex-col gap-4 border-t border-line py-7 text-[14px] text-stone lg:flex-row lg:items-center lg:justify-between">
         <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
         <span className="max-w-2xl lg:text-center">Traditional use based on St. Lucian wellness medicine practices under the guidance of {site.founder}. {site.fdaDisclaimer}</span>
-        <span className="flex gap-5"><Link to="/privacy-policy" className="no-underline hover:text-ember">Privacy</Link><Link to="/terms-and-conditions" className="no-underline hover:text-ember">Terms</Link></span>
+        <span className="flex gap-5"><Link to="/privacy-policy" className="inline-flex min-h-[44px] items-center no-underline hover:text-ember">Privacy</Link><Link to="/terms-and-conditions" className="inline-flex min-h-[44px] items-center no-underline hover:text-ember">Terms</Link></span>
       </div>
     </footer>
-  );
-}
-
-/* ---------------- cookie banner ---------------- */
-export function CookieBanner() {
-  const [show, setShow] = useState(false);
-  useEffect(() => { let v: string | null = null; try { v = localStorage.getItem("mk-a-cookies"); } catch { /* */ } if (!v) { const t = setTimeout(() => setShow(true), 1200); return () => clearTimeout(t); } }, []);
-  const set = (v: string) => { try { localStorage.setItem("mk-a-cookies", v); } catch { /* */ } setShow(false); };
-  if (!show) return null;
-  return (
-    <div role="region" aria-label="Cookies" className="fade fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-3xl rounded-[22px] border border-line2 bg-[#141b15]/95 p-5 shadow-[0_30px_60px_-20px_rgba(0,0,0,.9)] backdrop-blur sm:inset-x-6 sm:p-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-        <p className="m-0 flex-1 text-[15px] leading-relaxed text-body">We use cookies to improve your experience. See our <Link to="/privacy-policy" className="link-u text-cream">Privacy Policy</Link> for details.</p>
-        <div className="flex gap-2">
-          <button type="button" onClick={() => set("declined")} className="btn-ghost min-h-[46px] flex-1 rounded-full px-5 text-[15px] sm:flex-none">Only essential</button>
-          <button type="button" onClick={() => set("accepted")} className="btn-cream min-h-[46px] flex-1 rounded-full px-5 text-[15px] font-medium sm:flex-none">Accept</button>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -78,14 +60,15 @@ export function ChatEntry({ raised }: { raised: boolean }) {
   const [open, setOpen] = useState(false);
   const loc = useLocation();
   useEffect(() => setOpen(false), [loc.pathname]);
-  if (loc.pathname === "/goddess" || loc.pathname === "/gate") return null;
+  // Hidden where it would sit over the cart / checkout actions on a phone (review S8); those pages carry their own WhatsApp link.
+  if (["/goddess", "/gate", "/cart", "/checkout"].includes(loc.pathname)) return null;
   return (
     <div className={`no-print fixed right-4 z-[55] flex flex-col items-end gap-3 transition-[bottom] duration-500 sm:right-6 ${raised ? "bottom-[104px]" : "bottom-4 sm:bottom-6"}`}>
       {open && (
         <div role="dialog" aria-label="Talk to the herbalist" className="fade w-[min(360px,calc(100vw-32px))] overflow-hidden rounded-[24px] border border-line2 bg-[#121913] shadow-[0_40px_80px_-30px_rgba(0,0,0,.95)]">
           <div className="relative overflow-hidden p-6 pb-5">
-            <img src={media.coconutMilkWoodfire} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" style={{ objectPosition: "50% 70%" }} />
-            <div className="absolute inset-0 bg-gradient-to-b from-night/40 to-[#121913]" />
+            <img src={sm(media.coconutMilkWoodfire)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 70%" }} />
+            <div className="absolute inset-0 bg-gradient-to-b from-night/80 to-[#121913]" />
             <div className="relative">
               <p className="m-0 text-[14px] text-ember">Blessed love</p>
               <p className="m-0 mt-1 text-[26px] font-light leading-tight">What brings you here today?</p>
@@ -97,13 +80,13 @@ export function ChatEntry({ raised }: { raised: boolean }) {
           </div>
           <div className="flex gap-2 border-t border-line p-4">
             <a href={site.whatsappLink()} target="_blank" rel="noreferrer" className="btn-ember flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full text-[15px] font-medium no-underline"><IWhatsApp size={20} /> WhatsApp</a>
-            <a href={`mailto:${site.email}`} className="btn-ghost flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full text-[15px] no-underline"><IMail size={18} /> Email</a>
+            <a href={`mailto:${site.serviceEmail}`} className="btn-ghost flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full text-[15px] no-underline"><IMail size={18} /> Email</a>
           </div>
         </div>
       )}
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Close chat options" : "Talk to the herbalist"}
-        className="group flex h-14 items-center gap-2 rounded-full bg-ember pl-4 pr-5 text-[15px] font-medium text-coal shadow-[0_14px_40px_-10px_rgba(232,163,107,.7)] transition-transform hover:-translate-y-0.5">
-        {open ? <IClose size={22} /> : <IWhatsApp size={24} />}
+        className="group flex h-12 min-w-[48px] items-center justify-center gap-2 rounded-full bg-ember px-3 text-[15px] font-medium text-coal shadow-[0_10px_30px_-12px_rgba(0,0,0,.8)] transition-transform hover:-translate-y-0.5 sm:pl-4 sm:pr-5">
+        {open ? <IClose size={22} /> : <IWhatsApp size={22} />}
         <span className="hidden sm:inline">{open ? "Close" : "Ask the herbalist"}</span>
       </button>
     </div>

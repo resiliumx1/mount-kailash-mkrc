@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useConsultationServices } from "@shared/lib/data";
-import { media, sm } from "@shared/lib/site";
-import { Btn, Checkbox, Eyebrow, Faq, Field, PreviewRibbon, Reveal, Words, isEmail, useTitle } from "../lib/ui";
+import { media, site, sm } from "@shared/lib/site";
+import { consultFormats, consultTerms } from "@shared/lib/policy";
+import { Btn, Checkbox, Eyebrow, Faq, Field, PreviewRibbon, Reveal, Words, isEmail, useTitle, scrollBehavior } from "../lib/ui";
 import { consultFaqs } from "../lib/content";
 import { SlotPicker, fmtSlot, userTz } from "../lib/slots";
-import { ICalendar, ICheck, IClock, ILeaf, IShield, IVideo } from "../lib/icons";
+import { ICalendar, ICheck, IClock, ILeaf, IPin, IShield, IVideo, IWhatsApp } from "../lib/icons";
 
 const STEPS = ["Session", "Time", "Details", "Review", "Confirmed"];
 
@@ -20,7 +21,7 @@ export default function Consultations() {
   const svc = services.find((s) => s.id === sid);
   const free = svc && !svc.requires_payment;
   const e = { name: f.name.trim().length > 1 ? "" : "Please enter your full name.", email: isEmail(f.email) ? "" : "Enter a valid email address.", pkg: !free || isEmail(f.pkg) ? "" : "Enter the email used on your package purchase.", agree: f.agree ? "" : "Please confirm you understand." };
-  const go = (n: number) => { setStep(n); document.getElementById("book")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const go = (n: number) => { setStep(n); document.getElementById("book")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
   const ref = "MK-PREVIEW";
   const tz = userTz();
 
@@ -30,17 +31,39 @@ export default function Consultations() {
         <div className="flex flex-col gap-6">
           <Eyebrow>Private practice · Saint Lucia</Eyebrow>
           <Words text="A session with Rt. Hon. Priest Kailash" className="m-0 text-[clamp(48px,6.5vw,104px)] font-light leading-[0.95] tracking-[-0.03em]" />
-          <p className="fade m-0 max-w-xl text-[19px] leading-relaxed text-body" style={{ animationDelay: "1.1s" }}>One-to-one sessions, held online. Choose a single consultation, a five session package, a follow-on session from an existing package, or a business consultation.</p>
+          <p className="fade m-0 max-w-xl text-[19px] leading-relaxed text-body" style={{ animationDelay: "1.1s" }}>One-to-one sessions by video, booked on the calendar below: a single consultation, a five session package, a follow-on session from an existing package, or a business consultation. In-person visits in Saint Lucia are arranged on WhatsApp.</p>
           <ul className="m-0 flex list-none flex-wrap gap-x-7 gap-y-2 p-0 text-[16px] text-ash">
             <li className="flex items-center gap-2"><IClock size={18} className="text-ember" />30–45 minutes, one to one</li>
             <li className="flex items-center gap-2"><ILeaf size={18} className="text-ember" />From US$300</li>
             <li className="flex items-center gap-2"><IVideo size={18} className="text-ember" />Online video room</li>
           </ul>
-          <div className="flex flex-wrap gap-3"><Btn onClick={() => document.getElementById("book")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Book a session</Btn></div>
+          <div className="flex flex-wrap gap-3"><Btn onClick={() => document.getElementById("book")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" })}>Book a session</Btn></div>
         </div>
         <Reveal className="relative mx-auto w-full max-w-[460px]">
           <div className="glow ph rounded-full"><img src={sm(media.healerRootCalabash)} alt="A healer scraping a root into a calabash bowl" className="aspect-square w-full rounded-full object-cover object-top" /></div>
         </Reveal>
+      </section>
+
+      {/* two formats, each with its own booking path (review C1) */}
+      <section aria-labelledby="formats-h" className="wrap pb-20">
+        <h2 id="formats-h" className="m-0 mb-6 text-[22px] font-normal text-ash">Two ways to meet</h2>
+        <div className="grid gap-4 md:grid-cols-2">
+          {consultFormats.map((c) => {
+            const online = c.id === "online";
+            return (
+              <div key={c.id} className={`flex flex-col gap-4 rounded-[28px] p-7 sm:p-9 ${online ? "bg-char" : "bg-moss"}`}>
+                <span className="flex items-center gap-2 text-[15px] text-ember">{online ? <IVideo size={18} /> : <IPin size={18} />}{online ? "Book on this page" : "Arranged with the team"}</span>
+                <h3 className="m-0 text-[clamp(28px,2.8vw,38px)] font-light leading-tight">{c.title}</h3>
+                <p className="m-0 text-[17px] leading-relaxed text-body">{c.body}</p>
+                <div className="mt-auto pt-2">
+                  {online
+                    ? <Btn onClick={() => document.getElementById("book")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" })}><ICalendar size={18} /> {c.cta}</Btn>
+                    : <Btn v="ghost" href={site.whatsappLink("Hello, I'd like to arrange an in-person consultation with Priest Kailash in Saint Lucia.")} ext><IWhatsApp size={18} /> {c.cta}</Btn>}
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </section>
 
       {/* wizard */}
@@ -67,7 +90,7 @@ export default function Consultations() {
                   </button>
                 ))}
               </div>
-              <p className="m-0 mt-6 text-[15px] text-stone">All sessions are held online. You'll receive joining details by email once your booking is confirmed.</p>
+              <p className="m-0 mt-6 text-[15px] text-stone">Sessions booked here are held online by video; joining details arrive by email once your booking is confirmed. For an in-person visit in Saint Lucia, message the team on WhatsApp.</p>
               <div className="mt-8"><button type="button" disabled={!sid} onClick={() => go(1)} className="btn-ember min-h-[54px] rounded-full px-8 text-[17px] font-medium">Choose a time →</button></div>
             </div>
           )}
@@ -136,10 +159,17 @@ export default function Consultations() {
         </div>
       </section>
 
-      <section className="wrap grid gap-4 py-24 md:grid-cols-3">
-        {[["Online", "A private video link is emailed once your booking is confirmed. You will need a stable internet connection and somewhere quiet to sit."], ["Times and changes", "All times are shown in your own timezone and confirmed in Saint Lucia time as well. Your confirmation carries a private link to move or cancel the session."], ["Your practitioner", "Rt. Hon. Priest Kailash, herbal physician and founder of Mount Kailash Rejuvenation Centre. He has spent decades working with the island's mineral rich soil and its botanicals."]].map(([t, d], i) => (
-          <Reveal key={t} delay={i as 0 | 1 | 2} className="rounded-[24px] bg-moss p-7"><h2 className="m-0 mb-3 text-[26px] font-light">{t}</h2><p className="m-0 text-[17px] leading-relaxed text-ash">{d}</p></Reveal>
-        ))}
+      {/* returning clients, packages and changes (review C2) */}
+      <section aria-labelledby="terms-h" className="wrap grid gap-10 py-24 lg:grid-cols-[1fr_1.4fr]">
+        <div className="flex flex-col gap-4">
+          <Eyebrow>Returning clients and packages</Eyebrow>
+          <h2 id="terms-h" className="m-0 text-[clamp(34px,3.6vw,52px)] font-light leading-tight">Booking, changes and your sessions</h2>
+          <p className="m-0 text-[17px] leading-relaxed text-body">Rt. Hon. Priest Kailash, herbal physician and founder of Mount Kailash Rejuvenation Centre, holds every session himself.</p>
+          <div className="flex flex-wrap gap-3 pt-2"><Btn to="/login" v="ghost">Sign in as a returning client</Btn><Btn to="/consultations/manage/sample" v="text">See how managing a booking works</Btn></div>
+        </div>
+        <ul className="m-0 flex list-none flex-col border-t border-line p-0">
+          {consultTerms.map((t) => <li key={t} className="flex items-start gap-4 border-b border-line py-5 text-[18px] leading-relaxed text-body"><ICheck size={18} className="mt-1.5 shrink-0 text-ember" />{t}</li>)}
+        </ul>
       </section>
 
       <div className="wrap pb-16"><Faq items={consultFaqs} title="Before you book" /></div>

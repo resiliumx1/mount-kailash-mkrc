@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { useStore } from "@shared/lib/store";
 import { useConditions } from "@shared/lib/data";
 import { labelFor } from "@shared/lib/site";
+import { discount } from "@shared/lib/policy";
 import type { Condition, ConditionAssignment, Product } from "@shared/lib/types";
 import { productPalette, type Palette } from "./colour";
 
@@ -89,8 +90,10 @@ export function useProductMeta() {
   }, [conds]);
 }
 
-export const onSale = (p: Product) => !!p.original_price_usd && !!p.price_usd && p.original_price_usd > p.price_usd;
-export const salePct = (p: Product) => (onSale(p) ? Math.round((1 - (p.price_usd ?? 0) / (p.original_price_usd ?? 1)) * 100) : 0);
+/** The only discount we show is computed from the real prices (shared policy); promotion_badge/promotion_text are ignored. */
+export const onSale = (p: Product) => !!discount(p);
+/** e.g. "27.5%" (already includes the % sign), or "" when there is no discount. */
+export const salePct = (p: Product) => discount(p)?.pct ?? "";
 
 const TYPE: Record<string, string> = { tincture: "Tincture", raw_herb: "Raw herb", capsule: "Capsules", bundle: "Bundle", book: "Book", soap: "Soap", tea: "Tea" };
 export const formOf = (p: Product) => {

@@ -17,6 +17,15 @@ export const site = {
   address: "Marc, Castries, St. Lucia, West Indies",
   salesManager: "Honourable Goddess R Itopia Archer, Global Sales Manager",
   founder: "Rt. Hon. Priest Kailash K. Leonce",
+  /** Customer-service messages go to the shared team inbox, not one person's mailbox (review 2026-12). Calls stay with the sales manager. */
+  serviceEmail: "info@mountkailashslu.com",
+  /** Where things are. The retreat venue and the registered centre address are different places (review 2026-12). */
+  places: {
+    registered: "Marc, Castries, St. Lucia (registered centre and office)",
+    retreatVenue: "Soufrière, St. Lucia (rainforest retreat venue)",
+    pickup: "Collected in person in Saint Lucia; we confirm the pickup point and time with you by WhatsApp",
+  },
+  /** Only verified official profiles. No Facebook link until the official page is confirmed. */
   instagram: "https://www.instagram.com/mountkailashslu/",
   youtube: "https://www.youtube.com/channel/UC8b3jx4WgRTQiGWfFLESN1Q",
   fdaDisclaimer:
@@ -84,29 +93,38 @@ export const media = {
 };
 export const sm = (src: string) => src.replace(/\.webp$/, "-sm.webp");
 
-/** Images that live on the current site's build (hotlinked; hashes valid as of 2026-12-14). */
+/**
+ * Images from the current site's build. The review (Dec 2026) asked us to stop using staged,
+ * AI-looking scenes (apothecary shelves, branded warehouse, product "lifestyle" renders).
+ * Only verified real photographs stay hotlinked: Priest Kailash, Goddess Itopia, the school
+ * graduation, and real product bottles. Every staged key now points at one of our own
+ * photographs from the Mount Kailash shoots, so no page can show a staged scene.
+ */
+const LIVE = "https://mountkailashslu.com/assets/";
 export const liveAssets = {
-  priestKailashHost: "https://mountkailashslu.com/assets/priest-kailash-host-CrD5Lj45.webp",
-  apothecaryDisplay: "https://mountkailashslu.com/assets/apothecary-display-BP98iMrK.webp",
-  bottleLineupWholesale: "https://mountkailashslu.com/assets/bottle-lineup-wholesale-BaCuxchl.webp",
-  bushMedicineBasket: "https://mountkailashslu.com/assets/bush-medicine-basket-DfZy_L_2.webp",
-  goddessItopia: "https://mountkailashslu.com/assets/goddess-itopia-Bt_qLXnE.webp",
-  herbProcessing: "https://mountkailashslu.com/assets/herb-processing-AUQcVego.webp",
-  heroFarm: "https://mountkailashslu.com/assets/hero-farm-CxfrHMXL.webp",
-  miamiWarehouse: "https://mountkailashslu.com/assets/miami-warehouse-DqUh9CpK.webp",
-  answerTincture: "https://mountkailashslu.com/assets/mkrc-answer-tincture-BjooY0Ho.webp",
-  webinarFeatured: "https://mountkailashslu.com/assets/mkrc-webinar-featured-JRQD-Tfv.webp",
-  oceanBotanicals: "https://mountkailashslu.com/assets/ocean-botanicals-DezLyfOM.webp",
-  pillarApothecary: "https://mountkailashslu.com/assets/pillar-apothecary-Dzn0mD93.webp",
-  pillarRetreat: "https://mountkailashslu.com/assets/pillar-retreat-CDjTOHHz.webp",
-  pillarSchool: "https://mountkailashslu.com/assets/pillar-school-McS65SXw.webp",
-  pillarWholesale: "https://mountkailashslu.com/assets/pillar-wholesale-DcHSSh8p.webp",
-  retreatHeroYoga: "https://mountkailashslu.com/assets/retreat-hero-yoga-D0WBld5C.webp",
-  schoolFacultyCeremony: "https://mountkailashslu.com/assets/school-faculty-ceremony-x3XsmksA.webp",
-  seamossHarvest: "https://mountkailashslu.com/assets/seamoss-harvest-D8RSvesM.webp",
-  shopHeroApothecary: "https://mountkailashslu.com/assets/shop-hero-apothecary-D3SmFiKm.webp",
-  answerChronixxBottle: "https://mountkailashslu.com/assets/the-answer-chronixx-bottle-Dld_7Ksd.webp",
-  answerChronixxStudio: "https://mountkailashslu.com/assets/the-answer-chronixx-studio-CSbe52Eg.webp",
-  wholesaleWarehouseHero: "https://mountkailashslu.com/assets/wholesale-warehouse-hero-wHURW7Jy.webp",
-  heroVideo: "https://mountkailashslu.com/videos/hero-background.mp4",
+  // Real photographs (kept)
+  priestKailashHost: LIVE + "priest-kailash-host-CrD5Lj45.webp",
+  goddessItopia: LIVE + "goddess-itopia-Bt_qLXnE.webp",
+  schoolFacultyCeremony: LIVE + "school-faculty-ceremony-x3XsmksA.webp",
+  answerTincture: LIVE + "mkrc-answer-tincture-BjooY0Ho.webp",
+  answerChronixxBottle: LIVE + "the-answer-chronixx-bottle-Dld_7Ksd.webp",
+  // Staged scenes, replaced by real photographs
+  apothecaryDisplay: M + "media/healer-root-calabash.webp",
+  shopHeroApothecary: M + "media/healer-root-calabash.webp",
+  pillarApothecary: M + "media/healer-root-calabash.webp",
+  bottleLineupWholesale: M + "media/hands-chopping-chives.webp",
+  bushMedicineBasket: M + "media/hands-chopping-chives.webp",
+  herbProcessing: M + "media/skillet-woodfire.webp",
+  oceanBotanicals: M + "media/coconut-milk-woodfire.webp",
+  seamossHarvest: M + "media/coconut-milk-woodfire.webp",
+  miamiWarehouse: M + "media/garden-tour-cabin-alt.webp",
+  wholesaleWarehouseHero: M + "media/garden-tour-cabin-wide.webp",
+  pillarWholesale: M + "media/garden-tour-cabin-alt.webp",
+  heroFarm: M + "media/garden-tour-cabin-wide.webp",
+  retreatHeroYoga: M + "media/garden-tour-cabin-wide.webp",
+  pillarRetreat: M + "media/garden-tour-cabin-wide.webp",
+  pillarSchool: LIVE + "school-faculty-ceremony-x3XsmksA.webp",
+  webinarFeatured: M + "media/symposium-tent-stage.webp",
+  answerChronixxStudio: LIVE + "mkrc-answer-tincture-BjooY0Ho.webp",
+  heroVideo: "",
 };

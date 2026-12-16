@@ -5,6 +5,9 @@ import { useTitle } from "@/lib/hooks";
 import { Botanical } from "@/components/Botanical";
 import { Icon, PreviewRibbon, Stamp } from "@/components/ui";
 
+/** Sample package for the preview; on the live site this comes from the client's account. */
+const PKG = { total: 5, used: 2 };
+
 export default function ConsultManage() {
   useTitle("Manage your consultation | Mount Kailash");
   const { token = "" } = useParams();
@@ -33,7 +36,7 @@ export default function ConsultManage() {
         <div>
           <p className="mb-4 font-mono text-[13px] text-ink-soft">MKRC Consultation · Reference MK-SAMPLE · Sample client</p>
           <dl className="border-t border-ink font-mono text-[14px]">
-            {[["Your time", fmtSlot(time)], ["His time", fmtLC(time)], ["Length", "30–45 minutes"], ["Paid", "US$300.00 USD"], ["Where", cancelled ? "Online session" : "Online, by Zoom"]].map(([k, v]) => (
+            {[["Your time", fmtSlot(time)], ["His time", fmtLC(time)], ["Length", "30–45 minutes"], ["Paid", "US$300.00 USD"], ["Where", cancelled ? "Online session" : "Online, private video link"]].map(([k, v]) => (
               <div key={k} className="grid grid-cols-[130px_1fr] border-b border-ink/30 py-3"><dt className="text-ink-soft">{k}</dt><dd className={cancelled && k === "Your time" ? "line-through" : ""}>{v}</dd></div>
             ))}
           </dl>
@@ -43,16 +46,30 @@ export default function ConsultManage() {
           ) : mode === "view" ? (
             <div className="mt-8 flex flex-col gap-4">
               <div className="flex flex-wrap gap-3"><button type="button" onClick={() => setMode("move")} className="btn-ink">Reschedule this session</button><button type="button" onClick={() => setMode("cancel")} className="btn-line">Cancel this session</button></div>
-              <p className="font-mono text-[12px] text-ink-soft">Changes can be made up to 24 hours before your session.</p>
+              <p className="font-mono text-[12px] text-ink-soft">Changes can be made up to 24 hours before your session. Final cancellation and refund terms are shown before you pay.</p>
             </div>
           ) : null}
+
+          {/* package tracking (sample data) */}
+          <div className="mt-10 rounded-tag border border-ink bg-card p-6" aria-labelledby="pkg-title">
+            <p className="font-mono text-[12px] uppercase tracking-[.08em] text-ink-soft">Sample package</p>
+            <h2 id="pkg-title" className="mt-1 font-display text-[26px] leading-tight">Five-session package</h2>
+            <ol className="mt-4 flex gap-1.5" aria-label={`${PKG.used} of ${PKG.total} sessions used`}>
+              {Array.from({ length: PKG.total }, (_, i) => <li key={i} className={`h-3 flex-1 rounded-full ${i < PKG.used ? "bg-canopy" : "border border-ink/50"}`} />)}
+            </ol>
+            <p className="mt-3 text-[16px]"><b className="font-medium">{PKG.total - PKG.used} sessions remaining</b> <span className="text-ink-soft">· {PKG.used} of {PKG.total} used, including this one</span></p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link to="/consultations#book" className="btn-ink !min-h-[44px]">Book your next session</Link>
+              <Link to="/account" className="btn-line !min-h-[44px]">Sessions in your account</Link>
+            </div>
+          </div>
         </div>
         {!cancelled && (
           <aside className="on-dark rounded-tag bg-canopy p-7 text-paper">
             <p className="tag-mono text-sulfur">Join your session</p>
             <p className="mt-2 font-display text-[28px] leading-tight">Your video room</p>
-            <p className="mt-2 text-[15px] text-paper/80">Your join link arrives by email and also appears here. Open it a few minutes early; the same link works for the whole session.</p>
-            <span className="mt-5 flex min-h-[48px] items-center gap-2 rounded-tag border border-paper/30 px-4 font-mono text-[13px] text-paper/70"><Icon.video className="h-5 w-5" />Link appears on the live booking</span>
+            <p className="mt-2 text-[15px] text-paper/90">Your join link arrives by email and also appears here. Open it a few minutes early; the same link works for the whole session.</p>
+            <span className="mt-5 flex min-h-[48px] items-center gap-2 rounded-tag border border-paper/30 px-4 font-mono text-[13px] text-paper/90"><Icon.video className="h-5 w-5" />Link appears on the live booking</span>
           </aside>
         )}
       </div>

@@ -4,7 +4,7 @@ import { SECTION } from "../lib/colour";
 import { useTitle } from "../lib/ui";
 import { Icon } from "../components/Icon";
 import { Reveal } from "../components/bits";
-import { ADMISSIONS, COHORT, CREDENTIAL, ENROL_URL, FAMILY, PART1, SCHOOL_NAME, STAGES, money } from "../lib/school";
+import { ADMISSIONS, APPLY_TO, COHORT, CREDENTIAL, FAMILY, PART1, SCHOOL_NAME, STAGES } from "../lib/school";
 
 const C = SECTION.school;
 
@@ -27,9 +27,9 @@ export default function School() {
             The {CREDENTIAL}: online theory, then an in-person practical at Mount Kailash in Saint Lucia, taught by Rt. Hon. Priest Kailash K. Leonce and Goddess Ronda Itopia Archer. Admission by application only.
           </p>
           <div className="pop flex flex-wrap items-center gap-3" style={{ animationDelay: "180ms" }}>
-            <a href={ENROL_URL} target="_blank" rel="noreferrer" className="btn text-white" style={{ background: C.solid }}>Apply now <Icon name="external" size={16} /></a>
+            <Link to={APPLY_TO} className="btn text-white" style={{ background: C.solid }}>Apply now <Icon name="arrow" size={16} /></Link>
             <a href={ADMISSIONS} target="_blank" rel="noreferrer" className="btn btn-line">Speak to admissions</a>
-            <span className="font-mono text-[12px] uppercase tracking-wider text-muted">{COHORT} · from {money(2075)}</span>
+            <span className="text-[14px] text-muted">{COHORT}. Applying is free; no payment until you are accepted.</span>
           </div>
         </div>
       </section>
@@ -47,7 +47,7 @@ export default function School() {
             <Link to="/school/herbal-physician" className="lift group flex h-full flex-col overflow-hidden rounded-[32px] bg-white" style={{ boxShadow: "inset 0 0 0 1px #e6e0d8" }}>
               <div className="relative flex aspect-[16/10] flex-col gap-3 overflow-hidden p-6" style={{ background: C.tint }} aria-hidden>
                 <span className="font-mono text-[11px] uppercase tracking-wider" style={{ color: C.ink }}>Prospectus · Level 1</span>
-                <span className="text-[30px] leading-none tracking-[-0.01em]">Herbal Physician Certification</span>
+                <span className="text-[30px] leading-none tracking-[-0.01em]">Herbal Physician programme</span>
                 <div className="mt-auto grid grid-cols-4 gap-1.5 sm:grid-cols-5">
                   {PART1.slice(0, 15).map((m) => {
                     const f = FAMILY[m.fam];
@@ -72,7 +72,7 @@ export default function School() {
           <Reveal delay={0.06}>
             <Link to="/school/variant-b" className="lift group flex h-full flex-col overflow-hidden rounded-[32px] bg-white" style={{ boxShadow: "inset 0 0 0 1px #e6e0d8" }}>
               <div className="relative aspect-[16/10] overflow-hidden bg-deep" aria-hidden>
-                <img src={liveAssets.heroFarm} alt="" loading="lazy" className="zoom absolute inset-0 h-full w-full object-cover opacity-70" />
+                <img src={liveAssets.heroFarm} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-70" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0c1a12] to-transparent" />
                 <div className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-4">
                   <span className="text-[30px] leading-none tracking-[-0.01em] text-cream">Four camps.<br />One summit.</span>

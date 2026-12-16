@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useRetreatDates, useRetreatGallery, useRetreatTypes, useRetreatVideos, useSoloTiers } from "@shared/lib/data";
 import { liveAssets, media, site, sm } from "@shared/lib/site";
+import { retreatTerms } from "@shared/lib/policy";
 import { Dot, Reveal } from "../components/bits";
 import { Jump } from "../components/bits";
 import { ColourTiles, Faq, PageHero, SectionHead, VideoModal } from "../components/Page";
@@ -15,12 +16,12 @@ const GROUP = palette("#0F7F93");
 const SOLO = palette("#E08A2E", 0.22);
 
 export const RETREAT_FAQ = [
-  { q: "What is included in a Mount Kailash Rejuvenation Centre retreat in Saint Lucia?", a: "Every retreat includes lodging, all plant-based herbal feasts, airport transfers, daily workshops, herbal materials and a personal wellness consultation with Rt. Hon. Priest Kailash K. Leonce. Guided excursions into the volcanic highlands around Soufrière are also part of the week." },
-  { q: "Where is the retreat centre located in Saint Lucia?", a: "Mount Kailash Rejuvenation Centre is in Saint Lucia, with retreat grounds in the mountains of Marc on the outskirts of Castries and programming in the Soufrière volcanic highlands. It is roughly a 90-minute drive from Hewanorra International Airport (UVF)." },
-  { q: "How long is the retreat and what does a typical day look like?", a: "The core immersion runs seven days. A typical day opens with a herbal tonic and movement, continues with a teaching session, a plant walk or steam, two herbal feasts, and closes with rest and reflection." },
-  { q: "Do I need any experience with herbal or wellness medicine to attend?", a: "No experience is required. The protocols are paced for first-timers as well as seasoned wellness travellers. Every guest receives a one-to-one consultation so the week is adjusted to their own condition." },
-  { q: "Can you accommodate dietary restrictions and allergies?", a: "Yes. All feasts are fully plant-based and prepared from produce grown in mineral rich soil gardens, and most allergies and sensitivities can be accommodated when declared at booking." },
-  { q: "What is the cancellation and refund policy for a retreat booking?", a: "Group retreats are fully refundable 30 or more days before arrival and 50% refundable 15–29 days before; private retreats are fully refundable 14 or more days before. Any cancellation can instead be taken as full credit toward a future date." },
+  { q: "What is included in a Mount Kailash retreat in Saint Lucia?", a: "Each retreat lists exactly what is included on this page (lodging, plant-based meals, airport transfers from Hewanorra, herbal workshops, consultations and a take-home formulation supply, depending on the retreat). " + retreatTerms.arrival },
+  { q: "Where is the retreat held?", a: `The retreats are held at our rainforest venue in ${retreatTerms.venue.replace(/ \(.*\)$/, "")}. Our registered centre and office is a different place: ${retreatTerms.office}. Arrival instructions are sent after booking.` },
+  { q: "How long is the retreat and what does a typical day look like?", a: "The group immersion runs seven nights; private stays run three to fourteen nights. A typical day opens with a herbal tonic and movement, continues with a teaching session, a plant walk or steam, plant-based meals, and closes with rest." },
+  { q: "Do I need any experience with herbal or wellness medicine to attend?", a: "No experience is required. " + retreatTerms.tailoring },
+  { q: "Can you accommodate dietary restrictions and allergies?", a: "All meals are plant-based, and most allergies and sensitivities can be accommodated when declared at booking." },
+  { q: "What is the deposit and cancellation policy?", a: `${retreatTerms.deposit} ${retreatTerms.cancellation}` },
 ];
 
 const streamId = (u: string) => u.match(/streamable\.com\/(?:e\/)?([a-z0-9]+)/i)?.[1];
@@ -41,11 +42,12 @@ export default function Retreats() {
   const cats = Array.from(new Set(gallery.map((g) => String(g.category ?? "")).filter((c) => c && c !== "other")));
   const shownGallery = gallery.filter((g) => g.category !== "other" && (tab === "all" || g.category === tab)).slice(0, 8);
   const catLabel: Record<string, string> = { experience: "The moments", healing: "Healing", food: "The food" };
+  const shownFood = gallery.find((g) => g.category === "food");
 
   return (
     <>
       <PageHero c={C} kicker="Sacred immersions · Saint Lucia" title={<>Restore. Reset. Reconnect.</>}
-        lede="For those running on empty. Seven days of cellular restoration to repair your nervous system and reclaim your vital force."
+        lede={<>For those running on empty: rest, plant-based food and one-to-one herbal guidance in the rainforest of Soufrière, Saint Lucia.</>}
         img={media.gardenTourWide} imgAlt="Priest Kailash leading a garden tour with guests outside the wooden cabins">
         <Jump to="calendar" className="btn-deep"><Icon name="calendar" size={18} />Check availability</Jump>
         <a href={site.whatsappLink("Hello, I'd like to inquire about a private retreat at Mount Kailash.")} target="_blank" rel="noreferrer" className="btn-line"><WhatsAppIcon size={18} />Design a private retreat</a>
@@ -53,7 +55,7 @@ export default function Retreats() {
 
       <div className="border-b border-line bg-paper py-5">
         <div className="wrap flex flex-wrap gap-x-8 gap-y-2 text-[16px] text-moss">
-          {["7-day protocols", "Master herbalist guided", "Cellular detox", "All inclusive"].map((x, i) => <span key={x} className="inline-flex items-center gap-2"><Dot color={["#0F7F93", "#E08A2E", "#2F7D3A", "#6A4BA8"][i]} size={9} />{x}</span>)}
+          {["Venue: Soufrière, Saint Lucia", "Guided by Priest Kailash", "Airport transfers included", group?.max_capacity ? `Groups of up to ${group.max_capacity}` : "Small groups"].map((x, i) => <span key={x} className="inline-flex items-center gap-2"><Dot color={["#0F7F93", "#E08A2E", "#2F7D3A", "#6A4BA8"][i]} size={9} />{x}</span>)}
         </div>
       </div>
 
@@ -61,7 +63,7 @@ export default function Retreats() {
       <section className="wrap py-20">
         <Reveal className="grid gap-6 lg:grid-cols-[1fr_2fr]">
           <p className="eyebrow m-0 pt-3" style={{ color: C.ink }}>What is a Mount Kailash healing retreat?</p>
-          <p className="m-0 text-[clamp(24px,2.6vw,36px)] leading-[1.3] tracking-[-0.01em]">A seven-day immersive wellness stay in the volcanic highlands of Saint Lucia. Guests follow a guided traditional wellness medicine protocol with daily herbal feasts, steams, plant walks and a one-to-one consultation with Rt. Hon. Priest Kailash K. Leonce, paced for first-timers and seasoned wellness travellers alike.</p>
+          <p className="m-0 text-[clamp(24px,2.6vw,36px)] leading-[1.3] tracking-[-0.01em]">A seven-night wellness stay at our rainforest venue in Soufrière, in the volcanic south-west of Saint Lucia. Guests follow a guided traditional wellness medicine protocol with daily herbal feasts, steams, plant walks and a one-to-one consultation with Rt. Hon. Priest Kailash K. Leonce, paced for first-timers and seasoned wellness travellers alike.</p>
         </Reveal>
       </section>
 
@@ -75,7 +77,7 @@ export default function Retreats() {
           ].map((p, i) => (
             <Reveal key={p.kicker} delay={i * 0.08}>
               <article className="lift flex h-full flex-col overflow-hidden rounded-[30px]" style={{ background: p.c.tint }}>
-                <div className="zoom aspect-[16/8] overflow-hidden"><img src={p.img} alt="" loading="lazy" className="h-full w-full object-cover" /></div>
+                <div className="zoom aspect-[16/8] overflow-hidden"><img src={p.img} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" /></div>
                 <div className="flex flex-col gap-4 p-7 sm:p-9">
                   <span className="chip" style={{ color: p.c.ink, borderColor: p.c.ink }}>{p.kicker}</span>
                   <h3 className="m-0 text-[clamp(30px,3vw,42px)] font-normal leading-[1.02] tracking-[-0.02em]">{p.title}</h3>
@@ -92,14 +94,55 @@ export default function Retreats() {
         </div>
       </section>
 
+      {/* where you stay + essentials */}
+      <section className="wrap pb-20" aria-labelledby="stay-h">
+        <SectionHead kicker="Where you stay" title={<span id="stay-h">The venue, the rooms and the facts</span>} c={C}
+          lede={<>Retreats are held at our rainforest venue in <b className="font-medium">{retreatTerms.venue}</b>. Our registered centre and office is in {retreatTerms.office}. They are two different places.</>} />
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {[
+            { src: shownFood?.image_url ?? sm(media.kitchenChefsPatties), alt: "A retreat meal", label: "Dining" },
+            { src: sm(media.gardenTourAlt), alt: "Guests gathered outside the cabins", label: "Shared spaces" },
+          ].map((x) => (
+            <figure key={x.label} className="relative m-0 aspect-[4/5] overflow-hidden rounded-[22px]" style={{ background: C.tint }}>
+              <img src={x.src} alt={x.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              <figcaption className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1 text-[14px] font-medium">{x.label}</figcaption>
+            </figure>
+          ))}
+          <div className="col-span-2 flex flex-col justify-center gap-3 rounded-[22px] p-6" style={{ background: C.tint }}>
+            <span className="eyebrow" style={{ color: C.ink }}>Photos coming soon</span>
+            <p className="m-0 text-[20px] leading-snug">Photos of bedrooms, bathrooms, dining and shared spaces coming soon.</p>
+            <p className="m-0 text-[15px] text-moss">Group guests share traditional accommodation; private guests have a rainforest cabin. Ask us on WhatsApp for current photos.</p>
+          </div>
+        </div>
+
+        <dl className="m-0 mt-10 grid gap-px overflow-hidden rounded-[26px] bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {([
+            ["Venue", retreatTerms.venue],
+            ["Office", retreatTerms.office],
+            ["Group dates", groupDates.length ? groupDates.slice(0, 3).map((d) => `${fmtDate(d.start_date, { day: "numeric", month: "short" })} to ${fmtDate(d.end_date, { day: "numeric", month: "short", year: "numeric" })}`).join(" · ") : "Group dates coming soon. Private stays run on dates you choose."],
+            ["Capacity", `Group immersion: up to ${group?.max_capacity ?? "—"} guests. Private stay: up to ${solo?.max_capacity ?? "—"} guests.`],
+            ["Arrival", retreatTerms.arrival],
+            ["Deposit", retreatTerms.deposit],
+            ["Cancellation", retreatTerms.cancellation],
+            ["Tailored to you", retreatTerms.tailoring],
+            ["Included", Array.from(new Set([...(group?.includes ?? []), ...(solo?.includes ?? [])])).slice(0, 8).join(" · ") || "Listed with each retreat above."],
+          ] as [string, string][]).map(([k, v]) => (
+            <div key={k} className="flex flex-col gap-1.5 bg-white p-5">
+              <dt className="eyebrow" style={{ color: C.ink }}>{k}</dt>
+              <dd className="m-0 text-[16px] leading-relaxed">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       {/* journey tiles */}
       <section className="bg-white py-20">
         <div className="wrap">
           <SectionHead kicker="Your transformation journey" title="Every day nourishes body, mind and spirit" c={C} />
           <ColourTiles items={[
-            { c: palette("#2F7D3A"), kicker: "Learn", icon: "leaf", title: "Wellness medicine workshops", body: "Harvest herbs from mineral rich soil and learn traditional preparation methods passed down through generations." },
+            { c: palette("#2F7D3A"), kicker: "Learn", icon: "leaf", title: "Wellness medicine workshops", body: "Harvest herbs and learn traditional preparation methods passed down through generations." },
             { c: palette("#6A4BA8"), kicker: "Heal", icon: "user", title: "Personal wellness sessions", body: "One-on-one time with Priest Kailash to develop your personalised wellness approach." },
-            { c: palette("#E08A2E", 0.22), kicker: "Nourish", icon: "sun", title: "Plant-based cuisine", body: "Farm-to-table Caribbean meals made with ingredients grown in our mineral rich soil gardens." },
+            { c: palette("#E08A2E", 0.22), kicker: "Nourish", icon: "sun", title: "Plant-based cuisine", body: "Ital Caribbean meals cooked over a wood fire." },
             { c: palette("#0F7F93"), kicker: "Explore", icon: "mountain", title: "Tropical rainforest", body: "Guided walks through lush trails, Sulphur Springs visits, and breathtaking Piton views." },
             { c: palette("#B83A6F"), kicker: "Rest", icon: "clock", title: "Traditional accommodation", body: "Comfortable lodging nestled in nature. Sleep to the sounds of the rainforest." },
             { c: palette("#A87A0C", 0.22), kicker: "Integrate", icon: "bag", title: "Take-home practices", body: "Leave with protocols, formulations, and practices to continue your transformation at home." },
@@ -111,16 +154,15 @@ export default function Retreats() {
       <section className="wrap grid items-center gap-10 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <Reveal className="relative">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[32px]" style={{ background: C.tint }}>
-            <img src={liveAssets.priestKailashHost} alt="Rt Hon Priest Kailash K Leonce welcoming guests" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={liveAssets.priestKailashHost} alt="Rt Hon Priest Kailash K Leonce" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
           </div>
           <span className="absolute -bottom-5 right-5 rounded-full px-5 py-3 text-[15px] text-white shadow-lg" style={{ background: C.solid }}>Meet your host</span>
         </Reveal>
         <Reveal delay={0.08} className="flex flex-col gap-5">
           <span className="eyebrow" style={{ color: C.ink }}>Traditional wisdom keeper</span>
           <h2 className="h-lg m-0">Rt. Hon. Priest Kailash K. Leonce</h2>
-          <p className="m-0 text-[18px] leading-relaxed text-moss">For over two decades, Priest Kailash has welcomed people from around the world into the rainforests of Saint Lucia. His approach weaves traditional Caribbean wellness medicine with deep reverence for nature, creating experiences that restore, educate, and inspire.</p>
+          <p className="m-0 text-[18px] leading-relaxed text-moss">Priest Kailash welcomes people from around the world into the rainforest of Saint Lucia. His approach weaves traditional Caribbean wellness medicine with deep reverence for nature.</p>
           <p className="m-0 text-[18px] leading-relaxed text-moss">Whether guiding a group through a morning herb harvest or sitting with you one-on-one, his warmth and knowledge make every guest feel at home in the healing process.</p>
-          <blockquote className="m-0 rounded-[24px] p-6 text-[22px] leading-snug" style={{ background: C.tint }}>“Nature has everything we need to heal. My role is simply to guide you back to that connection.”</blockquote>
         </Reveal>
       </section>
 
@@ -131,7 +173,7 @@ export default function Retreats() {
             <span className="eyebrow text-[#9fd8e3]">The kitchen</span>
             <h2 className="h-lg m-0">Two herbal feasts a day, cooked over wood fire</h2>
           </div>
-          <p className="m-0 max-w-[420px] text-[17px] leading-relaxed text-[#c9d6ce]">All feasts are fully plant-based and prepared from produce grown in mineral rich soil gardens.</p>
+          <p className="m-0 max-w-[420px] text-[17px] leading-relaxed text-[#d7e2da]">All meals are plant-based (ital), cooked in the open-air kitchen.</p>
         </div>
         <div className="no-scrollbar flex snap-x gap-4 overflow-x-auto px-5 sm:px-8 lg:px-12">
           {[
@@ -143,7 +185,7 @@ export default function Retreats() {
             [media.splitPeaPot, "A pot of yellow split peas with bay leaves"],
           ].map(([src, alt], i) => (
             <figure key={src} className="zoom relative m-0 aspect-[3/4] w-[72vw] max-w-[340px] flex-none snap-start overflow-hidden rounded-[24px]" style={{ marginTop: i % 2 ? 40 : 0 }}>
-              <img src={sm(src)} alt={alt} loading="lazy" className="h-full w-full object-cover" />
+              <img src={sm(src)} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
             </figure>
           ))}
         </div>
@@ -164,7 +206,7 @@ export default function Retreats() {
           <div className="grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[220px] md:grid-cols-4">
             {shownGallery.map((g, i) => (
               <figure key={g.id} className={`zoom pop relative m-0 overflow-hidden rounded-[22px] ${i === 0 || i === 3 ? "row-span-2" : ""}`} style={{ background: C.tint, animationDelay: `${i * 40}ms` }}>
-                <img src={g.image_url} alt={String(g.title ?? "Retreat moment")} loading="lazy" className="h-full w-full object-cover" />
+                <img src={g.image_url} alt={String(g.title ?? "Retreat moment")} loading="lazy" decoding="async" className="h-full w-full object-cover" />
               </figure>
             ))}
           </div>
@@ -228,7 +270,7 @@ function Calendar({ groupDates, groupSlug, soloSlug, groupPrice, tiers }: { grou
   return (
     <section id="calendar" className="wash scroll-mt-24 py-20" style={{ background: P.tint }}>
       <div className="wrap">
-        <SectionHead kicker="Check availability" title="Pick your dates, see your price" lede="Select your dates and view real-time pricing. A 50% deposit secures your spot." c={P} />
+        <SectionHead kicker="Check availability" title="Pick your dates, see your price" lede={`Select your dates to see the price. ${retreatTerms.deposit}`} c={P} />
         <div role="group" aria-label="Retreat type" className="mb-8 inline-flex rounded-full bg-white p-1.5">
           {(["solo", "group"] as const).map((m) => (
             <button key={m} type="button" aria-pressed={mode === m} onClick={() => { setMode(m); setStart(null); setEnd(null); }}

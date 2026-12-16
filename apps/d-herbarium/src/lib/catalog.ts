@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import type { Condition, ConditionAssignment, Product } from "@shared/lib/types";
 import { labelFor } from "@shared/lib/site";
 import { useConditions, useProducts } from "@shared/lib/data";
+import { discount } from "@shared/lib/policy";
 
 /* ---------- colour ---------- */
 const hex = (h: string) => h.replace("#", "").match(/.{2}/g)!.map((x) => parseInt(x, 16));
@@ -84,10 +85,10 @@ const BADGES: Record<string, string> = {
   popular: "Popular", staff_pick: "Staff pick", bulk: "Bulk, per lb", new: "New",
 };
 export const badgeText = (b: string | null | undefined) => (b ? BADGES[b] ?? b.replace(/_/g, " ") : null);
+/** The one discount a page may show, computed from the real prices (promotion_badge/promotion_text are ignored). */
 export function saleOf(p: Product) {
-  const o = Number(p.original_price_usd ?? 0), n = Number(p.price_usd ?? 0);
-  if (o > n && n > 0) return { pct: Math.round((1 - n / o) * 100), label: p.promotion_badge || `${Math.round((1 - n / o) * 100)}% off` };
-  return null;
+  const d = discount(p);
+  return d ? { pct: d.pct, label: `${d.pct} off`, saveUsd: d.saveUsd } : null;
 }
 
 /* ---------- catalogue numbers + needs ---------- */

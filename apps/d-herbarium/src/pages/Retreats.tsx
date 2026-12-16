@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useRetreatDates, useRetreatGallery, useRetreatTypes, useRetreatVideos, useSoloTiers } from "@shared/lib/data";
 import { media, site, sm } from "@shared/lib/site";
+import { retreatTerms } from "@shared/lib/policy";
 import { fmtDate, useTitle, usd } from "@/lib/hooks";
 import { nightly, soloQuote } from "@/lib/retreat";
 import { Botanical, Ridge } from "@/components/Botanical";
@@ -10,12 +11,13 @@ import { VideoModal } from "@/components/VideoModal";
 import { Accordion, Icon, Img, Reveal, Stamp, Jump } from "@/components/ui";
 
 export const retreatFaqs = [
-  { q: "What is included in a Mount Kailash Rejuvenation Centre retreat in Saint Lucia?", a: "Every retreat includes lodging, all plant-based herbal feasts, airport transfers, daily workshops, herbal materials and a personal wellness consultation with Rt. Hon. Priest Kailash K. Leonce. Guided excursions into the volcanic highlands around Soufrière are also part of the week." },
-  { q: "Where is the retreat centre located in Saint Lucia?", a: "Mount Kailash Rejuvenation Centre is in Saint Lucia, with retreat grounds in the mountains of Marc on the outskirts of Castries and programming in the Soufrière volcanic highlands. It is roughly a 90-minute drive from Hewanorra International Airport (UVF)." },
+  { q: "What is included in a Mount Kailash Rejuvenation Centre retreat in Saint Lucia?", a: "The full list for each retreat is shown in its card on this page. In short: lodging at the Soufrière venue, plant-based meals, airport transfers from Hewanorra (UVF), daily sessions, herbal materials and one-to-one time with Rt. Hon. Priest Kailash K. Leonce." },
+  { q: "Where do the retreats take place?", a: `Retreats are held at our rainforest venue: ${retreatTerms.venue}. The centre's registered address and office is a different place: ${retreatTerms.office}. ${retreatTerms.arrival}` },
   { q: "How long is the retreat and what does a typical day look like?", a: "The core immersion runs seven days. A typical day opens with a herbal tonic and movement, continues with a teaching session, a plant walk or steam, two herbal feasts, and closes with rest and reflection." },
   { q: "Do I need any experience with herbal or wellness medicine to attend?", a: "No experience is required — the protocols are paced for first-timers as well as seasoned wellness travellers. Every guest receives a one-to-one consultation so the week is adjusted to their own condition." },
   { q: "Can you accommodate dietary restrictions and allergies?", a: "Yes. All feasts are fully plant-based and prepared from produce grown in mineral rich soil gardens, and most allergies and sensitivities can be accommodated when declared at booking." },
-  { q: "What is the cancellation and refund policy for a retreat booking?", a: "Group retreats are fully refundable 30 or more days before arrival and 50% refundable 15–29 days before; private retreats are fully refundable 14 or more days before. Any cancellation can instead be taken as full credit toward a future date." },
+  { q: "How do the deposit and cancellation work?", a: `${retreatTerms.deposit} ${retreatTerms.cancellation}` },
+  { q: "Is the retreat tailored to me?", a: retreatTerms.tailoring },
 ];
 
 const DAY = [
@@ -85,17 +87,17 @@ export default function Retreats() {
       {/* hero */}
       <section className="wrap grid items-end gap-10 pb-6 pt-4 lg:grid-cols-[1fr_1.15fr]">
         <div className="flex flex-col gap-6 pb-4">
-          <span className="eyebrow">Field expedition · Marc and the Soufrière highlands</span>
+          <span className="eyebrow">Rainforest retreat venue · Soufrière, Saint Lucia</span>
           <h1 className="h-display text-[clamp(52px,7vw,110px)]"><span className="sr-only">Wellness retreats in Saint Lucia: </span>Restore. Reset. Reconnect.</h1>
-          <p className="lede max-w-[540px]">For those running on empty. Seven days of cellular restoration to repair your nervous system and reclaim your vital force.</p>
+          <p className="lede max-w-[540px]">For those running on empty. Rest, plant-based food and traditional herbal practice in the rainforest at Soufrière, guided by Priest Kailash.</p>
           <div className="flex flex-wrap gap-3">
             <Jump to="calendar" className="btn-ink"><Icon.calendar className="h-5 w-5" />Reserve your dates</Jump>
             <a href={site.whatsappLink("Hello, I'd like to inquire about a private retreat at Mount Kailash.")} target="_blank" rel="noreferrer" className="btn-sulfur">Design a private retreat</a>
           </div>
-          <ul className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[13px] text-ink-soft"><li>7-day protocols</li><li>Master herbalist guided</li><li>Cellular detox</li><li>All-inclusive</li></ul>
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[13px] text-ink-soft"><li>Group: 7 nights</li><li>Solo: 3 to 14 nights</li><li>Airport transfers included</li><li>50% deposit</li></ul>
         </div>
         <div className="relative">
-          <img src={media.gardenTourAlt} srcSet={`${sm(media.gardenTourAlt)} 900w, ${media.gardenTourAlt} 1100w`} sizes="(min-width:1024px) 55vw, 100vw" alt="Priest Kailash showing a group of guests the garden outside the wooden cabin" loading="eager" className="aspect-[3/2] w-full border-[12px] border-card object-cover shadow-[0_22px_44px_rgba(29,42,34,.18)]" />
+          <img src={media.gardenTourAlt} srcSet={`${sm(media.gardenTourAlt)} 900w, ${media.gardenTourAlt} 1100w`} sizes="(min-width:1024px) 55vw, 100vw" alt="Priest Kailash showing a group of guests the garden outside the wooden cabin" loading="eager" decoding="async" className="aspect-[3/2] w-full border-[12px] border-card object-cover shadow-[0_22px_44px_rgba(29,42,34,.18)]" />
           <Stamp now delay={0.9} className="absolute -bottom-4 left-6" rotate={-5}>Expedition log · 7 days</Stamp>
         </div>
       </section>
@@ -105,7 +107,7 @@ export default function Retreats() {
       <section className="on-dark bg-canopy text-paper">
         <div className="wrap grid gap-10 py-20 lg:grid-cols-[1fr_1.4fr]">
           <h2 className="font-display text-[clamp(32px,3.4vw,48px)] leading-[1.05]">What is a Mount Kailash healing retreat?</h2>
-          <p className="text-[19px] leading-[1.65] text-paper/85 sm:text-[21px]">A seven-day immersive wellness stay in the volcanic highlands of Soufrière, Saint Lucia. Guests follow a guided traditional wellness medicine protocol with daily herbal feasts, steams, plant walks and a one-to-one consultation with Rt. Hon. Priest Kailash K. Leonce, paced for first-timers and seasoned wellness travellers alike.</p>
+          <p className="text-[19px] leading-[1.65] text-paper sm:text-[21px]">A seven-day immersive wellness stay in the volcanic highlands of Soufrière, Saint Lucia. Guests follow a guided traditional wellness medicine protocol with daily herbal feasts, steams, plant walks and a one-to-one consultation with Rt. Hon. Priest Kailash K. Leonce, paced for first-timers and seasoned wellness travellers alike.</p>
         </div>
       </section>
 
@@ -134,6 +136,41 @@ export default function Retreats() {
               <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-ink/40 pt-5"><span className="font-mono text-[18px]">{p.price}</span>{p.cta}</div>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* where you stay: venue, rooms, arrival, terms */}
+      <section className="wrap pb-24" aria-labelledby="stay">
+        <span className="eyebrow">Where you stay</span>
+        <h2 id="stay" className="h-display mb-4 mt-3 text-[clamp(40px,4.6vw,70px)]">The venue, the rooms, the terms</h2>
+        <dl className="mb-10 grid max-w-[980px] gap-px overflow-hidden rounded-tag border border-ink bg-ink sm:grid-cols-2">
+          {[
+            ["Retreat venue", retreatTerms.venue],
+            ["Registered office (not the venue)", retreatTerms.office],
+            ["Group dates", groupDates.length ? groupDates.slice(0, 3).map((d) => `${fmtDate(d.start_date)} to ${fmtDate(d.end_date)}`).join("; ") : "Group dates coming soon"],
+            ["Capacity", `Group immersion up to ${group?.max_capacity ?? "—"} guests · solo cabin up to ${solo?.max_capacity ?? "—"} guests`],
+            ["Arrival", retreatTerms.arrival],
+            ["Deposit", retreatTerms.deposit],
+            ["Cancellation", retreatTerms.cancellation],
+            ["Made for you", retreatTerms.tailoring],
+          ].map(([k, v]) => <div key={k} className="bg-card p-5"><dt className="font-mono text-[12px] uppercase tracking-[.06em] text-ink-soft">{k}</dt><dd className="mt-1.5 text-[16px] leading-[1.55]">{v}</dd></div>)}
+        </dl>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { src: media.kitchenChefsPatties, alt: "Cooks sharing patties in the open-air kitchen", cap: "Kitchen and meals: the open-air kitchen" },
+            { src: media.gardenTourWide, alt: "Guests on a garden tour outside the wooden cabin", cap: "Shared spaces: the garden outside the cabin" },
+          ].map((p) => (
+            <figure key={p.src} className="m-0 flex flex-col gap-2">
+              <img src={sm(p.src)} alt={p.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+              <figcaption className="font-mono text-[12px] text-ink-soft">{p.cap}</figcaption>
+            </figure>
+          ))}
+          <div className="grid aspect-[4/3] place-items-center border border-ink/50 bg-card p-6 text-center">
+            <div>
+              <p className="font-display text-[24px] leading-tight">Photos of {retreatTerms.photosNeeded.join(", ").toLowerCase().replace(/, ([^,]*)$/, " and $1")} coming soon</p>
+              <p className="mt-2 text-[15px] text-ink-soft">Ask the team on WhatsApp and they will describe the rooms for your dates.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -172,7 +209,7 @@ export default function Retreats() {
       {/* host */}
       <section className="wrap grid items-center gap-12 py-24 lg:grid-cols-[0.9fr_1.1fr]" aria-labelledby="host">
         <Reveal className="relative mx-auto w-full max-w-[480px]">
-          <img src={sm(media.healerRootCalabash)} alt="Rt Hon Priest Kailash K Leonce scraping a root into a calabash bowl" loading="lazy" className="sway-slow aspect-[4/5] w-full border-[12px] border-card object-cover shadow-[0_22px_44px_rgba(29,42,34,.18)]" />
+          <img src={sm(media.healerRootCalabash)} alt="Rt Hon Priest Kailash K Leonce scraping a root into a calabash bowl" loading="lazy" decoding="async" className="aspect-[4/5] w-full border-[12px] border-card object-cover shadow-[0_22px_44px_rgba(29,42,34,.18)]" />
           <Stamp className="absolute -right-3 bottom-8" rotate={6}>Your host</Stamp>
         </Reveal>
         <div className="flex flex-col gap-5">
@@ -180,7 +217,6 @@ export default function Retreats() {
           <h2 id="host" className="h-display text-[clamp(38px,4.4vw,64px)]">Rt Hon Priest Kailash K Leonce</h2>
           <p className="lede">For over two decades, Priest Kailash has welcomed people from around the world into the rainforests of Saint Lucia. His approach weaves traditional Caribbean wellness medicine with deep reverence for nature, creating experiences that restore, educate, and inspire.</p>
           <p className="text-[17px] leading-[1.65] text-ink-soft">Whether guiding a group through a morning herb harvest or sitting with you one-on-one, his warmth and knowledge make every guest feel at home in the healing process.</p>
-          <blockquote className="border-l-[3px] border-sulfur pl-5 font-display text-[25px] leading-[1.3]">“Nature has everything we need to heal. My role is simply to guide you back to that connection.”</blockquote>
         </div>
       </section>
 
@@ -189,12 +225,12 @@ export default function Retreats() {
         <div className="wrap">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div><span className="eyebrow">Contact sheet</span><h2 id="life" className="h-display mt-3 text-[clamp(40px,4.6vw,70px)]">Life at the retreat</h2></div>
-            <p className="max-w-[420px] text-[17px] text-paper/80">Glimpses of connection, healing, food, and nature in St. Lucia.</p>
+            <p className="max-w-[420px] text-[17px] text-paper/90">Glimpses of connection, healing, food, and nature in St. Lucia.</p>
           </div>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {[...photos.map((p) => ({ ...p, remote: false })), ...gallery.slice(0, 7).map((g, i) => ({ src: g.image_url, alt: `Retreat photograph: ${String((g as { title?: string }).title ?? "the retreat")}`, cap: String((g as { title?: string }).title ?? "Retreat").trim(), remote: true, i }))].slice(0, 13).map((p, i) => (
               <Reveal as="figure" key={p.src} delay={(i % 4) * 0.06} className={`fn m-0 overflow-hidden bg-paper p-2 text-ink ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
-                <div className="overflow-hidden">{p.remote ? <Img src={p.src} alt={p.alt} className={`w-full ${i === 0 ? "aspect-square" : "aspect-[4/3]"}`} /> : <img src={sm(p.src)} alt={p.alt} loading="lazy" className={`w-full object-cover ${i === 0 ? "aspect-square" : "aspect-[4/3]"}`} />}</div>
+                <div className="overflow-hidden">{p.remote ? <Img src={p.src} alt={p.alt} className={`w-full ${i === 0 ? "aspect-square" : "aspect-[4/3]"}`} /> : <img src={sm(p.src)} alt={p.alt} loading="lazy" decoding="async" className={`w-full object-cover ${i === 0 ? "aspect-square" : "aspect-[4/3]"}`} />}</div>
                 <figcaption className="flex justify-between px-1 pt-2 font-mono text-[11px] text-ink-soft"><span>{p.cap}</span><span>{String(i + 1).padStart(2, "0")}</span></figcaption>
               </Reveal>
             ))}
@@ -205,7 +241,7 @@ export default function Retreats() {
               <div className="grid gap-4 sm:grid-cols-2">
                 {videos.map((v, i) => (
                   <button key={v.id} type="button" onClick={() => setVideo({ url: v.video_url, title: (v.title ?? "Retreat video").trim() })} className="group relative flex aspect-video items-end overflow-hidden rounded-tag bg-canopy-deep text-left">
-                    <img src={sm(i ? media.coconutMilkWoodfire : media.gardenTourWide)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-105" />
+                    <img src={sm(i ? media.coconutMilkWoodfire : media.gardenTourWide)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-105" />
                     <span className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
                     <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-sulfur text-ink transition-transform group-hover:scale-110"><Icon.play className="h-6 w-6" /></span>
                     <span className="relative p-5"><span className="block font-mono text-[12px] text-sulfur">Reel {String(i + 1).padStart(2, "0")}</span><span className="font-display text-[26px]">{(v.title ?? "Retreat video").trim()}</span></span>

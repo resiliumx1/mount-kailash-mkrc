@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { useConsultationServices } from "@shared/lib/data";
 import type { ConsultationService } from "@shared/lib/types";
 import practitioners from "@shared/data/consultation_practitioners.json";
-import { media, sm } from "@shared/lib/site";
+import { media, site, sm } from "@shared/lib/site";
+import { consultFormats, consultTerms } from "@shared/lib/policy";
 import { useTitle, usd } from "@/lib/hooks";
 import { SlotPicker, fmtLC, fmtSlot } from "@/components/SlotPicker";
 import { Botanical } from "@/components/Botanical";
@@ -42,16 +43,16 @@ export default function Consultations() {
         <div className="flex flex-col gap-6">
           <span className="eyebrow">Private practice · Saint Lucia</span>
           <h1 className="h-display text-[clamp(48px,6.6vw,104px)]">A session with Rt. Hon. Priest Kailash</h1>
-          <p className="lede max-w-[600px]">One-to-one sessions with Rt. Hon. Priest Kailash, held online. Choose a single consultation, a five session package, a follow-on session from an existing package, or a business consultation. Only open times appear below.</p>
+          <p className="lede max-w-[600px]">One-to-one sessions with Rt. Hon. Priest Kailash, booked here online by video, or in person in Saint Lucia by arrangement. Choose a single consultation, a five session package, a follow-on session from an existing package, or a business consultation. Only open times appear below.</p>
           <ul className="grid max-w-[620px] grid-cols-2 border border-ink font-mono text-[13px] sm:grid-cols-4">
-            {[["Length", `${first?.duration_display_label ?? "30–45 minutes"}`], ["From", first?.price_usd ? `${usd(first.price_usd)} USD` : "US$300"], ["Room", "Online video"], ["Practice", "Saint Lucia"]].map(([k, v], i) => (
+            {[["Length", `${first?.duration_display_label ?? "30–45 minutes"}`], ["From", first?.price_usd ? `${usd(first.price_usd)} USD` : "US$300"], ["Format", "Video or in person"], ["Practice", "Saint Lucia"]].map(([k, v], i) => (
               <li key={k} className={`px-3 py-2.5 ${i % 2 === 0 ? "border-r" : "sm:border-r"} ${i < 2 ? "border-b sm:border-b-0" : ""} border-ink last:border-r-0`}><span className="block text-ink-soft">{k}</span>{v}</li>
             ))}
           </ul>
           <Jump to="book" className="btn-ink self-start"><Icon.calendar className="h-5 w-5" />Choose a session</Jump>
         </div>
         <div className="relative mx-auto w-full max-w-[440px]">
-          <img src={sm(media.healerRootCalabash)} alt="Rt. Hon. Priest Kailash, herbal physician and founder of Mount Kailash Rejuvenation Centre" loading="eager" className="sway-slow aspect-[4/5] w-full border-[12px] border-card object-cover shadow-[0_22px_44px_rgba(29,42,34,.18)]" />
+          <img src={sm(media.healerRootCalabash)} alt="Rt. Hon. Priest Kailash, herbal physician and founder of Mount Kailash Rejuvenation Centre" loading="eager" decoding="async" className="aspect-[4/5] w-full border-[12px] border-card object-cover shadow-[0_22px_44px_rgba(29,42,34,.18)]" />
           <Stamp now delay={0.8} className="absolute -left-4 bottom-10" rotate={-7}>By appointment</Stamp>
         </div>
       </section>
@@ -59,11 +60,40 @@ export default function Consultations() {
       <section className="on-dark bg-canopy text-paper">
         <div className="wrap grid gap-8 py-16 lg:grid-cols-[1fr_1.5fr]">
           <h2 className="font-display text-[clamp(30px,3.2vw,44px)] leading-[1.05]">How do I book a consultation with Priest Kailash?</h2>
-          <p className="text-[18px] leading-[1.65] text-paper/85 sm:text-[20px]">Choose one of the four consultations on this page, pick an open time, and pay the fee, which starts at USD 300. The time is reserved for you immediately and a confirmation with a calendar invitation and a private video link arrives by email. Sessions are one to one with Rt. Hon. Priest Kailash himself, and every confirmation includes a link to reschedule or cancel.</p>
+          <p className="text-[18px] leading-[1.65] text-paper sm:text-[20px]">For an online session, choose one of the consultations on this page, pick an open time, and pay the fee, which starts at USD 300. The time is reserved for you immediately and a confirmation with a calendar invitation and a private video link arrives by email. Sessions are one to one with Rt. Hon. Priest Kailash himself, and every confirmation includes a link to reschedule or cancel. In-person sessions in Saint Lucia are arranged with the team on WhatsApp, not booked here.</p>
         </div>
       </section>
 
-      {/* wizard */}
+      {/* two formats, each with its own booking path */}
+      <section className="wrap py-20" aria-labelledby="formats-title">
+        <span className="eyebrow">Two ways to meet</span>
+        <h2 id="formats-title" className="h-display mt-3 text-[clamp(36px,4.2vw,60px)]">Online or in person</h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {consultFormats.map((c) => (
+            <div key={c.id} className="flex flex-col gap-4 rounded-tag border border-ink bg-card p-7 sm:p-9">
+              <span className="font-mono text-[12px] uppercase tracking-[.08em] text-ink-soft">{c.id === "online" ? "Book on this page" : "Arranged on WhatsApp"}</span>
+              <h3 className="font-display text-[32px] leading-[1.05]">{c.title}</h3>
+              <p className="text-[17px] leading-[1.6] text-ink-soft">{c.body}</p>
+              <div className="mt-auto pt-2">
+                {c.id === "online"
+                  ? <Jump to="book" className="btn-ink"><Icon.calendar className="h-5 w-5" />{c.cta}</Jump>
+                  : <a href={site.whatsappLink("Hello, I'd like to arrange an in-person consultation with Priest Kailash in Saint Lucia.")} target="_blank" rel="noreferrer" className="btn-line"><Icon.whatsapp className="h-5 w-5" />{c.cta}</a>}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-10 grid gap-6 border-t border-ink pt-8 lg:grid-cols-[260px_1fr]">
+          <div>
+            <h3 className="font-display text-[26px] leading-tight">Returning clients and packages</h3>
+            <Link to="/login" state={{ from: "/consultations" }} className="link-u mt-3 inline-flex min-h-[44px] items-center text-[15px]">Sign in as a returning client</Link>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {consultTerms.map((t) => <li key={t} className="flex gap-3 text-[16px] leading-[1.55] text-ink-soft"><Icon.check className="mt-1 h-4 w-4 shrink-0 text-moss" />{t}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      {/* wizard (online sessions only) */}
       <section id="book" className="wrap scroll-mt-[84px] py-20" aria-labelledby="book-title">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <p className="font-mono text-[13px]">Step {step + 1} of {STEPS.length} · {STEPS[step]}</p>
@@ -92,7 +122,7 @@ export default function Consultations() {
                 </Reveal>
               ))}
             </div>
-            <p className="mt-6 font-mono text-[12px] text-ink-soft">All sessions are held online. You'll receive joining details by email once your booking is confirmed.</p>
+            <p className="mt-6 font-mono text-[12px] text-ink-soft">Sessions booked here are held online; you'll receive joining details by email once your booking is confirmed. For an in-person visit in Saint Lucia, <a href={site.whatsappLink("Hello, I'd like to arrange an in-person consultation with Priest Kailash in Saint Lucia.")} target="_blank" rel="noreferrer" className="link-u">message the team on WhatsApp</a>.</p>
           </div>
         )}
 
@@ -151,7 +181,7 @@ export default function Consultations() {
               <h2 className="h-display text-[clamp(40px,5vw,72px)]">Your booking is confirmed</h2>
               <p className="lede">On the live site a confirmation goes to <b className="font-medium text-ink">{f.email}</b> with your joining link and a calendar invitation. Nothing was sent from this preview.</p>
               <dl className="border-t border-ink font-mono text-[14px]">
-                {[["Your time", fmtSlot(slot)], ["Saint Lucia time", fmtLC(slot)], ["Payment", free ? "Covered by your package" : `${usd(Number(svc.price_usd))} USD`], ["Where", "Online, by Zoom"]].map(([k, v]) => <div key={k} className="grid grid-cols-[150px_1fr] border-b border-ink/30 py-3"><dt className="text-ink-soft">{k}</dt><dd>{v}</dd></div>)}
+                {[["Your time", fmtSlot(slot)], ["Saint Lucia time", fmtLC(slot)], ["Payment", free ? "Covered by your package" : `${usd(Number(svc.price_usd))} USD`], ["Where", "Online, private video link"]].map(([k, v]) => <div key={k} className="grid grid-cols-[150px_1fr] border-b border-ink/30 py-3"><dt className="text-ink-soft">{k}</dt><dd>{v}</dd></div>)}
               </dl>
               <div className="flex flex-wrap gap-3"><Link to="/consultations/manage/sample" className="btn-ink">Manage this booking</Link><Link to="/shop" className="btn-line">Explore the herbs</Link><button type="button" onClick={() => { setStep(0); setSlot(null); setSvc(null); setTried(false); }} className="btn-line">Start again</button></div>
             </div>

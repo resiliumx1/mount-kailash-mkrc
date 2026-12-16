@@ -74,7 +74,7 @@ export default function Pay() {
           )}
         </div>
       </section>
-      <p className="m-0 mt-6 text-center text-[15px] text-ash">Questions? Email <a href={`mailto:${site.infoEmail}`} className="link-u">{site.infoEmail}</a></p>
+      <p className="m-0 mt-6 text-center text-[15px] text-ash">Questions? Email <a href={`mailto:${site.serviceEmail}`} className="link-u">{site.serviceEmail}</a></p>
     </div>
   );
 }

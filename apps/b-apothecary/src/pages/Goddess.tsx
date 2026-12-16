@@ -17,11 +17,9 @@ const ROLES = [
 
 /** Standalone digital business card (rendered outside the site shell). */
 export default function Goddess() {
-  const [dark, setDark] = useState(() => { try { const s = localStorage.getItem("mk-b-goddess-theme"); if (s) return s === "dark"; } catch { /* */ } return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false; });
   const [copied, setCopied] = useState(false);
   const [zoom, setZoom] = useState(false);
   useEffect(() => { document.title = `${NAME} · ${site.short}`; }, []);
-  useEffect(() => { try { localStorage.setItem("mk-b-goddess-theme", dark ? "dark" : "light"); } catch { /* */ } }, [dark]);
   const url = window.location.href;
   const share = async () => {
     const data = { title: NAME, text: "Digital Business Card — Managing Director, Mount Kailash Rejuvenation Centre", url };
@@ -32,7 +30,7 @@ export default function Goddess() {
     const v = ["BEGIN:VCARD", "VERSION:3.0", `FN:${NAME}`, `ORG:${site.name}`, "TITLE:Managing Director", `TEL;TYPE=CELL,PREF:${TEL}`, "TEL;TYPE=WORK:+17582855195", `EMAIL:${UBUNTU_MAIL}`, `EMAIL:${MAIL}`, "URL:https://mountkailashslu.com", "END:VCARD"].join("\r\n");
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard" })); a.download = "goddess-itopia-archer.vcf"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
-  const bg = dark ? "#0e1712" : "#FBF9F6", card = dark ? "#16241c" : "#ffffff", ink = dark ? "#F4EFEA" : "#193325", sub = dark ? "#b9c7bd" : "#536b5d";
+  const bg = "#FBF9F6", card = "#ffffff", ink = "#193325", sub = "#536b5d";
   const actions = [
     { l: "Call", href: `tel:${TEL}`, icon: <Icon name="phone" size={20} />, c: "#2F7D3A" },
     { l: "Email", href: `mailto:${MAIL}`, icon: <Icon name="mail" size={20} />, c: "#3567B5" },
@@ -41,17 +39,16 @@ export default function Goddess() {
   return (
     <main id="main" className="min-h-screen pb-16 transition-colors" style={{ background: bg, color: ink }}>
       <div className="mx-auto max-w-[480px]">
-        <header className="relative overflow-hidden rounded-b-[40px] px-6 pb-20 pt-8 text-center" style={{ background: "linear-gradient(160deg,#193325,#2D5A4A 60%,#3D715D)" }}>
+        <header className="relative overflow-hidden rounded-b-[40px] px-6 pb-20 pt-8 text-center" style={{ background: "#193325" }}>
           <div className="absolute inset-x-0 top-0 flex h-2" aria-hidden>{["#E08A2E", "#E2B52C", "#2F7D3A", "#2BA6C9", "#D4607A", "#7E6BB0"].map((c) => <span key={c} className="flex-1" style={{ background: c }} />)}</div>
           <div className="flex items-center justify-between">
             <Link to="/" aria-label="Mount Kailash home" className="grid h-11 w-11 place-items-center rounded-full bg-white/10"><Logo size={28} light /></Link>
-            <button type="button" onClick={() => setDark(!dark)} aria-label={dark ? "Use light theme" : "Use dark theme"} className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-cream"><Icon name="sun" size={20} /></button>
           </div>
-          <button type="button" onClick={() => setZoom(true)} aria-label="View full photo" className="pop mx-auto mt-4 block rounded-full p-[5px]" style={{ background: "conic-gradient(#E08A2E,#E2B52C,#2F7D3A,#2BA6C9,#D4607A,#E08A2E)" }}>
+          <button type="button" onClick={() => setZoom(true)} aria-label="View full photo" className="pop mx-auto mt-4 block rounded-full bg-cream p-[4px]">
             <img src={liveAssets.goddessItopia} alt={NAME} className="h-44 w-44 rounded-full border-4 border-[#193325] object-cover" />
           </button>
           <h1 className="pop m-0 mt-5 text-[30px] font-normal leading-tight text-cream">{NAME}</h1>
-          <p className="pop m-0 mt-2 text-[15px] text-cream/80">Sovereign Matriarch · Community Transformer · Healer</p>
+          <p className="pop m-0 mt-2 text-[15px] text-cream">Sovereign Matriarch · Community Transformer · Healer</p>
         </header>
 
         <div className="relative z-10 -mt-10 px-4">
@@ -76,8 +73,8 @@ export default function Goddess() {
         <section className="flex flex-col gap-3 px-4 pt-8">
           <h2 className="m-0 px-2 font-mono text-[12px] font-normal uppercase tracking-[0.16em]" style={{ color: sub }}>Roles & organisations</h2>
           {ROLES.map((r) => (
-            <div key={r.org} className="flex flex-col gap-1.5 rounded-[22px] p-5" style={{ background: dark ? r.c.solid + "33" : r.c.tint }}>
-              <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider" style={{ color: dark ? "#F4EFEA" : r.c.ink }}><span className="h-2 w-2 rounded-full" style={{ background: r.c.base }} />{r.tag}</span>
+            <div key={r.org} className="flex flex-col gap-1.5 rounded-[22px] p-5" style={{ background: r.c.tint }}>
+              <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider" style={{ color: r.c.ink }}><span className="h-2 w-2 rounded-full" style={{ background: r.c.base }} />{r.tag}</span>
               <span className="text-[19px] leading-tight">{r.org}</span>
               <span className="text-[14px] font-medium">{r.role}</span>
               <span className="text-[14px]" style={{ color: sub }}>{r.line}</span>
@@ -103,7 +100,7 @@ export default function Goddess() {
         <section className="flex flex-col gap-3 px-4 pt-8">
           <button type="button" onClick={vcard} className="btn w-full" style={{ background: ink, color: bg }}><Icon name="download" size={18} /> Save to contacts</button>
           <div className="grid grid-cols-2 gap-3">
-            <button type="button" onClick={share} className="btn text-white" style={{ background: "linear-gradient(90deg,#E2B52C,#E08A2E)" }}>{copied ? "Link copied" : "Share card"}</button>
+            <button type="button" onClick={share} className="btn-deep">{copied ? "Link copied" : "Share card"}</button>
             <a href={WA} target="_blank" rel="noreferrer" className="btn text-white" style={{ background: "#1E9C93" }}><WhatsAppIcon size={18} /> WhatsApp</a>
           </div>
         </section>

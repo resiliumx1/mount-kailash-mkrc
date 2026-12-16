@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { media, site, sm } from "@shared/lib/site";
-import { Btn, Eyebrow, Faq, FireBackdrop, Reveal, Ticks, Words, usd, useTitle } from "../lib/ui";
-import { BROCHURE_URL, ENROL_URL, canDo, graduationReqs, schoolFaqs, tuitionPlans } from "../lib/content";
+import { Btn, Eyebrow, Faq, FireBackdrop, Reveal, Ticks, Words, usd, useTitle, scrollBehavior } from "../lib/ui";
+import { canDo, graduationReqs, schoolFaqs, tuitionPlans } from "../lib/content";
+import { ApplyForm, SCHOOL_FACTS } from "../lib/apply";
 import { IArrowUpRight, IGlobe, IPin, IVideo, IWhatsApp } from "../lib/icons";
 
 const STAGES = [
@@ -14,6 +15,7 @@ const STAGES = [
 
 /** Version A of the school: the course told as a climb, base camp by base camp. */
 export default function SchoolAscent() {
+  const toApply = () => document.getElementById("apply")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
   useTitle("Herbal Physician Certification | Mount Kailash School", "Train as a herbal physician with Rt Hon Priest Kailash K Leonce: live online theory, then a hands-on immersion in Saint Lucia.");
   const [stage, setStage] = useState(0);
   const refs = useRef<(HTMLElement | null)[]>([]);
@@ -35,8 +37,8 @@ export default function SchoolAscent() {
           <Words as="p" text="Are you ready to answer the call?" glowLast start={0.9} step={0.12} className="m-0 text-[clamp(26px,3vw,44px)] font-light leading-tight text-soft" />
           <p className="fade m-0 max-w-2xl text-[19px] leading-relaxed text-body" style={{ animationDelay: "1.8s" }}>A Level 1 Herbal Physician Certification, climbed in stages: four base camps of live online theory, then the summit, an in-person immersion at Mount Kailash in Saint Lucia. Admittance by application only.</p>
           <div className="fade flex flex-wrap gap-3" style={{ animationDelay: "2s" }}>
-            <Btn href={ENROL_URL} ext size="lg">Apply now <IArrowUpRight size={18} /></Btn>
-            <Btn v="ghost" size="lg" onClick={() => document.getElementById("climb")?.scrollIntoView({ behavior: "smooth" })}>See the climb</Btn>
+            <Btn onClick={toApply} size="lg">Apply now</Btn>
+            <Btn v="ghost" size="lg" onClick={() => document.getElementById("climb")?.scrollIntoView({ behavior: scrollBehavior() })}>See the climb</Btn>
           </div>
         </div>
       </section>
@@ -72,7 +74,7 @@ export default function SchoolAscent() {
                   <p className="m-0 mt-2 border-l-2 border-ember pl-5 text-[22px] font-light italic leading-snug text-flame">"{s.q}"</p>
                 </div>
                 <Reveal className={`ph overflow-hidden ${i === 4 ? "glow rounded-[400px_400px_28px_28px]" : "rounded-[28px]"}`}>
-                  <img src={sm(s.img)} alt={s.alt} loading="lazy" className={`w-full object-cover ${i === 4 ? "aspect-[4/5]" : "aspect-[4/3]"}`} />
+                  <img src={sm(s.img)} alt={s.alt} loading="lazy" decoding="async" className={`w-full object-cover ${i === 4 ? "aspect-[4/5]" : "aspect-[4/3]"}`} />
                 </Reveal>
               </li>
             ))}
@@ -131,7 +133,7 @@ export default function SchoolAscent() {
             <Eyebrow>Investment</Eyebrow>
             <h2 className="m-0 text-[clamp(40px,5vw,72px)] font-light leading-none tracking-[-0.02em]">Tuition</h2>
             <p className="m-0 text-[18px] leading-relaxed text-ash">Full programme {usd(8300)}: Part 1 online theory {usd(3900)} and Part 2 immersion {usd(4400)}, including accommodation and meals. Plans are interest-free.</p>
-            <p className="m-0 text-[16px] text-stone">Next cohort: dates on enquiry.</p>
+            <p className="m-0 text-[16px] text-body">{SCHOOL_FACTS.intake}. {SCHOOL_FACTS.length}.</p>
           </div>
           <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
             {tuitionPlans.map((p) => (
@@ -156,12 +158,18 @@ export default function SchoolAscent() {
         <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
           <Reveal as="p" className="m-0 text-[clamp(36px,5vw,72px)] font-light italic leading-[1.02] tracking-[-0.02em]">"Come learn to heal yourself that you can heal others."</Reveal>
           <span className="text-[16px] text-ember">Rt Hon Priest Kailash K Leonce</span>
-          <div className="flex flex-wrap justify-center gap-3">
-            <Btn href={ENROL_URL} ext size="lg">Begin your application <IArrowUpRight size={18} /></Btn>
-            <Btn href={BROCHURE_URL} ext v="ghost" size="lg">Download the brochure</Btn>
+          <p className="m-0 max-w-xl text-[18px] leading-relaxed text-body">Apply first. Admissions reply with the next intake, class size and your payment plan before anything is paid.</p>
+          <Btn onClick={toApply} size="lg">Begin your application</Btn>
+        </div>
+      </section>
+      <section id="apply" aria-labelledby="apply-h" className="wrap scroll-mt-24 pb-24">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+          <div className="flex flex-col gap-4">
+            <Eyebrow>Admission by application</Eyebrow>
+            <h2 id="apply-h" className="m-0 text-[clamp(40px,5vw,72px)] font-light leading-none tracking-[-0.02em]">Begin your application</h2>
+            <p className="m-0 text-[18px] leading-relaxed text-body">{SCHOOL_FACTS.award}. {SCHOOL_FACTS.intake}. No payment is taken with an application.</p>
           </div>
-          <a href={site.whatsappLink("Hello, I'm interested in the Herbal Physician Course Level 1. Could I speak with admissions?")} target="_blank" rel="noreferrer" className="link-u inline-flex min-h-[44px] items-center gap-2 text-[16px]"><IWhatsApp size={18} /> Speak to admissions</a>
-          <p className="m-0 text-[14px] text-stone">Applications and payment are handled on the school's enrolment site.</p>
+          <ApplyForm />
         </div>
       </section>
     </>

@@ -6,13 +6,14 @@ import { useTitle } from "../lib/ui";
 import { Icon } from "../components/Icon";
 import { Jump, Reveal } from "../components/bits";
 import { Faq, SectionHead } from "../components/Page";
+import { SchoolApply } from "../components/SchoolApply";
 import {
-  ADMISSIONS, BROCHURE_URL, COHORT, CREATE, CREDENTIAL, ENROL_URL, FACULTY, FAMILY, FAQ, GRADUATION, INCLUDES,
+  ADMISSIONS, BROCHURE_URL, COHORT, CREATE, CREDENTIAL, FACULTY, FAMILY, FAQ, GRADUATION, INCLUDES,
   LIST_PRICE, OUTCOMES, PART1, PART2, PLANS, PRACTICAL_TOPICS, SCHOOL_NAME, money, type Module,
 } from "../lib/school";
 
 const C = SECTION.school;
-const TABS = [["overview", "Overview"], ["curriculum", "Curriculum"], ["schedule", "Schedule"], ["faculty", "Faculty"], ["tuition", "Tuition"], ["faq", "FAQ"]] as const;
+const TABS = [["overview", "Overview"], ["curriculum", "Curriculum"], ["schedule", "Schedule"], ["faculty", "Faculty"], ["tuition", "Tuition"], ["faq", "FAQ"], ["apply", "Apply"]] as const;
 
 function ModuleCard({ m, part, open, onToggle }: { m: Module; part: string; open: boolean; onToggle: () => void }) {
   const f = FAMILY[m.fam];
@@ -64,11 +65,11 @@ function PlanPicker() {
         })}
       </div>
       <div className="flex flex-col gap-4 rounded-[26px] p-7 text-white" style={{ background: C.solid }}>
-        <span className="eyebrow text-white/80">Total programme cost</span>
+        <span className="eyebrow text-white">Total programme cost</span>
         <span className="font-mono text-[44px] leading-none">{money(plan.total)}</span>
-        <span className="text-white/85">{plan.count === 1 ? "One payment." : `${plan.count} payments of ${money(plan.per)}.`} List price {money(LIST_PRICE)}. No credit check, no interest.</span>
-        <a href={ENROL_URL} target="_blank" rel="noreferrer" className="btn mt-auto bg-white text-deep">Enrol: {money(plan.per)}{plan.count > 1 ? " today" : ""} <Icon name="external" size={16} /></a>
-        <span className="text-[13px] text-white/75">Enrolment and payment happen on the school's own site.</span>
+        <span className="text-white">{plan.count === 1 ? "One payment." : `${plan.count} payments of ${money(plan.per)}.`} List price {money(LIST_PRICE)}. No credit check, no interest.</span>
+        <Jump to="apply" className="btn mt-auto bg-white text-deep">Apply first<Icon name="arrow" size={16} /></Jump>
+        <span className="text-[14px] text-white">You apply first. Admissions confirm the intake and fees in writing; no payment is taken until you are accepted.</span>
       </div>
     </div>
   );
@@ -95,7 +96,7 @@ export default function SchoolCatalogue() {
               A blended programme from the {SCHOOL_NAME} at Mount Kailash: online theory first, then an immersive in-person practical in Saint Lucia. It blends traditional medicine, esoteric herbs and astrology with modern scientific approaches to health and healing.
             </p>
             <dl className="pop m-0 grid grid-cols-2 gap-px overflow-hidden rounded-[20px] bg-line sm:grid-cols-4" style={{ animationDelay: "180ms" }}>
-              {[["Format", "Blended"], ["Part 1", "Online, live + recorded"], ["Part 2", "In person, Saint Lucia"], ["Admission", "By application"]].map(([k, v]) => (
+              {[["Format", "Blended"], ["Part 1", "Online, live + recorded"], ["Part 2", "In person, Saint Lucia"], ["Length", "Confirmed on enquiry"]].map(([k, v]) => (
                 <div key={k} className="flex flex-col gap-1 bg-paper p-4">
                   <dt className="font-mono text-[11px] uppercase tracking-wider" style={{ color: C.ink }}>{k}</dt>
                   <dd className="m-0 text-[16px] leading-snug">{v}</dd>
@@ -104,15 +105,16 @@ export default function SchoolCatalogue() {
             </dl>
           </div>
           <aside className="pop flex flex-col gap-5 rounded-[28px] bg-white p-6 sm:p-8" style={{ animationDelay: "120ms", boxShadow: "0 24px 60px -30px rgba(25,51,37,.35)" }}>
-            <span className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-wider" style={{ color: C.ink }}><span className="ping inline-block h-2 w-2 rounded-full" style={{ background: C.base }} />{COHORT}</span>
+            <span className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-wider" style={{ color: C.ink }}><span className="inline-block h-2 w-2 rounded-full" style={{ background: C.base }} />{COHORT}</span>
             <div className="flex items-end gap-3">
               <span className="font-mono text-[40px] leading-none">{money(7400)}</span>
               <span className="pb-1 text-[16px] text-muted line-through">{money(LIST_PRICE)}</span>
             </div>
             <span className="text-[15px] text-moss">Pay in full and save US$900, or spread it over up to four payments from {money(2075)}.</span>
             <div className="flex flex-col gap-3">
-              <a href={ENROL_URL} target="_blank" rel="noreferrer" className="btn text-white" style={{ background: C.solid }}>Apply now <Icon name="external" size={16} /></a>
+              <Jump to="apply" className="btn text-white" style={{ background: C.solid }}>Apply now <Icon name="arrow" size={16} /></Jump>
               <a href={ADMISSIONS} target="_blank" rel="noreferrer" className="btn btn-line">Speak to admissions</a>
+              <span className="text-[14px] text-muted">Applying is free. No payment until you are accepted.</span>
             </div>
             <ul className="m-0 flex list-none flex-col gap-2 border-t border-line p-0 pt-5">
               {INCLUDES.map((x) => <li key={x} className="flex items-start gap-3 text-[15px]"><span className="mt-0.5" style={{ color: C.ink }}><Icon name="check" size={18} /></span>{x}</li>)}
@@ -248,21 +250,21 @@ export default function SchoolCatalogue() {
             {FACULTY.map((f, i) => (
               <Reveal key={f.name} delay={i * 0.06}>
                 <div className="grid h-full gap-5 rounded-[28px] bg-white/5 p-5 sm:grid-cols-[180px_1fr]">
-                  <img src={f.img} alt={f.name} loading="lazy" className="aspect-square w-full rounded-[20px] object-cover sm:aspect-[4/5]" />
+                  <img src={f.img} alt={f.name} loading="lazy" decoding="async" className="aspect-square w-full rounded-[20px] object-cover sm:aspect-[4/5]" />
                   <div className="flex flex-col gap-3">
                     <span className="text-[24px] leading-tight">{f.name}</span>
                     <span className="font-mono text-[12px] uppercase tracking-wider text-[#f0b38a]">{f.role}</span>
-                    <p className="m-0 text-cream/85">{i === 0 ? <>“{f.quote}”</> : f.quote}</p>
+                    <p className="m-0 text-cream">{f.bio}</p>
                   </div>
                 </div>
               </Reveal>
             ))}
           </div>
           <div className="mt-10 grid gap-5 lg:grid-cols-2 lg:items-center">
-            <img src={liveAssets.schoolFacultyCeremony} alt="Mount Kailash faculty at a school ceremony" loading="lazy" className="aspect-[16/9] w-full rounded-[28px] object-cover" />
+            <img src={liveAssets.schoolFacultyCeremony} alt="Mount Kailash faculty at a school ceremony" loading="lazy" decoding="async" className="aspect-[16/9] w-full rounded-[28px] object-cover" />
             <div className="flex flex-col gap-4">
               <h3 className="m-0 text-[26px] font-normal">Graduation and certification</h3>
-              <p className="m-0 text-cream/85">On successful completion you receive the {CREDENTIAL} from the {SCHOOL_NAME}. To graduate you need:</p>
+              <p className="m-0 text-cream">On successful completion you receive the {CREDENTIAL} from the {SCHOOL_NAME}. To graduate you need:</p>
               <ul className="m-0 flex list-none flex-col gap-2 p-0">
                 {GRADUATION.map((g) => <li key={g} className="flex gap-3"><span className="text-[#f0b38a]"><Icon name="check" size={18} /></span>{g}</li>)}
               </ul>
@@ -282,25 +284,22 @@ export default function SchoolCatalogue() {
         <Faq items={FAQ} c={C} title="Before you apply" />
       </div>
 
+      <SchoolApply />
+
       {/* Closing */}
       <section className="px-3 pb-3 sm:px-5 sm:pb-5">
         <div className="wrap flex flex-col items-start gap-6 rounded-[32px] py-16 lg:flex-row lg:items-center lg:justify-between" style={{ background: C.tint }}>
           <div className="flex flex-col gap-3">
             <span className="eyebrow" style={{ color: C.ink }}>Admittance by application only</span>
-            <h2 className="h-lg m-0 max-w-[720px]">“Come learn to heal yourself that you can heal others.”</h2>
+            <h2 className="h-lg m-0 max-w-[720px]">Come and learn to heal yourself, so you can help heal others.</h2>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a href={ENROL_URL} target="_blank" rel="noreferrer" className="btn text-white" style={{ background: C.solid }}>Apply now <Icon name="external" size={16} /></a>
+            <Jump to="apply" className="btn text-white" style={{ background: C.solid }}>Apply now <Icon name="arrow" size={16} /></Jump>
             <Link to="/school/variant-b" className="btn btn-line">See the ascent version</Link>
           </div>
         </div>
       </section>
 
-      {/* Mobile bottom bar */}
-      <div className="no-print fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-line bg-paper/95 px-4 py-3 backdrop-blur md:hidden">
-        <span className="flex flex-col leading-tight"><span className="text-[13px] text-muted">From</span><span className="font-mono text-[18px]">{money(2075)}</span></span>
-        <a href={ENROL_URL} target="_blank" rel="noreferrer" className="btn text-white" style={{ background: C.solid }}>Apply now</a>
-      </div>
     </>
   );
 }

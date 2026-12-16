@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { sizeOf, stockOf } from "@shared/lib/policy";
 import { useProducts } from "@shared/lib/data";
 import { useStore } from "@shared/lib/store";
 import { Plate, Price } from "../components/bits";
@@ -30,10 +31,10 @@ export default function Compare() {
     ["Price", (p) => <Price p={p} className="text-[20px]" />],
     ["Helps with", (p) => needs(p).map((n) => n.name.replace(/&/g, "and")).join(", ") || tag(p)],
     ["Form", (p) => formOf(p)],
-    ["Size", (p) => p.size_info ?? "—"],
+    ["Size", (p) => sizeOf(p) ?? "—"],
     ["Ingredients", (p) => clean(p.ingredients) || "—"],
     ["How to take it", (p) => clean(p.dosage_instructions) || "See label"],
-    ["Stock", (p) => (p.stock_status === "in_stock" || !p.stock_status ? "In stock" : p.stock_status === "low_stock" ? "Low stock" : "Out of stock")],
+    ["Stock", (p) => stockOf(p).label],
   ];
 
   return (

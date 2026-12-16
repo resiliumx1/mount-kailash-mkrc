@@ -51,7 +51,7 @@ function Guest({ onSample }: { onSample: () => void }) {
     <section className="wrap grid gap-6 pb-24 lg:grid-cols-[1fr_1.2fr]">
       <div className="flex flex-col gap-6">
         <div className="overflow-hidden rounded-[28px] bg-cream text-green">
-          <img src={sm(media.trayOfPatties)} alt="" className="aspect-[16/9] w-full bg-mist object-cover" />
+          <img decoding="async" src={sm(media.trayOfPatties)} alt="" className="aspect-[16/9] w-full bg-mist object-cover" />
           <div className="flex flex-col gap-4 p-7">
             <h2 className="m-0 font-serif text-[34px] font-normal leading-tight">See everything <i>in one place.</i></h2>
             <p className="m-0 text-[16px] text-ink-soft">Sign in with the email you used with us to view all your orders, payment plans and retreat bookings.</p>
@@ -99,7 +99,7 @@ function OrderRow({ o }: { o: SampleOrder }) {
   return (
     <details className="group rounded-2xl bg-cream-card text-green">
       <summary className="flex min-h-[72px] cursor-pointer list-none flex-wrap items-center gap-4 p-5 [&::-webkit-details-marker]:hidden">
-        <span className="flex -space-x-3">{o.items.map((x) => <span key={x.p.id} className="h-11 w-11 overflow-hidden rounded-full border-2 border-cream-card bg-white">{x.p.image_url && <img src={x.p.image_url} alt="" className="h-full w-full object-contain p-1" />}</span>)}</span>
+        <span className="flex -space-x-3">{o.items.map((x) => <span key={x.p.id} className="h-11 w-11 overflow-hidden rounded-full border-2 border-cream-card bg-white">{x.p.image_url && <img decoding="async" src={x.p.image_url} alt="" className="h-full w-full object-contain p-1" />}</span>)}</span>
         <span className="flex-1">
           <span className="block font-mono text-[15px]">#{o.number}</span>
           <span className="text-[14px] text-ink-mute">{fmtLong(o.date)} · {n} item{n === 1 ? "" : "s"} · {usd(orderTotal(o))}</span>
@@ -139,7 +139,7 @@ function Portal() {
   );
   const Booking = booking && (
     <div className="flex gap-5 rounded-2xl bg-cream-card p-5 text-green">
-      {booking.image && <img src={booking.image} alt="" className="hidden h-24 w-24 flex-none rounded-xl object-cover sm:block" />}
+      {booking.image && <img decoding="async" src={booking.image} alt="" className="hidden h-24 w-24 flex-none rounded-xl object-cover sm:block" />}
       <div className="flex-1">
         <div className="flex flex-wrap items-center gap-3"><p className="m-0 font-serif text-[24px] leading-tight">{booking.name}</p><span className="rounded-full bg-green-leaf px-3 py-1 text-[12px] text-cream">Confirmed</span></div>
         <p className="m-0 mt-1 text-[14px] text-ink-mute">{fmtLong(booking.start)} – {fmtLong(booking.end)} · {booking.guests} guest</p>
@@ -165,7 +165,7 @@ function Portal() {
             {[
               { k: "Balance due", v: usd(due), to: "plans" as const, ic: I.calendar },
               { k: "Upcoming retreats", v: String(booking ? 1 : 0), to: "retreats" as const, ic: I.leaf },
-              { k: "Orders in progress", v: String(moving.length), to: "orders" as const, ic: I.bag },
+              { k: "Orders in progress", v: String(moving.length), to: "orders" as const, ic: I.cart },
             ].map((s) => (
               <button key={s.k} type="button" onClick={() => setTab(s.to)} className="flex flex-col gap-3 rounded-2xl border border-cream/15 p-6 text-left transition-colors hover:border-gold">
                 <span className="text-gold">{s.ic({ size: 20 })}</span>

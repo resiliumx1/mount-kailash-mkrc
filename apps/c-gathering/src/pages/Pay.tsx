@@ -45,7 +45,7 @@ export default function Pay() {
     <div className="on-cream min-h-screen bg-[linear-gradient(180deg,#F4EFEA_0%,#F8F4EE_40%,#ffffff_100%)] text-green">
       <div className="wrap max-w-[720px] py-12 sm:py-16">
         <header className="flex flex-col items-center gap-3 text-center">
-          <img src={media.logoGreen} alt="" className="h-16 w-16" />
+          <img decoding="async" src={media.logoGreen} alt="" className="h-16 w-16" />
           <h1 className="m-0 font-serif text-[clamp(34px,4vw,48px)] font-normal leading-tight">Mount Kailash <i>Rejuvenation Centre</i></h1>
           <p className="m-0 flex items-center gap-2 text-[14px] text-ink-mute"><span aria-hidden>🔒</span> Secure payment portal</p>
         </header>

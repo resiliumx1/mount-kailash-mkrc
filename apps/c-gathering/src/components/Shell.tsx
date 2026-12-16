@@ -2,20 +2,20 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { media, site } from "@shared/lib/site";
+import { returnsPolicy, shopLinks } from "@shared/lib/policy";
 import { useStore } from "@shared/lib/store";
 import { useProducts } from "@shared/lib/data";
 import { useCompare } from "../lib/compare";
 import { useRhythm } from "../lib/rhythm";
-import { fmtFull, fmtDay, d, SCHOOL_ENROL } from "../lib/util";
+import { fmtFull, fmtDay, d } from "../lib/util";
 import { I, PulseDot, cx } from "./ui";
 
 /* ---------- navigation model ---------- */
-export const NAV = [
+export const NAV: { to: string; label: string; anchor?: string }[] = [
+  { to: "/shop", label: "Shop" },
   { to: "/consultations", label: "Consultations" },
   { to: "/retreats", label: "Retreats" },
   { to: "/school", label: "School" },
-  { to: "/", label: "Symposium", anchor: "symposium" },
-  { to: "/shop", label: "Shop" },
 ];
 const INDEX: { to: string; label: string; note: string; anchor?: string }[] = [
   { to: "/", label: "Home", note: "The gathering" },
@@ -38,20 +38,20 @@ export function To({ to, anchor, children, className, onClick, ...rest }: { to: 
 export function ScrollManager() {
   const loc = useLocation();
   useEffect(() => {
-    const anchor = (loc.state as { anchor?: string } | null)?.anchor;
+    const anchor = (loc.state as { anchor?: string } | null)?.anchor ?? (loc.hash ? decodeURIComponent(loc.hash.slice(1)) : undefined);
     if (anchor) {
       let tries = 0;
       const t = window.setInterval(() => {
         const el = document.getElementById(anchor);
         if (el || tries++ > 30) {
           window.clearInterval(t);
-          el?.scrollIntoView({ behavior: "smooth", block: "start" });
+          el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
         }
       }, 60);
       return () => window.clearInterval(t);
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
-  }, [loc.pathname, loc.state]);
+  }, [loc.pathname, loc.state, loc.hash]);
   return null;
 }
 
@@ -81,7 +81,7 @@ function CartButton() {
   }, [addedTick]);
   return (
     <Link to="/cart" aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`} className="relative grid h-11 w-11 place-items-center rounded-full text-cream transition-colors hover:text-gold">
-      {I.bag()}
+      {I.cart()}
       {count > 0 && (
         <span className={cx("absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[11px] font-medium text-ink", bump && "bump")}>{count}</span>
       )}
@@ -114,7 +114,7 @@ export function Header() {
               {showBrand ? (
                 <motion.div key="brand" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3 }}>
                   <Link to="/" className="flex items-center gap-2.5" aria-label="Mount Kailash, home">
-                    <img src={media.logoCream} alt="" className="h-8 w-8 sm:h-9 sm:w-9" />
+                    <img decoding="async" src={media.logoCream} alt="" className="h-8 w-8 sm:h-9 sm:w-9" />
                     <span className="whitespace-nowrap font-serif text-[21px] leading-none min-[400px]:text-[24px] sm:text-[26px]">Mount Kailash</span>
                   </Link>
                 </motion.div>
@@ -172,7 +172,7 @@ function MenuOverlay({ onClose }: { onClose: () => void }) {
       initial={reduce ? false : { clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} exit={reduce ? undefined : { clipPath: "inset(0 0 100% 0)" }}
       transition={{ duration: 0.6, ease: [0.7, 0, 0.2, 1] }}>
       <div className="wrap flex h-[68px] items-center justify-between">
-        <Link to="/" onClick={onClose} className="flex items-center gap-2.5"><img src={media.logoCream} alt="" className="h-9 w-9" /><span className="font-serif text-[26px]">Mount Kailash</span></Link>
+        <Link to="/" onClick={onClose} className="flex items-center gap-2.5"><img decoding="async" src={media.logoCream} alt="" className="h-9 w-9" /><span className="font-serif text-[26px]">Mount Kailash</span></Link>
         <button ref={closeRef} type="button" onClick={onClose} className="flex h-11 items-center gap-2 rounded-full border border-cream/25 px-4 text-[15px] hover:border-gold hover:text-gold">{I.close({ size: 18 })} Close</button>
       </div>
       <div className="wrap grid gap-12 pb-16 pt-6 lg:grid-cols-[1.4fr_1fr] lg:gap-20 lg:pt-12">
@@ -196,18 +196,18 @@ function MenuOverlay({ onClose }: { onClose: () => void }) {
             <ul className="mt-5 flex list-none flex-col gap-4 p-0 text-[17px]">
               <li className="flex items-center gap-3"><PulseDot /> Next consultation day: {fmtFull(nextConsult)}</li>
               <li className="flex items-center gap-3">{nextRetreat ? <PulseDot /> : <PulseDot off />} {nextRetreat ? `Next retreat: ${fmtDay(d(nextRetreat.start_date))}` : "Retreat dates for the new season on enquiry"}</li>
-              <li className="flex items-center gap-3"><PulseDot off /> School: next cohort, dates on enquiry</li>
+              <li className="flex items-center gap-3"><PulseDot off /> School: next intake on enquiry</li>
             </ul>
           </div>
           <div className="flex flex-col gap-2 text-[16px] text-mist">
             <span className="eyebrow mb-2">Reach us</span>
-            <a className="hover:text-gold" href={`mailto:${site.email}`}>{site.email}</a>
+            <a className="hover:text-gold" href={`mailto:${site.serviceEmail}`}>{site.serviceEmail}</a>
             {site.phones.map((p) => <a key={p.tel} className="hover:text-gold" href={`tel:${p.tel}`}>{p.label} {p.display}</a>)}
             <a className="mt-2 inline-flex items-center gap-2 text-gold" href={site.whatsappLink()} target="_blank" rel="noreferrer">{I.whatsapp({ size: 18 })} WhatsApp the team</a>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link to="/account" onClick={onClose} className="btn-ghost">My account</Link>
-            <a href={SCHOOL_ENROL} target="_blank" rel="noreferrer" className="btn-gold">Enrol at the school</a>
+            <To to="/school/herbal-physician" anchor="apply" onClick={onClose} className="btn-ghost">Apply to the school</To>
           </div>
         </aside>
       </div>
@@ -252,7 +252,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
               {hits.map((p) => (
                 <li key={p.id}>
                   <Link to={`/shop/${p.slug}`} onClick={onClose} className="flex items-center gap-4 rounded-2xl p-2 hover:bg-cream/5">
-                    <span className="h-16 w-16 flex-none overflow-hidden rounded-full bg-cream">{p.image_url && <img src={p.image_url} alt="" className="h-full w-full object-contain p-1.5 mix-blend-multiply" loading="lazy" />}</span>
+                    <span className="h-16 w-16 flex-none overflow-hidden rounded-full bg-cream">{p.image_url && <img decoding="async" src={p.image_url} alt="" className="h-full w-full object-contain p-1.5 mix-blend-multiply" loading="lazy" />}</span>
                     <span className="flex flex-col"><span className="font-serif text-[22px] leading-tight">{p.name}</span><span className="text-[14px] text-mist">{p.product_categories?.name}</span></span>
                   </Link>
                 </li>
@@ -289,7 +289,7 @@ export function Footer() {
             {[
               { k: "Consultations", v: `Tuesdays and Thursdays · next ${fmtDay(nextConsult)}`, to: "/consultations", live: true },
               { k: "Retreats", v: nextRetreat ? `Next group: ${fmtDay(d(nextRetreat.start_date))}` : "New season dates on enquiry", to: "/retreats", live: !!nextRetreat },
-              { k: "School", v: "Next cohort: dates on enquiry", to: "/school", live: false },
+              { k: "School", v: "Next intake on enquiry", to: "/school", live: false },
               { k: "Symposium", v: "Caribbean Wellness 2026 · the archive", to: "/", anchor: "symposium", live: false },
             ].map((r) => (
               <li key={r.k} className="border-t border-cream/15 last:border-b">
@@ -304,9 +304,9 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="mt-20 grid grid-cols-2 gap-10 border-t border-cream/15 pt-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+        <div className="mt-20 grid grid-cols-2 gap-10 border-t border-cream/15 pt-12 lg:grid-cols-[1.3fr_1fr_1fr_1.1fr]">
           <div className="col-span-2 flex flex-col gap-4 lg:col-span-1">
-            <img src={media.logoCream} alt="Mount Kailash" className="h-20 w-20" />
+            <img decoding="async" src={media.logoCream} alt="Mount Kailash" className="h-20 w-20" />
             <p className="m-0 max-w-xs text-[15px] leading-relaxed text-mist">Traditional St. Lucian wellness medicine, wildcrafted remedies and teaching under the guidance of {site.founder}.</p>
             <form noValidate onSubmit={(e) => { e.preventDefault(); setSent(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? "ok" : "bad"); }} className="mt-2 max-w-sm">
               <label htmlFor="ft-email" className="text-[14px] text-mist">Letters from the mountain</label>
@@ -321,13 +321,16 @@ export function Footer() {
               {sent === "bad" && <p className="err mt-1">Please enter a valid email.</p>}
             </form>
           </div>
-          <FooterCol title="Gather" links={[["/consultations", "Consultations"], ["/retreats", "Retreats"], ["/school", "The School"], ["/webinars", "Webinars"], ["/learn", "Learn"]]} />
-          <FooterCol title="Apothecary" links={[["/shop", "Shop all remedies"], ["/the-answer", "The Answer"], ["/compare", "Compare"], ["/wholesale", "Wholesale"], ["/account", "My account"]]} />
+          <FooterCol title="Shop" links={[[shopLinks.all, "Shop all remedies"], [shopLinks.bestSellers, "Best sellers"], [shopLinks.byCondition, "Shop by condition"], [shopLinks.tinctures, "Liquid tinctures"], [shopLinks.capsules, "Capsules & powders"], [shopLinks.teas, "Traditional teas"], [shopLinks.rawHerbs, "Raw herbs"], [shopLinks.bundles, "Bundles"], ["/the-answer", "The Answer"]]} />
+          <FooterCol title="Gather and learn" links={[["/consultations", "Book a consultation"], ["/retreats", "Retreats"], ["/school", "The School"], ["/school/herbal-physician", "Herbal Physician programme"], ["/webinars", "Webinars"], ["/learn", "Learn"], ["/wholesale", "Wholesale"]]} />
           <div className="col-span-2 flex flex-col gap-2.5 text-[15px] lg:col-span-1">
             <span className="eyebrow mb-2">Contact</span>
-            <a className="text-mist hover:text-gold" href={`mailto:${site.email}`}>{site.email}</a>
+            <a className="text-mist hover:text-gold" href={`mailto:${site.serviceEmail}`}>{site.serviceEmail}</a>
             {site.phones.map((p) => <a key={p.tel} className="text-mist hover:text-gold" href={`tel:${p.tel}`}>{p.label} · {p.display}</a>)}
-            <span className="text-mist">{site.address}</span>
+            <span className="text-mist">Office: {site.places.registered}</span>
+            <span className="text-mist">Retreats: {site.places.retreatVenue}</span>
+            <Link to="/terms-and-conditions#shipping" className="w-fit text-mist hover:text-gold">Shipping & delivery</Link>
+            <Link to="/terms-and-conditions#returns" className="w-fit text-mist hover:text-gold" title={returnsPolicy.short}>Returns</Link>
             <div className="mt-2 flex gap-2">
               <a href={site.whatsappLink("Hello, I'd like to learn more about Mount Kailash products and services.")} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="grid h-11 w-11 place-items-center rounded-full border border-cream/25 hover:border-gold hover:text-gold">{I.whatsapp({ size: 18 })}</a>
               <a href={site.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-11 w-11 place-items-center rounded-full border border-cream/25 hover:border-gold hover:text-gold">{I.instagram({ size: 18 })}</a>
@@ -341,7 +344,7 @@ export function Footer() {
             <span>© {new Date().getFullYear()} {site.name}</span>
             <Link to="/privacy-policy" className="hover:text-gold">Privacy</Link>
             <Link to="/terms-and-conditions" className="hover:text-gold">Terms</Link>
-            <Link to="/gate" className="hover:text-gold">Replay the gate</Link>
+            <Link to="/account" className="hover:text-gold">My account</Link>
           </span>
         </div>
       </div>
@@ -358,30 +361,6 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
 }
 
 /* ---------- floating bits ---------- */
-export function CookieBanner() {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    let v: string | null = null;
-    try { v = localStorage.getItem("mk-c-cookies"); } catch { /* ignore */ }
-    if (!v) { const t = window.setTimeout(() => setShow(true), 1200); return () => window.clearTimeout(t); }
-  }, []);
-  const set = (v: string) => { try { localStorage.setItem("mk-c-cookies", v); } catch { /* ignore */ } setShow(false); };
-  return (
-    <AnimatePresence>
-      {show && (
-        <motion.div role="region" aria-label="Cookie notice" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }}
-          className="fixed bottom-4 left-4 right-4 z-40 mx-auto flex max-w-[640px] flex-col gap-4 rounded-[22px] bg-cream p-5 text-green shadow-2xl sm:right-auto sm:flex-row sm:items-center">
-          <p className="m-0 text-[15px] leading-snug">We use cookies to improve your experience. See our <Link to="/privacy-policy" className="underline underline-offset-2">Privacy Policy</Link> for details.</p>
-          <div className="flex flex-none gap-2">
-            <button type="button" onClick={() => set("declined")} className="btn-ghost-dark min-h-[44px] px-4 text-[15px]">Decline</button>
-            <button type="button" onClick={() => set("accepted")} className="btn-green min-h-[44px] px-5 text-[15px]">Accept</button>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
-
 const PROMPTS = ["I can't sleep well", "I need immune support", "I want a detox", "I have low energy", "Which tea for women's health?", "Help me choose for men's vitality"];
 
 export function ChatFab() {
@@ -390,6 +369,8 @@ export function ChatFab() {
   const loc = useLocation();
   useEffect(() => setOpen(false), [loc.pathname]);
   const lift = ids.length > 0 ? "bottom-[104px]" : "bottom-5";
+  // One small floating button only, and never over the cart or checkout buttons on mobile (S8).
+  if (/^\/(cart|checkout|pay)/.test(loc.pathname)) return null;
   return (
     <div className={cx("fixed right-4 z-40 flex flex-col items-end gap-3 transition-[bottom] sm:right-6", lift)}>
       <AnimatePresence>
@@ -409,7 +390,7 @@ export function ChatFab() {
               ))}
               <div className="mt-2 flex gap-2">
                 <a href={site.whatsappLink()} target="_blank" rel="noreferrer" className="btn-green flex-1 text-[15px]">{I.whatsapp({ size: 18 })} WhatsApp</a>
-                <a href={`mailto:${site.email}`} className="btn-ghost-dark flex-1 text-[15px]">{I.mail({ size: 18 })} Email</a>
+                <a href={`mailto:${site.serviceEmail}`} className="btn-ghost-dark flex-1 text-[15px]">{I.mail({ size: 18 })} Email</a>
               </div>
               <p className="m-0 mt-1 text-center text-[12px] text-ink-mute">{site.salesManager}</p>
             </div>
@@ -417,7 +398,7 @@ export function ChatFab() {
         )}
       </AnimatePresence>
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Close chat" : "Talk to the herbalist"}
-        className="pulse grid h-14 w-14 place-items-center rounded-full bg-gold text-ink shadow-lg transition-transform hover:scale-105">
+        className="grid h-12 w-12 place-items-center rounded-full bg-gold text-ink shadow-lg transition-colors hover:bg-gold-pale">
         {open ? I.close() : I.chat()}
       </button>
     </div>
@@ -437,7 +418,7 @@ export function CompareBar() {
         <ul className="m-0 flex list-none gap-2 p-0">
           {items.map((p) => (
             <li key={p.id} className="relative">
-              <span className="block h-12 w-12 overflow-hidden rounded-full bg-white">{p.image_url && <img src={p.image_url} alt={p.name} className="h-full w-full object-contain p-1" />}</span>
+              <span className="block h-12 w-12 overflow-hidden rounded-full bg-white">{p.image_url && <img decoding="async" src={p.image_url} alt={p.name} className="h-full w-full object-contain p-1" />}</span>
               <button type="button" onClick={() => remove(p.id)} aria-label={`Remove ${p.name} from compare`} className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-green text-cream">{I.close({ size: 12 })}</button>
             </li>
           ))}

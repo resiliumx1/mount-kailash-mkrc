@@ -50,7 +50,7 @@ export function BottleGlyph({ color = "#193325" }: { color?: string }) {
   );
 }
 
-export function Price({ p, className = "", strikeClass = "text-[15px] opacity-60" }: { p: Product; className?: string; strikeClass?: string }) {
+export function Price({ p, className = "", strikeClass = "text-[15px] text-muted" }: { p: Product; className?: string; strikeClass?: string }) {
   const { formatPrice, currency } = useStore();
   const orig = onSale(p) ? (currency === "XCD" ? p.original_price_xcd : p.original_price_usd) : null;
   const { format } = useStore();
@@ -64,7 +64,7 @@ export function Price({ p, className = "", strikeClass = "text-[15px] opacity-60
 
 export function SaleFlag({ p, className = "" }: { p: Product; className?: string }) {
   if (!onSale(p)) return null;
-  return <span className={`rounded-full bg-deep px-2.5 py-1 text-[12px] font-medium tracking-wide text-white ${className}`}>{salePct(p)}% off</span>;
+  return <span className={`rounded-full bg-deep px-2.5 py-1 text-[12px] font-medium tracking-wide text-white ${className}`}>{salePct(p)} off</span>;
 }
 
 export function Stars({ value, size = 16, className = "" }: { value: number; size?: number; className?: string }) {
@@ -118,7 +118,7 @@ export function PreviewSent({ title, children, tint = "#DDF0DA", ink = "#193325"
     <div role="status" className="fade flex flex-col gap-3 rounded-[24px] p-6 sm:p-8" style={{ background: tint, color: ink }}>
       <span className="eyebrow inline-flex items-center gap-2"><span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: ink }} />Preview</span>
       <p className="m-0 text-[26px] leading-tight">{title}</p>
-      <div className="text-[17px] leading-relaxed opacity-90">{children ?? "This would submit on the live site. Nothing has been sent from this preview."}</div>
+      <div className="text-[17px] leading-relaxed">{children ?? "This would submit on the live site. Nothing has been sent from this preview."}</div>
       {onReset && <button type="button" onClick={onReset} className="btn-ghost self-start px-0" style={{ color: ink }}>Start again</button>}
     </div>
   );
@@ -153,9 +153,13 @@ export function Marquee({ items, className = "" }: { items: ReactNode[]; classNa
   );
 }
 
+/** Smooth scrolling only when the visitor has not asked for reduced motion. */
+export const scrollBehavior = (): ScrollBehavior =>
+  typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
 /** In-page jump that works under hash routing (a plain #anchor would change the route). */
 export function Jump({ to, children, className = "", style }: { to: string; children: ReactNode; className?: string; style?: CSSProperties }) {
   return (
-    <button type="button" className={className} style={style} onClick={() => document.getElementById(to)?.scrollIntoView({ behavior: "smooth", block: "start" })}>{children}</button>
+    <button type="button" className={className} style={style} onClick={() => document.getElementById(to)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" })}>{children}</button>
   );
 }

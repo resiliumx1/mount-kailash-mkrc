@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useStore, USD_TO_XCD } from "@shared/lib/store";
-import { formLabel, formOf, latinPlants, needLine, plateFor, splitName, stockText, useCatalogue } from "@/lib/catalog";
+import { formLabel, formOf, latinPlants, needLine, plateFor, splitName, useCatalogue } from "@/lib/catalog";
+import { stockOf } from "@shared/lib/policy";
 import { useTitle } from "@/lib/hooks";
 import { useUI } from "@/lib/ui-state";
 import { Botanical } from "@/components/Botanical";
@@ -38,7 +39,7 @@ export default function Compare() {
     ["Size", (p) => p.size_info ?? "—"],
     ["Drawer", (p) => p.product_categories?.name ?? "—"],
     ["Traditionally", (p) => <span className="line-clamp-5">{p.traditional_use ?? p.short_description ?? "—"}</span>],
-    ["Stock", (p) => stockText(p) ?? "In stock"],
+    ["Stock", (p) => stockOf(p).label],
   ];
 
   return (
@@ -77,7 +78,7 @@ export default function Compare() {
             ))}
             <tr className="border-t border-ink print:hidden">
               <td />
-              {items.map((p) => <td key={p.id} className="px-3 py-5"><button type="button" onClick={() => add(p.id)} className="btn-ink w-full">Add to basket</button></td>)}
+              {items.map((p) => <td key={p.id} className="px-3 py-5"><button type="button" onClick={() => add(p.id)} className="btn-ink w-full">Add to cart</button></td>)}
             </tr>
           </tbody>
         </table>

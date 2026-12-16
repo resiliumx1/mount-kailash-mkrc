@@ -15,7 +15,7 @@ const ROLES = [
 
 function vcard() {
   const v = ["BEGIN:VCARD", "VERSION:3.0", `FN:${NAME}`, `N:Archer;Goddess R Itopia;;;`, `ORG:${site.name}`, "TITLE:Managing Director",
-    `TEL;TYPE=WORK,VOICE,PREF:${US.tel}`, `TEL;TYPE=WORK,VOICE:${site.phones[1].tel}`, `EMAIL;TYPE=INTERNET:${UBUNTU}`, `EMAIL;TYPE=INTERNET:${site.email}`, "URL:https://mountkailashslu.com", "END:VCARD"].join("\r\n");
+    `TEL;TYPE=WORK,VOICE,PREF:${US.tel}`, `TEL;TYPE=WORK,VOICE:${site.phones[1].tel}`, `EMAIL;TYPE=INTERNET:${UBUNTU}`, `EMAIL;TYPE=INTERNET:${site.serviceEmail}`, "URL:https://mountkailashslu.com", "END:VCARD"].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard" }));
   a.download = "goddess-itopia-archer.vcf"; a.click();
@@ -32,7 +32,7 @@ export default function Goddess() {
   };
   const actions = [
     { label: "Call", href: `tel:${US.tel}`, icon: Icon.phone },
-    { label: "Email", href: `mailto:${site.email}`, icon: Icon.mail },
+    { label: "Email", href: `mailto:${site.serviceEmail}`, icon: Icon.mail },
     { label: "WhatsApp", href: `https://wa.me/${US.tel.replace("+", "")}`, icon: Icon.whatsapp },
   ];
 
@@ -42,7 +42,7 @@ export default function Goddess() {
         {/* the specimen label for a person */}
         <div className="relative overflow-hidden bg-card shadow-[0_24px_60px_rgba(29,42,34,.18)]">
           <div className="on-dark relative bg-canopy-deep px-6 pb-24 pt-6 text-paper">
-            <div className="flex justify-between font-mono text-[11px] text-paper/60"><span>Card No. 001</span><span>Marc, Castries · Saint Lucia</span></div>
+            <div className="flex justify-between font-mono text-[11px] text-paper/85"><span>Card No. 001</span><span>Marc, Castries · Saint Lucia</span></div>
             <Botanical kind="fern" seed={66} sway className="pointer-events-none absolute -right-4 top-2 h-56 w-32 text-paper/20" />
             <Botanical kind="vervain" seed={18} sway className="pointer-events-none absolute -left-6 top-10 h-48 w-28 text-paper/15" />
           </div>
@@ -80,7 +80,7 @@ export default function Goddess() {
 
         <h2 className="mt-12 font-mono text-[12px] uppercase tracking-[0.08em] text-ink-mute">Contact</h2>
         <dl className="mt-4 divide-y divide-ink/15 border-y border-ink/20">
-          {[["US / Main", US.display, `tel:${US.tel}`], ["Saint Lucia", site.phones[1].display, `tel:${site.phones[1].tel}`], ["Ubuntu Movement", UBUNTU, `mailto:${UBUNTU}`], ["Mount Kailash", site.email, `mailto:${site.email}`], ["Website", "mountkailashslu.com", "/"]].map(([k, v, h]) => (
+          {[["US / Main", US.display, `tel:${US.tel}`], ["Saint Lucia", site.phones[1].display, `tel:${site.phones[1].tel}`], ["Ubuntu Movement", UBUNTU, `mailto:${UBUNTU}`], ["Mount Kailash", site.serviceEmail, `mailto:${site.serviceEmail}`], ["Website", "mountkailashslu.com", "/"]].map(([k, v, h]) => (
             <div key={k} className="flex min-h-[56px] items-center justify-between gap-4"><dt className="font-mono text-[12px] text-ink-mute">{k}</dt><dd className="truncate text-right"><a href={h} className="link-u">{v}</a></dd></div>
           ))}
         </dl>

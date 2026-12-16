@@ -20,7 +20,7 @@ export default function Login() {
   return (
     <section className="wrap grid min-h-[80vh] items-center gap-12 py-12 lg:grid-cols-[1fr_480px] lg:gap-20">
       <figure className="relative m-0 hidden lg:block">
-        <img src={sm(media.gardenTourAlt)} alt="Guests on a garden tour at Mount Kailash" loading="eager" className="aspect-[4/5] w-full rounded-photo bg-green-soft object-cover" />
+        <img decoding="async" src={sm(media.gardenTourAlt)} alt="Guests on a garden tour at Mount Kailash" loading="eager" className="aspect-[4/5] w-full rounded-photo bg-green-soft object-cover" />
         <figcaption className="absolute bottom-6 left-6 right-6 font-serif text-[clamp(34px,3.4vw,52px)] leading-[1] text-cream drop-shadow-[0_2px_18px_rgba(0,0,0,.5)]">Your orders, plans and <i className="text-gold">retreat seats</i>, in one place.</figcaption>
       </figure>
 

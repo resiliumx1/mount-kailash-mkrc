@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, type ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
 import { Routes, Route, useLocation, Navigate, useParams } from "react-router-dom";
 import { Header } from "./components/Header";
-import { Footer, CookieBanner, ChatFab, ToastHost, CompareTray } from "./components/Chrome";
+import { Footer, ChatFab, ToastHost, CompareTray } from "./components/Chrome";
 import { UIProvider } from "./lib/ui";
 import Home from "./pages/Home";
 
@@ -23,7 +24,6 @@ const SchoolCatalogue = lazy(() => import("./pages/SchoolCatalogue"));
 const SchoolAscent = lazy(() => import("./pages/SchoolAscent"));
 const Learn = lazy(() => import("./pages/Learn"));
 const LearnArticle = lazy(() => import("./pages/LearnArticle"));
-const Gate = lazy(() => import("./pages/Gate"));
 const Goddess = lazy(() => import("./pages/Goddess"));
 const Account = lazy(() => import("./pages/Account"));
 const AccountOrders = lazy(() => import("./pages/AccountOrders"));
@@ -41,7 +41,7 @@ function ScrollTop() {
     let n = 0;
     const t = window.setInterval(() => {
       const el = document.getElementById(hash.slice(1));
-      if (el || ++n > 20) { window.clearInterval(t); el?.scrollIntoView({ behavior: "smooth" }); }
+      if (el || ++n > 20) { window.clearInterval(t); el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
     }, 100);
     return () => window.clearInterval(t);
   }, [pathname, hash]);
@@ -61,7 +61,6 @@ function Shell({ children }: { children: ReactNode }) {
       <CompareTray />
       <ToastHost />
       <ChatFab />
-      <CookieBanner />
     </div>
   );
 }
@@ -75,11 +74,12 @@ function ProductRoute() {
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <UIProvider>
       <ScrollTop />
       <Suspense fallback={<Loading />}>
         <Routes>
-          <Route path="/gate" element={<Gate />} />
+          <Route path="/gate" element={<Navigate to="/" replace />} />
           <Route path="/goddess" element={<Goddess />} />
           <Route path="*" element={
             <Shell>
@@ -122,5 +122,6 @@ export default function App() {
         </Routes>
       </Suspense>
     </UIProvider>
+    </MotionConfig>
   );
 }

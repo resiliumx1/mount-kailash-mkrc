@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { liveAssets } from "@shared/lib/site";
 import { useTitle } from "@/lib/hooks";
-import { ABILITIES, BROCHURE, COHORT, CREATES, DESCRIPTIONS, ENROL, FACULTY, FAQS, INCLUDES, PACKING, PART1, PART2, PLANS, REQUIREMENTS, TYPE_LABEL, admissions, money, type Module } from "@/lib/school";
+import { ABILITIES, COHORT, CREATES, DESCRIPTIONS, FACULTY, FAQS, INCLUDES, PACKING, PART1, PART2, PLANS, REQUIREMENTS, TYPE_LABEL, admissions, money, type Module } from "@/lib/school";
+import { SchoolApply } from "@/components/SchoolApply";
 import { Accordion, Crumbs, Icon, Img, Seal } from "@/components/ui";
 
 const TOC = [
@@ -79,22 +80,21 @@ export default function SchoolProspectus() {
       {/* cover */}
       <section className="wrap pb-12 pt-8">
         <Crumbs items={[{ to: "/", label: "Home" }, { to: "/school", label: "School" }, { label: "Prospectus" }]} />
-        <div className="mt-8 grid gap-0 border-2 border-ink bg-card lg:grid-cols-[1.5fr_1fr]">
+        <div className="mt-8 grid gap-0 border-2 border-ink bg-card lg:grid-cols-[1.5fr_1fr] [&>*]:min-w-0">
           <div className="p-7 sm:p-12">
             <div className="flex flex-wrap justify-between gap-4 font-mono text-[12px] uppercase tracking-[0.08em] text-ink-soft"><span>Herbal School of Esoteric Knowledge</span><span>Prospectus · Level 1</span></div>
-            <h1 className="h-display mt-10 text-[clamp(48px,6.4vw,100px)]">Herbal Physician Certification.</h1>
+            <h1 className="h-display mt-10 break-words text-[clamp(34px,6.4vw,100px)]">Herbal Physician Certification.</h1>
             <p className="mt-6 max-w-[620px] text-[19px] leading-[1.6] text-ink-soft">A blended programme in two parts: online theory, then an immersive in-person practical at Mount Kailash Rejuvenation Centre, Saint Lucia. Admittance by application only.</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href={ENROL} target="_blank" rel="noreferrer" className="btn-ink">Apply now <Icon.external className="h-4 w-4" /></a>
-              <a href={BROCHURE} target="_blank" rel="noreferrer" className="btn-line">Brochure <span className="font-mono text-[11px]">PDF</span></a>
+              <a href="#apply" onClick={go("apply")} className="btn-ink">Apply now <Icon.arrow className="h-4 w-4" /></a>
               <button type="button" onClick={() => window.print()} className="btn-line"><Icon.print className="h-4 w-4" /> Print</button>
             </div>
           </div>
-          <dl className="grid grid-cols-2 border-t-2 border-ink lg:grid-cols-1 lg:border-l-2 lg:border-t-0">
-            {[["Credential", "Level 1 Herbal Physician"], ["Format", "Online + 10 days in person"], ["Tuition", "$7,400 in full · list $8,300"], ["Intake", COHORT.replace("Next cohort: ", "")]].map(([k, v], i) => (
+          <dl className="grid grid-cols-2 border-t-2 border-ink [&>*]:min-w-0 lg:grid-cols-1 lg:border-l-2 lg:border-t-0">
+            {[["Credential", "Level 1 Herbal Physician"], ["Format", "Online + 10 days in person"], ["Tuition", `${money(PLANS[0].total)} in full · plans from ${money(PLANS[PLANS.length - 1].per)}`], ["Intake", COHORT]].map(([k, v], i) => (
               <div key={k} className={`p-5 sm:p-6 ${i % 2 ? "border-l border-ink/30 lg:border-l-0" : ""} ${i > 1 ? "border-t border-ink/30" : ""} ${i === 1 ? "lg:border-t lg:border-ink/30" : ""}`}>
                 <dt className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-mute">{k}</dt>
-                <dd className="mt-1 font-display text-[22px] leading-[1.15]">{v}</dd>
+                <dd className="mt-1 break-words font-display text-[20px] leading-[1.15] sm:text-[22px]">{v}</dd>
               </div>
             ))}
           </dl>
@@ -112,7 +112,7 @@ export default function SchoolProspectus() {
                 <span className="font-mono text-[11px]">§{i + 1}</span>{t}</a></li>
             ))}
           </ol>
-          <a href={ENROL} target="_blank" rel="noreferrer" className="btn-ink mt-8 w-full justify-center">Apply</a>
+          <a href="#apply" onClick={go("apply")} className="btn-ink mt-8 w-full justify-center">Apply</a>
         </nav>
 
         <div className="min-w-0">
@@ -200,9 +200,9 @@ export default function SchoolProspectus() {
           </Sec>
 
           <Sec id="tuition" n={8} title="Tuition & payment plans">
-            <p className="max-w-[720px] text-[17px] leading-[1.7] text-ink-soft">List price <strong className="text-ink">$8,300</strong>: Part 1 online $3,900 + Part 2 in person $4,400 (includes accommodation and meals). All plans are interest-free with no credit check.</p>
+            <p className="max-w-[720px] text-[17px] leading-[1.7] text-ink-soft">The plans currently listed are below; Part 2 includes accommodation and meals. All plans are interest-free. {COHORT}: admissions confirms the fee and plan with you after your application is accepted.</p>
             <fieldset className="mt-6">
-              <legend className="sr-only">Choose a payment plan</legend>
+              <legend className="sr-only">Compare payment plans</legend>
               <div className="overflow-hidden border border-ink">
                 {PLANS.map((x, i) => (
                   <label key={x.id} className={`flex min-h-[64px] cursor-pointer flex-wrap items-center gap-x-5 gap-y-1 px-5 py-4 transition-colors ${i ? "border-t border-ink/30" : ""} ${plan === x.id ? "bg-sulfur-soft" : "bg-card hover:bg-paper"}`}>
@@ -221,23 +221,20 @@ export default function SchoolProspectus() {
                 <p className="font-display text-[40px] leading-none">{money(p.total)}</p>
                 <p className="mt-1 text-[14px] text-ink-soft">{p.sched}{p.note && ` · ${p.note}`}</p>
               </div>
-              <a href={ENROL} target="_blank" rel="noreferrer" className="btn-ink">Enrol — {money(p.per)}{p.count > 1 ? " today" : ""} <Icon.external className="h-4 w-4" /></a>
+              <a href="#apply" onClick={go("apply")} className="btn-ink">Apply first <Icon.arrow className="h-4 w-4" /></a>
             </div>
-            <p className="mt-3 font-mono text-[12px] text-ink-mute">Payment is taken on the school's enrolment site. Nothing is charged here.</p>
+            <p className="mt-3 font-mono text-[12px] text-ink-soft">No payment at this step. You apply first; payment details come from admissions once you are accepted.</p>
           </Sec>
 
           <Sec id="faq" n={9} title="Questions"><Accordion items={FAQS} /></Sec>
 
           <Sec id="apply" n={10} title="How to apply">
             <ol className="grid gap-5 md:grid-cols-3">
-              {[["Apply", "Complete the application on the school's enrolment site and choose a payment plan."], ["Speak to admissions", "Questions about dates, deferral or plans go to admissions on WhatsApp."], ["Begin Part 1", "Your student portal opens and the online modules begin with Orientation."]].map(([t, d], i) => (
+              {[["Apply", "Send the application below. Nothing is charged."], ["Hear from admissions", "Admissions confirms the next intake, class size and fees, and answers your questions."], ["Enrol and begin Part 1", "Once accepted you choose a payment plan and your student portal opens with Orientation."]].map(([t, d], i) => (
                 <li key={t} className="border border-ink/30 bg-card p-5"><p className="font-mono text-[12px] text-moss">Step {i + 1}</p><p className="mt-2 font-display text-[24px]">{t}</p><p className="mt-2 text-[15px] text-ink-soft">{d}</p></li>
               ))}
             </ol>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={ENROL} target="_blank" rel="noreferrer" className="btn-ink">Start your application <Icon.external className="h-4 w-4" /></a>
-              <a href={admissions} target="_blank" rel="noreferrer" className="btn-line"><Icon.whatsapp className="h-5 w-5" /> Admissions</a>
-            </div>
+            <div className="mt-8"><SchoolApply /></div>
           </Sec>
         </div>
       </div>

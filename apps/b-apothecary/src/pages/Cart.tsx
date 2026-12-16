@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useProducts } from "@shared/lib/data";
 import { useStore } from "@shared/lib/store";
 import { site } from "@shared/lib/site";
+import { delivery, returnsPolicy, shopLinks } from "@shared/lib/policy";
 import { Plate } from "../components/bits";
 import { Icon, WhatsAppIcon } from "../components/Icon";
 import { ProductCard } from "../components/ProductCard";
@@ -51,7 +52,7 @@ export default function Cart() {
           <span className="eyebrow text-muted">Your cart</span>
           <h1 className="h-xl m-0 text-[clamp(44px,6vw,84px)]">Your cart is empty.</h1>
           <p className="lede m-0">Your healing journey starts here. Pick a colour, find your remedy.</p>
-          <div className="flex flex-wrap gap-3"><Link to="/shop" className="btn-deep">Back to the shop</Link><Link to="/shop#needs" className="btn-line">Shop by need</Link></div>
+          <div className="flex flex-wrap gap-3"><Link to="/shop" className="btn-deep">Back to the shop</Link><Link to={shopLinks.byCondition} className="btn-line">Shop by condition</Link></div>
         </div>
         {picks.length > 0 && <>
           <h2 className="mb-6 mt-14 text-[32px] font-normal">Favourites to start with</h2>
@@ -78,30 +79,46 @@ export default function Cart() {
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <Link to={`/shop/${l.product.slug}`} className="text-[18px] font-medium no-underline hover:text-leaf">{l.product.name}</Link>
                     <span className="text-[13px] font-medium" style={{ color: c.ink }}>{tag(l.product)}</span>
-                    <span className="text-[14px] text-muted">{format(price(l.product))} each{l.product.size_info ? ` · ${l.product.size_info}` : ""}</span>
+                    <span className="break-words text-[14px] text-muted">{format(price(l.product))} each{l.product.size_info ? ` · ${l.product.size_info}` : ""}</span>
                   </span>
-                  <span className="flex w-full items-center justify-between gap-4 sm:w-auto">
+                  <span className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:w-auto sm:flex-nowrap">
                     <QtyStepper qty={l.quantity} set={(n) => setQty(l.productId, n)} name={l.product.name} />
-                    <span className="min-w-[90px] text-right text-[18px] tabular-nums">{format(price(l.product) * l.quantity)}</span>
-                    <button type="button" onClick={() => remove(l.productId)} className="min-h-[44px] text-[14px] text-[#8a4a2a] underline">Remove</button>
+                    <span className="text-right text-[18px] tabular-nums sm:min-w-[90px]">{format(price(l.product) * l.quantity)}</span>
+                    <button type="button" onClick={() => remove(l.productId)} aria-label={`Remove ${l.product.name} from cart`} className="min-h-[44px] flex-none px-1 text-[14px] text-[#8a4a2a] underline">Remove</button>
                   </span>
                 </li>
               );
             })}
           </ul>
           <Link to="/shop" className="btn-ghost mt-6 px-0"><Icon name="back" size={18} />Keep shopping</Link>
+
+          <section aria-labelledby="ship-h" className="mt-10 rounded-[24px] bg-cream p-6 sm:p-7">
+            <h2 id="ship-h" className="m-0 mb-4 text-[22px] font-normal">Delivery and returns, before you pay</h2>
+            <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-3">
+              {delivery.options.map((o) => (
+                <li key={o.id} className="flex flex-col gap-1 rounded-[18px] bg-white p-4">
+                  <span className="text-[16px] font-medium">{o.label}</span>
+                  <span className="text-[15px]">{o.price}</span>
+                  <span className="text-[14px] leading-snug text-muted">{o.detail}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="m-0 mt-4 text-[15px] leading-relaxed text-moss">{delivery.defaultNote}</p>
+            <p className="m-0 mt-2 text-[15px] leading-relaxed text-moss">{returnsPolicy.short}</p>
+            <p className="m-0 mt-3 flex flex-wrap gap-x-5 text-[15px]"><Link to="/terms-and-conditions#shipping" className="underline">Shipping and delivery</Link><Link to="/terms-and-conditions#returns" className="underline">Returns policy</Link></p>
+          </section>
         </div>
 
         <aside className="flex flex-col gap-3.5 rounded-[28px] bg-deep p-7 text-cream lg:sticky lg:top-[96px] lg:w-[380px]">
           <span className="text-[22px]">Order summary</span>
           <span className="flex justify-between text-[17px]"><span>Items ({count})</span><span className="tabular-nums">{format(subtotal)}</span></span>
-          <span className="flex justify-between text-[17px] text-[#c9d6ce]"><span>Shipping</span><span>At the next step</span></span>
+          <span className="flex justify-between text-[17px] text-[#c9d6ce]"><span>Delivery</span><span>You choose next</span></span>
           <span className="h-px bg-cream/20" />
           <span className="flex items-baseline justify-between text-[24px]"><span>Total</span><span className="tabular-nums">{format(subtotal)}</span></span>
           <span className="-mt-2 text-right text-[14px] text-[#c9d6ce]">{other}</span>
           <Link to="/checkout" className="btn mt-1 min-h-[54px] bg-cream text-[17px] text-deep hover:bg-white">Continue to details<Icon name="arrow" size={18} /></Link>
           <a href={site.whatsappLink("Hi, I'm ready to checkout but have a question about my order.")} target="_blank" rel="noreferrer" className="btn min-h-[48px] border border-cream/30 text-cream hover:bg-cream/10"><WhatsAppIcon size={18} />Order via WhatsApp</a>
-          <span className="text-[14px] leading-relaxed text-[#c9d6ce]">100% natural · Made in St. Lucia. Not sure what you need? <Link to="/consultations" className="text-cream underline">Book a consultation</Link></span>
+          <span className="text-[14px] leading-relaxed text-[#c9d6ce]">Made in Saint Lucia. Not sure what you need? <Link to="/consultations" className="text-cream underline">Book a consultation</Link></span>
         </aside>
       </div>
     </div>

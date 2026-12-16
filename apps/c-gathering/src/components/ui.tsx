@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import type { Product } from "@shared/lib/types";
 import { labelFor, media, site } from "@shared/lib/site";
 import { useStore } from "@shared/lib/store";
+import { discount, isBestSeller } from "@shared/lib/policy";
+import { useReviewStats } from "@shared/lib/data";
 
 /* ---------------- icons (inline, 1.5 stroke) ---------------- */
 type IP = { size?: number; className?: string };
@@ -12,7 +14,7 @@ const S = (p: IP, children: ReactNode, vb = "0 0 24 24") => (
 );
 export const I = {
   search: (p: IP = {}) => S(p, <><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></>),
-  bag: (p: IP = {}) => S(p, <><path d="M5 8h14l-1 12H6L5 8Z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></>),
+  cart: (p: IP = {}) => S(p, <><path d="M5 8h14l-1 12H6L5 8Z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></>),
   user: (p: IP = {}) => S(p, <><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c1-3.6 3.8-5.5 7-5.5s6 1.9 7 5.5" /></>),
   menu: (p: IP = {}) => S(p, <><path d="M4 8h16" /><path d="M4 16h16" /></>),
   close: (p: IP = {}) => S(p, <><path d="m6 6 12 12" /><path d="M18 6 6 18" /></>),
@@ -134,7 +136,7 @@ export function ProductPlate({ p, className = "", shape = "arch", eager, size = 
           className={`absolute inset-0 h-full w-full object-contain mix-blend-multiply ${size === "hero" ? "p-[8%]" : "p-[12%]"}`} />
       ) : (
         <div className="absolute inset-0 grid place-items-center">
-          <img src={media.logoGreen} alt="" className="w-1/3 opacity-40" />
+          <img src={media.logoGreen} alt="" className="w-1/3 opacity-40" loading="lazy" decoding="async" />
         </div>
       )}
     </div>
@@ -157,16 +159,17 @@ export function useLabel(p: Product) {
 export function ProductCard({ p, eager, compact, onAdd }: { p: Product; eager?: boolean; compact?: boolean; onAdd?: () => void }) {
   const { formatPrice, add, currency } = useStore();
   const { color, use } = useLabel(p);
+  const stats = useReviewStats()[p.id];
+  const off = discount(p);
   const orig = currency === "XCD" ? p.original_price_xcd : p.original_price_usd;
-  const now = currency === "XCD" ? p.price_xcd : p.price_usd;
-  const sale = orig && now && orig > now;
   const [added, setAdded] = useState(false);
   return (
     <article className="group relative flex h-full flex-col rounded-[22px] bg-cream-card p-3 text-green shadow-[0_1px_0_rgba(0,0,0,.04)] transition-transform duration-500 hover:-translate-y-1.5 sm:p-4">
       <Link to={`/shop/${p.slug}`} className="flex flex-1 flex-col gap-3 rounded-[16px] focus-visible:outline-green" aria-label={`${p.name}, ${formatPrice(p)}`}>
         <div className="relative">
           <ProductPlate p={p} eager={eager} className="aspect-[4/5] w-full" />
-          {sale ? <span className="absolute left-3 top-3 rounded-full bg-green px-3 py-1 text-[12px] font-medium tracking-wide text-gold">{p.promotion_badge || "On offer"}</span> : null}
+          {off ? <span className="absolute left-3 top-3 rounded-full bg-green px-3 py-1 text-[12px] font-medium tracking-wide text-gold">{off.pct} off</span>
+            : isBestSeller(p) ? <span className="absolute left-3 top-3 rounded-full bg-green px-3 py-1 text-[12px] font-medium tracking-wide text-gold">Best seller</span> : null}
         </div>
         <div className="flex flex-1 flex-col gap-1 px-1">
           {use && (
@@ -175,9 +178,10 @@ export function ProductCard({ p, eager, compact, onAdd }: { p: Product; eager?: 
             </span>
           )}
           <h3 className={`m-0 font-serif leading-[1.02] ${compact ? "text-[24px]" : "text-[26px] sm:text-[28px]"}`}>{p.name}</h3>
+          {stats && <span className="flex items-center gap-1.5 text-[13px] text-ink-soft"><Stars value={stats.avg} size={13} tone="green" /> {stats.count} review{stats.count === 1 ? "" : "s"}</span>}
           <span className="mt-auto flex min-h-[48px] items-center gap-2 pr-14 text-[16px]">
             <span className="font-medium text-green">{formatPrice(p)}</span>
-            {sale ? <s className="hidden text-[14px] text-ink-mute sm:inline">{currency === "XCD" ? "EC$" : "US$"}{Number(orig).toFixed(2)}</s> : null}
+            {off && orig ? <s className="hidden text-[14px] text-ink-mute sm:inline">{currency === "XCD" ? "EC$" : "US$"}{Number(orig).toFixed(2)}</s> : null}
           </span>
         </div>
       </Link>
@@ -193,16 +197,16 @@ export function ProductCard({ p, eager, compact, onAdd }: { p: Product; eager?: 
   );
 }
 
-export function Stars({ value, size = 16 }: { value: number; size?: number }) {
+export function Stars({ value, size = 16, tone = "gold" }: { value: number; size?: number; tone?: "gold" | "green" }) {
   return (
-    <span className="inline-flex gap-0.5 text-gold" role="img" aria-label={`${value} out of 5 stars`}>
+    <span className={`inline-flex gap-0.5 ${tone === "gold" ? "text-gold" : "text-green-leaf"}`} role="img" aria-label={`${value} out of 5 stars`}>
       {[1, 2, 3, 4, 5].map((n) => <span key={n}>{I.star({ size, filled: n <= Math.round(value) })}</span>)}
     </span>
   );
 }
 
 export function FDA({ className = "" }: { className?: string }) {
-  return <p className={`max-w-3xl text-[13px] italic leading-relaxed opacity-75 ${className}`}>* {site.fdaDisclaimer}</p>;
+  return <p className={`max-w-3xl text-[14px] italic leading-relaxed ${className}`}>* {site.fdaDisclaimer}</p>;
 }
 
 /** Designed "this would submit on the live site" state. */
@@ -213,7 +217,7 @@ export function PreviewDone({ title, body, children, tone = "green" }: { title: 
         <span className="dot" /> Preview
       </span>
       <h3 className="m-0 font-serif text-[clamp(34px,3.4vw,52px)] leading-[1]">{title}</h3>
-      <div className="mt-4 max-w-xl text-[17px] leading-relaxed opacity-90">{body}</div>
+      <div className="mt-4 max-w-xl text-[17px] leading-relaxed">{body}</div>
       {children && <div className="mt-7 flex flex-wrap gap-3">{children}</div>}
     </div>
   );
@@ -221,7 +225,7 @@ export function PreviewDone({ title, body, children, tone = "green" }: { title: 
 
 export function PreviewNote({ children, className = "" }: { children?: ReactNode; className?: string }) {
   return (
-    <p className={`flex items-start gap-2 text-[14px] leading-snug opacity-80 ${className}`}>
+    <p className={`flex items-start gap-2 text-[14px] leading-snug ${className}`}>
       <span className="mt-[5px] h-2 w-2 flex-none rounded-full bg-gold" aria-hidden="true" />
       <span>{children ?? "Preview site: nothing is sent or charged. On the live site this submits for real."}</span>
     </p>
@@ -249,7 +253,7 @@ export function Field({ label, error, children, hint, className = "" }: { label:
     <label className={`field ${className}`}>
       <span>{label}</span>
       {children}
-      {hint && !error && <small className="text-[13px] opacity-70">{hint}</small>}
+      {hint && !error && <small className="text-[13px]">{hint}</small>}
       {error && <small className="err">{error}</small>}
     </label>
   );
@@ -266,7 +270,7 @@ export function PageHero({ eyebrow, title, lede, img, imgAlt, pos, children, tal
       </div>
       {img && (
         <div className={`overflow-hidden rounded-photo ${tall ? "h-[440px] sm:h-[620px]" : "h-[380px] sm:h-[540px]"}`}>
-          <img src={img} alt={imgAlt ?? ""} className="kb h-full w-full object-cover" style={{ objectPosition: pos }} loading="eager" />
+          <img decoding="async" src={img} alt={imgAlt ?? ""} className="kb h-full w-full object-cover" style={{ objectPosition: pos }} loading="eager" />
         </div>
       )}
     </section>

@@ -1,21 +1,23 @@
 import { useState } from "react";
-import { useProduct } from "@shared/lib/data";
-import { liveAssets, media, sm } from "@shared/lib/site";
+import { useProduct, useReviewStats } from "@shared/lib/data";
+import { liveAssets, media } from "@shared/lib/site";
 import { useStore } from "@shared/lib/store";
-import { ArrowLink, Btn, Eyebrow, Faq, Fda, FireBackdrop, HerbMarquee, Plate, Price, Reveal, Words, useTitle } from "../lib/ui";
+import { ArrowLink, Btn, Eyebrow, Faq, Fda, FireBackdrop, HerbMarquee, Plate, Price, Reveal, Stars, Words, useTitle, scrollBehavior } from "../lib/ui";
 import { answerFaqs } from "../lib/content";
 import { IArrow, IBag, ICheck, IChevron, IFlame } from "../lib/icons";
+/* Review T1: one discount (from discount() via <Price/>), review count from useReviewStats (same as the shop card),
+   support wording only (no disease or cure claims), FDA disclaimer on the page, and readable FAQ text. */
 import { useToast } from "../lib/toast";
 
 const HERBS = [
-  { name: "Anamu", latin: "Petiveria alliacea", tag: "The Caribbean's secret weapon", short: "Used for generations across the Caribbean to fortify the body. Known locally as Foy Duran, and rich in a rare organic sulphur compound.", more: "Traditionally harvested from wild stands in Saint Lucia's rainforest, it forms the backbone of The Answer.", tags: ["Traditional immune herb", "Wildcrafted", "Sulphur-rich"] },
-  { name: "Vervain", latin: "Verbena officinalis", tag: "The sacred cleansing herb", short: "Revered throughout the Caribbean for cleansing. A staple of traditional herbal practice.", more: "Used for generations to cleanse the blood and calm the nerves. Wildcrafted and prepared within hours of harvest.", tags: ["Cleanser", "Nerve tonic", "Wildcrafted"] },
-  { name: "Soursop leaves", latin: "Annona muricata", tag: "Nature's cellular guardian", short: "Widely used across the Caribbean and Latin America as a daily leaf tea and tonic.", more: "Hand-selected at their peak from trees growing in Saint Lucia's mineral-rich soil.", tags: ["Antioxidant", "Daily tonic", "Hand-selected"] },
+  { name: "Anamu", latin: "Petiveria alliacea", tag: "The backbone of the blend", short: "Used for generations across the Caribbean in traditional practice. Known locally as Foy Duran or gully root.", more: "Traditionally harvested from wild stands in Saint Lucia's rainforest, it forms the backbone of The Answer.", tags: ["Traditional herb", "Wildcrafted"] },
+  { name: "Vervain", latin: "Verbena officinalis", tag: "The cleansing herb", short: "Valued throughout the Caribbean in traditional cleansing practice. A staple of island herbal tradition.", more: "Used for generations as a traditional cleansing and calming herb. Wildcrafted in Saint Lucia.", tags: ["Traditional use", "Wildcrafted"] },
+  { name: "Soursop leaves", latin: "Annona muricata", tag: "The everyday leaf", short: "Widely used across the Caribbean and Latin America as a daily leaf tea and tonic.", more: "Hand-selected from trees growing in Saint Lucia's mineral-rich soil.", tags: ["Daily tonic", "Hand-selected"] },
 ];
 const CRAFT = [
   ["Selection", "Roots, leaves and bark hand-selected from trusted Caribbean sources."],
   ["Cleaning", "Every herb cleaned and prepared by hand."],
-  ["Steeping", "Steeped in organic barley alcohol to draw out the whole plant."],
+  ["Steeping", "Steeped in cane alcohol and water to draw out the whole plant."],
   ["21 days in oak", "The tincture rests in oak barrels for three weeks."],
   ["Liquid tincture", "Bottled as a liquid for easy absorption. One dose, daily."],
 ];
@@ -24,11 +26,13 @@ const RITUAL = [
   ["Or take it bold", "Place directly under the tongue. The earthy warmth is the oak and roots speaking. Let it sit for 30 seconds."],
   ["Make it sacred", "Consistency is the covenant. One dose, every morning. Let it become the ritual your body expects."],
 ];
-const CERTS = ["Vegan", "Non-GMO", "Hand-selected", "Chemical-free", "Caribbean hand-crafted", "Made in Saint Lucia"];
+const CERTS = ["Hand-selected", "Wildcrafted", "Made in Saint Lucia"];
 
 export default function TheAnswer() {
   useTitle("The Answer Tincture: Anamu, Vervain & Soursop | Mount Kailash", "Mount Kailash's flagship Caribbean tincture of Anamu, Vervain and Soursop leaf, oak-aged 21 days in Saint Lucia.");
   const p = useProduct("the-answer");
+  const reviewStats = useReviewStats();
+  const rs = p ? reviewStats[p.id] : undefined;
   const { add } = useStore();
   const toast = useToast();
   const [open, setOpen] = useState<number | null>(null);
@@ -41,17 +45,17 @@ export default function TheAnswer() {
         <FireBackdrop src={media.coconutMilkWoodfire} alt="" embers={20} eager position="50% 60%" overlay="linear-gradient(90deg, rgba(13,18,14,.92) 0%, rgba(13,18,14,.7) 45%, rgba(13,18,14,.35) 100%), linear-gradient(180deg, rgba(13,18,14,.5), transparent 30%, #0d120e 100%)" />
         <div className="wrap relative grid w-full items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div className="flex flex-col gap-6">
-            <Eyebrow>The Caribbean immune elixir · 21 days oak-aged</Eyebrow>
+            <Eyebrow>Caribbean tincture for immune support</Eyebrow>
             <h1 className="sr-only">The Answer, Caribbean immune tincture by Mount Kailash</h1>
             <Words as="p" text="The Answer." glowLast className="m-0 text-[clamp(72px,11vw,176px)] font-light leading-[0.88] tracking-[-0.04em]" />
-            <p className="fade m-0 max-w-xl text-[20px] leading-relaxed text-body" style={{ animationDelay: ".8s" }}>Daily defence, steeped in oak and roots. A Caribbean wellness tradition: Anamu, Vervain and Soursop leaf, hand-selected and aged in oak.</p>
+            <p className="fade m-0 max-w-xl text-[20px] leading-relaxed text-cream" style={{ animationDelay: ".8s" }}>Daily support from a Caribbean wellness tradition: Anamu and Soursop leaf, wildcrafted in Saint Lucia and hand-selected by Priest Kailash.</p>
             <div className="fade flex flex-wrap items-center gap-5" style={{ animationDelay: "1s" }}>
               {p && <Price p={p} size="lg" />}
-              {p?.promotion_badge && <span className="rounded-full bg-char px-3 py-1 text-[14px] text-flame">{p.promotion_badge}</span>}
+              {rs && <span className="flex items-center gap-2 text-[16px] text-body"><Stars value={rs.avg} size={15} />{rs.avg.toFixed(1)} · {rs.count} review{rs.count === 1 ? "" : "s"}</span>}
             </div>
             <div className="fade flex flex-wrap gap-3" style={{ animationDelay: "1.1s" }}>
-              <Btn onClick={buy} size="lg"><IBag size={20} /> Start your 21-day ritual</Btn>
-              <Btn v="ghost" size="lg" onClick={() => document.getElementById("herbs")?.scrollIntoView({ behavior: "smooth" })}>Meet the herbs <IChevron size={18} /></Btn>
+              <Btn onClick={buy} size="lg"><IBag size={20} /> Add to cart</Btn>
+              <Btn v="ghost" size="lg" onClick={() => document.getElementById("herbs")?.scrollIntoView({ behavior: scrollBehavior() })}>Meet the herbs <IChevron size={18} /></Btn>
             </div>
           </div>
           <Reveal className="relative mx-auto hidden w-full max-w-[520px] lg:block">
@@ -63,10 +67,10 @@ export default function TheAnswer() {
       {/* direct answer */}
       <section className="wrap grid gap-8 py-24 lg:grid-cols-[1fr_1.4fr]">
         <Reveal as="h2" className="m-0 text-[clamp(34px,3.6vw,52px)] font-light leading-tight">What is The Answer?</Reveal>
-        <Reveal delay={1} as="p" className="m-0 text-[clamp(20px,1.8vw,24px)] font-light leading-relaxed text-soft">Mount Kailash's flagship Caribbean botanical tincture: Foy Duran (Anamu), Vervain and Soursop leaves, hand-extracted in Saint Lucia and oak-aged for twenty-one days. Adults take a small dropper measure once or twice a day as part of a steady traditional wellness ritual, with no fillers, synthetic flavours or preservatives.</Reveal>
+        <Reveal delay={1} as="p" className="m-0 text-[clamp(20px,1.8vw,24px)] font-light leading-relaxed text-soft">Mount Kailash's flagship Caribbean botanical tincture: Foy Duran (Anamu) and Soursop leaves with a herbal blend, prepared in Saint Lucia. Adults take the dropper measure on the label daily, in water or on its own, as part of a steady traditional wellness routine. It supports the body's natural defences; it is not a medicine and does not treat or cure any disease.</Reveal>
       </section>
 
-      <HerbMarquee items={["Anamu", "Vervain", "Soursop leaf", "Oak", "Barley spirit", "21 days", "Saint Lucia"]} />
+      <HerbMarquee items={["Anamu", "Vervain", "Soursop leaf", "Oak", "21 days", "Saint Lucia"]} />
 
       {/* herbs */}
       <section id="herbs" className="wrap scroll-mt-24 py-24">
@@ -97,7 +101,7 @@ export default function TheAnswer() {
           <ol className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-5">
             {CRAFT.map(([t, d], i) => (
               <Reveal as="li" key={t} delay={(Math.min(i, 4)) as 0 | 1 | 2 | 3 | 4} className="relative flex flex-col gap-3 rounded-[24px] bg-night p-6">
-                <span className="text-[44px] font-light leading-none text-ember/80">0{i + 1}</span>
+                <span className="text-[44px] font-light leading-none text-ember">0{i + 1}</span>
                 <span className="text-[22px] font-light">{t}</span>
                 <span className="text-[16px] leading-relaxed text-ash">{d}</span>
               </Reveal>
@@ -109,8 +113,8 @@ export default function TheAnswer() {
       {/* ritual */}
       <section className="wrap grid items-center gap-14 py-24 lg:grid-cols-[1fr_1fr]">
         <Reveal className="relative">
-          <div className="glow ph overflow-hidden rounded-[400px_400px_28px_28px]"><img src={liveAssets.answerTincture} alt="The Answer tincture bottle by Mount Kailash" loading="lazy" className="aspect-[4/5] w-full object-cover" style={{ background: "#2a1d13" }} /></div>
-          <span className="absolute bottom-6 left-6 inline-flex items-center gap-2 rounded-full bg-night/85 px-4 py-2 text-[15px] text-flame backdrop-blur"><IFlame size={16} /> 21 days steeped in oak</span>
+          <div className="glow ph overflow-hidden rounded-[400px_400px_28px_28px]"><img src={liveAssets.answerTincture} alt="The Answer tincture bottle by Mount Kailash" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" style={{ background: "#2a1d13" }} /></div>
+          <span className="absolute bottom-6 left-6 inline-flex items-center gap-2 rounded-full bg-night px-4 py-2 text-[15px] text-flame"><IFlame size={16} /> 21 days steeped in oak</span>
         </Reveal>
         <div>
           <Eyebrow>The ritual</Eyebrow>
@@ -154,7 +158,7 @@ export default function TheAnswer() {
         </div>
         <div className="flex flex-col gap-3 rounded-[28px] bg-moss p-8">
           <span className="text-[30px] font-light">For clinics and stores</span>
-          <p className="m-0 text-[17px] leading-relaxed text-ash">The Answer is available at wholesale, with documentation for every batch.</p>
+          <p className="m-0 text-[17px] leading-relaxed text-ash">The Answer is available at wholesale for clinics, practitioners and stores.</p>
           <ArrowLink to="/wholesale">Wholesale enquiries</ArrowLink>
         </div>
       </section>

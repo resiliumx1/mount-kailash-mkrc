@@ -33,7 +33,7 @@ export default function OrderConfirmation() {
           <div className="w-fit rounded-2xl border border-line2 px-6 py-4"><span className="block text-[13px] uppercase tracking-[0.16em] text-stone">Order number</span><span className="font-mono text-[24px] tracking-wide">{orderNumber}</span></div>
           {orderNumber.startsWith("PREVIEW") && <PreviewRibbon>Preview order: nothing was charged or sent. On the live site this page also offers ebook downloads for digital items.</PreviewRibbon>}
           <div className="flex flex-wrap gap-3"><Btn to="/shop" v="ghost">Continue shopping</Btn><Btn to="/account">View my orders</Btn></div>
-          <p className="m-0 text-[15px] text-stone">Questions? Contact us at <a className="link-u" href={`mailto:${site.infoEmail}`}>{site.infoEmail}</a></p>
+          <p className="m-0 text-[15px] text-stone">Questions? Contact us at <a className="link-u" href={`mailto:${site.serviceEmail}`}>{site.serviceEmail}</a></p>
         </div>
         <div className="flex flex-col gap-5">
           <div className="rounded-[28px] bg-moss p-6 sm:p-8">
@@ -41,9 +41,9 @@ export default function OrderConfirmation() {
             {rows.length ? (
               <ul className="m-0 flex list-none flex-col gap-4 p-0">
                 {rows.map(({ product: p, quantity }) => (
-                  <li key={p.id} className="grid grid-cols-[64px_1fr_auto] items-center gap-4"><Plate p={p} size="thumb" /><span className="text-[17px]">{p.name} <span className="text-ash">×{quantity}</span></span><span>{format(price(p) * quantity)}</span></li>
+                  <li key={p.id} className="grid grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-3 sm:grid-cols-[64px_minmax(0,1fr)_auto] sm:gap-4"><Plate p={p} size="thumb" /><span className="text-[17px]">{p.name} <span className="text-ash">×{quantity}</span></span><span>{format(price(p) * quantity)}</span></li>
                 ))}
-                <li className="flex justify-between border-t border-line2 pt-4 text-ash"><span>Shipping</span><span>{ship ? format(ship) : "Free"}</span></li>
+                <li className="flex justify-between border-t border-line2 pt-4 text-ash"><span>Delivery{saved?.method ? ` (${saved.method === "international" ? "international" : saved.method === "local" ? "Saint Lucia" : "pickup"})` : ""}</span><span>{ship ? format(ship) : "Free"}</span></li>
                 <li className="flex items-baseline justify-between"><span className="text-[18px]">Total</span><span className="text-[30px] font-light">{format(sub + ship)}</span></li>
               </ul>
             ) : <p className="m-0 text-ash">Your order details appear in your confirmation email.</p>}

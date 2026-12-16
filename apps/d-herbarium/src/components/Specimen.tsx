@@ -2,7 +2,9 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import type { Condition, Product } from "@shared/lib/types";
 import { useStore } from "@shared/lib/store";
-import { badgeText, formLabel, formOf, latinPlants, needLine, plateFor, saleOf, splitName, stockText } from "@/lib/catalog";
+import { useReviewStats } from "@shared/lib/data";
+import { stockOf } from "@shared/lib/policy";
+import { badgeText, formLabel, formOf, latinPlants, needLine, plateFor, saleOf, splitName } from "@/lib/catalog";
 import { useUI } from "@/lib/ui-state";
 import { Icon, Img } from "./ui";
 
@@ -19,10 +21,11 @@ export function SpecimenCard({ p, no, needs, dark = false, compact = false }: { 
   const name = splitName(p.name);
   const plants = latinPlants(p);
   const form = formOf(p);
-  const stock = stockText(p);
+  const stock = stockOf(p);
+  const rev = useReviewStats()[p.id];
   const orig = sale ? format(currency === "XCD" ? Number(p.original_price_xcd ?? (p.original_price_usd ?? 0) * 2.7) : Number(p.original_price_usd)) : null;
   const inCompare = compare.includes(p.id);
-  const doAdd = () => { add(p.id, 1); toast({ title: `${name.common} is in your basket`, action: { label: "View basket", to: "/cart" } }); };
+  const doAdd = () => { add(p.id, 1); toast({ title: `${name.common} is in your cart`, action: { label: "View cart", to: "/cart" } }); };
 
   return (
     <article className={`lift relative flex flex-col gap-3.5 rounded-tag bg-card p-3.5 text-ink ${compact ? "min-h-[420px]" : "min-h-[476px]"} ${dark ? "shadow-[0_1px_0_rgba(0,0,0,.2)]" : "shadow-[0_1px_0_rgba(29,42,34,.12)]"}`} style={{ perspective: 900 }}>
@@ -32,7 +35,7 @@ export function SpecimenCard({ p, no, needs, dark = false, compact = false }: { 
             <span className="absolute left-3 top-2.5 z-[1] font-mono text-[12px]" style={{ color: tint.deep }}>No. {no}</span>
             {(sale || badgeText(p.badge)) && (
               <span className="absolute right-2.5 top-2.5 z-[1] rotate-[-4deg] rounded-tag border-[1.5px] border-seal bg-card/85 px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.05em] text-seal">
-                {sale ? `${sale.pct}% off` : badgeText(p.badge)}
+                {sale ? sale.label : badgeText(p.badge)}
               </span>
             )}
             <span className="absolute inset-0 grid place-items-center p-[9%]">
@@ -48,11 +51,16 @@ export function SpecimenCard({ p, no, needs, dark = false, compact = false }: { 
             <span className="px-3 py-2">Price<br /><b className="font-medium">{formatPrice(p)}</b>{orig && <s className="ml-1.5 text-[11px] text-ink-mute">{orig}</s>}</span>
             <span className="col-span-2 flex justify-between border-t border-ink px-3 py-1.5 text-[12px] text-ink-soft">
               <span>{formLabel(form)}{p.size_info ? ` · ${p.size_info.replace(/ Amber Glass Bottle with Dropper/i, "")}` : ""}</span>
-              {stock && <span className="text-seal">{stock}</span>}
+              {stock.tone !== "ok" && <span className="text-seal">{stock.label}</span>}
             </span>
           </div>
+          {rev && rev.count > 0 && (
+            <Link to={`/shop/${p.slug}#reviews`} className="-mt-1 font-mono text-[12px] text-ink-soft hover:text-ink">
+              <span aria-hidden className="text-ink">★</span> {rev.avg.toFixed(1)} · {rev.count} review{rev.count === 1 ? "" : "s"}
+            </Link>
+          )}
           <div className="mt-auto flex gap-2">
-            <button type="button" onClick={doAdd} disabled={p.stock_status === "out_of_stock"} className="min-h-[44px] flex-1 rounded-tag bg-canopy text-[15px] text-paper transition-colors hover:bg-moss disabled:opacity-50">Add to basket</button>
+            <button type="button" onClick={doAdd} disabled={!stock.canBuy} className="min-h-[44px] flex-1 rounded-tag bg-canopy text-[15px] text-paper transition-colors hover:bg-moss disabled:opacity-50">{stock.canBuy ? "Add to cart" : "Out of stock"}</button>
             <button type="button" onClick={() => setBack(true)} className="min-h-[44px] rounded-tag border border-ink px-3.5 text-[15px] transition-colors hover:bg-ink hover:text-paper" aria-label={`Turn over the label for ${name.common}`}>Turn over</button>
           </div>
         </div>

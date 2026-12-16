@@ -12,6 +12,7 @@ export type Product = {
   is_featured: boolean | null; is_digital: boolean | null; stock_status: string | null;
   category_id: string | null; secondary_category_id: string | null; display_order: number | null;
   expires_at: string | null;
+  track_inventory?: boolean | null; stock_quantity?: number | null; low_stock_threshold?: number | null;
   product_categories?: Category | null;
 };
 

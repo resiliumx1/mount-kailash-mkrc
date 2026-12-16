@@ -78,7 +78,7 @@ export default function Webinars() {
           <div className="wrap grid items-center gap-12 py-20 lg:grid-cols-[1.2fr_1fr]">
             <button type="button" onClick={() => setPlay({ id: featured.youtube_video_id, title: featured.t })} className="group relative block text-left" aria-label={`Play: ${featured.t}`}>
               <div className="relative bg-paper p-3 pb-12 text-ink shadow-[0_24px_50px_rgba(0,0,0,.35)] transition-transform duration-500 group-hover:-rotate-1">
-                <Img src={liveAssets.webinarFeatured} alt="Featured MKRC webinar — reproductive wellness" className="aspect-video w-full object-cover" />
+                <Img src={liveAssets.webinarFeatured} alt="A Mount Kailash teaching session under the tent" className="aspect-video w-full object-cover" />
                 <span className="absolute inset-0 m-auto grid h-20 w-20 place-items-center rounded-full bg-sulfur text-ink shadow-lg transition-transform group-hover:scale-110" style={{ top: -36 }}><Icon.play className="h-8 w-8" /></span>
                 <div className="absolute bottom-3 left-4 right-4 flex justify-between font-mono text-[12px] text-ink-soft"><span>Rec. {String(featured.no).padStart(3, "0")} · Women's health</span><span>{featured.published_at ? fmtDate(featured.published_at, { month: "short", year: "numeric" }) : "Replay"}</span></div>
               </div>

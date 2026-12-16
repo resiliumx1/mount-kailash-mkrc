@@ -5,6 +5,11 @@ import { useTitle } from "../lib/ui";
 import { Icon } from "../components/Icon";
 import { Jump } from "../components/bits";
 import { Markdown } from "../components/Markdown";
+import { delivery, returnsPolicy } from "@shared/lib/policy";
+
+/** Stable anchors for the sections other pages link to (/terms-and-conditions#shipping and #returns). */
+const anchor = (kind: string, n: number | string, title: string) =>
+  kind === "terms" && /shipping/i.test(title) ? "shipping" : kind === "terms" && /return/i.test(title) ? "returns" : `s-${n}`;
 
 const RAINBOW = ["#2F7D3A", "#0F7F93", "#6A4BA8", "#C8571B", "#B83A6F", "#3567B5", "#A87A0C", "#C0392B"].map((c) => palette(c));
 
@@ -32,7 +37,7 @@ export default function Legal({ kind }: { kind: "privacy" | "terms" }) {
               const c = RAINBOW[i % RAINBOW.length];
               return (
                 <li key={s.n}>
-                  <Jump to={`s-${s.n}`} className="flex min-h-[40px] w-full items-center gap-3 rounded-[12px] px-3 text-left text-[15px] hover:bg-cream">
+                  <Jump to={anchor(kind, s.n, s.title)} className="flex min-h-[40px] w-full items-center gap-3 rounded-[12px] px-3 text-left text-[15px] hover:bg-cream">
                     <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full font-mono text-[11px] text-white" style={{ background: c.solid }}>{s.n}</span>{s.title}
                   </Jump>
                 </li>
@@ -45,11 +50,27 @@ export default function Legal({ kind }: { kind: "privacy" | "terms" }) {
           {doc.sections.map((s, i) => {
             const c = RAINBOW[i % RAINBOW.length];
             return (
-              <section key={s.n} id={`s-${s.n}`} className="mb-10 scroll-mt-28">
+              <section key={s.n} id={anchor(kind, s.n, s.title)} className="mb-10 scroll-mt-28">
                 <h2 className="mb-4 flex items-center gap-3 text-[26px] font-normal leading-tight tracking-[-0.01em]">
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full font-mono text-[14px] text-white" style={{ background: c.solid }}>{s.n}</span>{s.title}
                 </h2>
-                <div className="border-l-[3px] pl-5" style={{ borderColor: c.base }}><Markdown src={s.md} /></div>
+                <div className="border-l-[3px] pl-5" style={{ borderColor: c.base }}>
+                  {anchor(kind, s.n, s.title) === "shipping" && (
+                    <div className="mb-5 rounded-[18px] bg-white p-5" style={{ boxShadow: "inset 0 0 0 1px #e6e0d8" }}>
+                      <p className="m-0 mb-3 font-medium">Delivery options and costs</p>
+                      <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[16px]">
+                        {delivery.options.map((o) => <li key={o.id}><b className="font-medium">{o.label}: {o.price}.</b> {o.detail}</li>)}
+                      </ul>
+                      <p className="m-0 mt-3 text-[15px] text-moss">{delivery.defaultNote}</p>
+                    </div>
+                  )}
+                  {anchor(kind, s.n, s.title) === "returns" && (
+                    <ul className="mb-5 mt-0 flex list-disc flex-col gap-1.5 rounded-[18px] bg-white p-5 pl-9 text-[16px]" style={{ boxShadow: "inset 0 0 0 1px #e6e0d8" }}>
+                      {returnsPolicy.points.map((x) => <li key={x}>{x}</li>)}
+                    </ul>
+                  )}
+                  <Markdown src={s.md} />
+                </div>
               </section>
             );
           })}

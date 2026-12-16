@@ -11,7 +11,9 @@ export const SCHOOL = {
   admissionsWhatsApp: "13059429407",
   admissionsMsg: "Hello, I'm interested in enrolling in the Herbal Physician Course Level 1. Could I speak with admissions?",
   brochure: "https://herbalphysicianschoolmountkailash.netlify.app/mount-kailash-herbal-physician-brochure.pdf",
-  quote: "Come learn to heal yourself that you can heal others.",
+  /** One line used everywhere the school states intake, class size, length or fees (review K1). */
+  facts: "Next intake, class size and fees confirmed on enquiry.",
+  length: "Part 1 online, then a full-time in-person practical in Saint Lucia; exact length confirmed on enquiry.",
 };
 export const admissionsLink = () => `https://wa.me/${SCHOOL.admissionsWhatsApp}?text=${encodeURIComponent(SCHOOL.admissionsMsg)}`;
 
@@ -90,7 +92,7 @@ export const GRAD = [
 
 export const LEADS = [
   { name: "Rt. Hon. Priest Kailash K. Leonce", role: "Grand Master Herbal Physician & Founder, HSEK", tag: "Lead instructor", initials: "PK",
-    quote: "Western medicine treats symptoms. Wellness medicine addresses terrain—the cellular environment where disease takes root. We don't fight the body; we restore its intelligence." },
+    quote: "" },
   { name: "Goddess Ronda Itopia Archer", role: "Co-founder & Academic Coordinator, HSEK", tag: "Academic coordinator", initials: "RA",
     quote: "Co-founder of the Herbal School of Esoteric Knowledge and an instrumental force behind the school's curriculum development and academic coordination." },
 ];
@@ -116,10 +118,10 @@ export const PLANS = [
 export const SCHOOL_FAQ = [
   { q: "Who issues the certification?", a: "The Level 1 Herbal Physician Certification is issued by the Herbal School of Esoteric Knowledge (HSEK) at Mount Kailash. Herbal medicine regulation varies by country, so check your own jurisdiction's requirements for herbal practice." },
   { q: "Do I need prior experience?", a: "No prior experience is required. The programme is designed for beginners, career changers, healthcare professionals expanding their toolkit, and anyone passionate about plant medicine. Part 1 begins with history, academic English and research methods before moving into the sciences." },
-  { q: "What's the time commitment?", a: "Part 1 (online) is roughly 10–15 hours a week, including a live 90-minute session every Wednesday, graded presentations on Sundays, and self-paced study. Sessions are recorded. Part 2 is a full-time, in-person practical at Mount Kailash in Saint Lucia; ask admissions for the length and dates of the next immersion." },
+  { q: "What's the time commitment?", a: "Part 1 (online) is roughly 10–15 hours a week, including a live 90-minute session every Wednesday, graded presentations on Sundays, and self-paced study. Sessions are recorded. Part 2 is a full-time, in-person practical at Mount Kailash in Saint Lucia; its length and dates are confirmed on enquiry." },
   { q: "What if I can't attend the in-person part?", a: "You can defer Part 2 to a later cohort. Contact admissions to arrange it; your Part 1 progress is kept." },
-  { q: "Are there payment plans?", a: "Yes, four: pay in full (US$7,400), 2 payments of US$4,000, 3 payments of US$2,766.67, or 4 payments of US$2,075. Plans are set up when you enrol." },
-  { q: "When does the next cohort start?", a: "Dates are given on enquiry. Admission is by application; the school reviews each one to keep the cohort balanced." },
+  { q: "What are the fees, and are there payment plans?", a: "Fees and any payment plans are confirmed by admissions on enquiry, in writing, before you pay anything. Applying is free and commits you to nothing." },
+  { q: "When does the next cohort start, and how many places are there?", a: "Next intake, class size and fees confirmed on enquiry. Admission is by application; the school reviews each one to keep the cohort balanced." },
   { q: "What about refunds?", a: "Refund and deferral terms are given in writing when you enrol. Ask admissions before you apply if you'd like to see them first." },
 ];
 

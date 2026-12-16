@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
 import { media, sm } from "@shared/lib/site";
 import { Eyebrow, Words, useTitle } from "../lib/ui";
-import { ENROL_URL } from "../lib/content";
-import { IArrow, IArrowUpRight } from "../lib/icons";
+import { IArrow } from "../lib/icons";
 
 const ROWS: [string, string, string][] = [
   ["Reads like", "A story: four base camps and a summit", "A prospectus: facts, modules and plans"],
@@ -24,7 +23,7 @@ export default function School() {
 
       <div className="mt-14 grid gap-4 md:grid-cols-2">
         <Link to="/school/herbal-physician" className="card ph group relative flex min-h-[520px] flex-col justify-end overflow-hidden rounded-[32px] no-underline">
-          <img src={sm(media.gardenTourAlt)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={sm(media.gardenTourAlt)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
           <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night via-night/60 to-night/10" />
           <span className="relative flex flex-col gap-3 p-8 sm:p-10">
             <span className="text-[15px] text-ember">Version A</span>
@@ -54,12 +53,12 @@ export default function School() {
             <tbody>{ROWS.map(([a, b, c]) => <tr key={a} className="border-b border-line"><th scope="row" className="py-5 pr-6 align-top text-[16px] font-normal text-ash">{a}</th><td className="py-5 pr-6 align-top text-[17px]">{b}</td><td className="py-5 align-top text-[17px]">{c}</td></tr>)}</tbody>
           </table>
         </div>
-        <p className="m-0 mt-6 text-[15px] text-stone">Both use the same facts. Where sources disagree (immersion length, cohort dates) both stay general and point to admissions.</p>
+        <p className="m-0 mt-6 text-[15px] text-ash">Both use the same facts. Where sources disagree (programme length, intake dates, class size) both say “confirmed on enquiry”.</p>
       </section>
 
       <div className="mt-14 flex flex-wrap items-center gap-4">
-        <a href={ENROL_URL} target="_blank" rel="noreferrer" className="btn-ember inline-flex min-h-[54px] items-center gap-2 rounded-full px-8 text-[17px] font-medium no-underline">Apply now <IArrowUpRight size={18} /></a>
-        <span className="text-[15px] text-stone">Applications are handled on the school's enrolment site.</span>
+        <Link to="/school/variant-b" className="btn-ember inline-flex min-h-[54px] items-center gap-2 rounded-full px-8 text-[17px] font-medium no-underline">Read the programme and apply <IArrow size={18} /></Link>
+        <span className="text-[15px] text-ash">Each version ends in the same application form. No payment is taken when you apply.</span>
       </div>
     </div>
   );

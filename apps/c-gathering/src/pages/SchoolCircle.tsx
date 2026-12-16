@@ -4,7 +4,9 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { liveAssets, media, sm } from "@shared/lib/site";
 import { Accordion, I, PulseDot, Reveal, SectionHead, Words } from "../components/ui";
 import { CHAPTERS, CREATE, FACULTY, GRAD, GRAD_POSTS, LEADS, MOUNTAIN, PART1, SCHOOL, SCHOOL_FAQ, SCHOOL_VIDEOS, WEEK, admissionsLink } from "../lib/school";
-import { SCHOOL_ENROL, usd, useTitle } from "../lib/util";
+import { useTitle } from "../lib/util";
+import { Jump } from "../components/ui";
+import { SchoolApply } from "../components/SchoolApply";
 
 export default function SchoolCircle() {
   useTitle("Herbal Physician Certification | Mount Kailash School");
@@ -20,6 +22,7 @@ export default function SchoolCircle() {
       <Make />
       <Graduation />
       <Join />
+      <SchoolApply />
     </div>
   );
 }
@@ -35,12 +38,12 @@ function Hero() {
       <div className="absolute inset-0 bg-gradient-to-t from-green via-green/55 to-green/20" />
       <div className="wrap relative flex min-h-[88vh] flex-col justify-end gap-6 pb-14 pt-24">
         <span className="eyebrow">Herbal Physician Certification · Level 1 · HSEK</span>
-        <h1 className="m-0 font-serif text-[clamp(64px,11vw,190px)] font-normal leading-[0.88] tracking-[-0.01em]"><Words text="A year with the circle." italicFrom={3} /></h1>
+        <h1 className="m-0 font-serif text-[clamp(64px,11vw,190px)] font-normal leading-[0.88] tracking-[-0.01em]"><Words text="Learn the medicine in a circle." italicFrom={3} /></h1>
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <p className="lede m-0 max-w-[560px]">Online with the cohort every week, then up the mountain in Saint Lucia to practise with your hands. This is the story of how the Level 1 course runs, told the way students live it.</p>
+          <p className="lede m-0 max-w-[560px]">Online with the cohort every week, then up the mountain in Saint Lucia to practise with your hands. This is how the Level 1 course runs, told the way students live it. {SCHOOL.facts}</p>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-cream/30 px-4 py-2 text-[14px]"><PulseDot /> Next cohort: dates on enquiry</span>
-            <a href={SCHOOL_ENROL} target="_blank" rel="noreferrer" className="btn btn-gold">Apply to the circle {I.ext({ size: 15 })}</a>
+            <span className="inline-flex items-center gap-2 rounded-full border border-cream/30 px-4 py-2 text-[14px]"><PulseDot off /> Next intake on enquiry</span>
+            <Jump to="apply" className="btn btn-gold">Apply to the circle {I.arrow({ size: 15 })}</Jump>
           </div>
         </div>
       </div>
@@ -50,17 +53,14 @@ function Hero() {
 
 function Prologue() {
   return (
-    <section className="bg-cream text-green">
+    <section className="on-cream bg-cream text-green">
       <div className="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-[280px_1fr]">
         <span className="eyebrow !text-green-leaf">How do you become a clinical herbal physician?</span>
         <div className="flex flex-col gap-8">
           <p className="m-0 font-serif text-[clamp(28px,2.8vw,42px)] leading-[1.18]">
             By completing a cohort-based certification led by Rt. Hon. Priest Kailash K. Leonce. Part one is online theory; part two is an <i>immersive, in-person practical</i> in Saint Lucia. It blends traditional medicine, esoteric herbs and astrology with modern science.
           </p>
-          <blockquote className="m-0 border-l-2 border-green-leaf pl-6">
-            <p className="m-0 font-serif text-[clamp(26px,2.4vw,34px)] italic leading-tight">“{SCHOOL.quote}”</p>
-            <footer className="mt-2 text-[15px] text-ink-mute">Rt. Hon. Priest Kailash K. Leonce</footer>
-          </blockquote>
+          <p className="m-0 max-w-2xl text-[17px] leading-relaxed text-ink-soft">{SCHOOL.length}</p>
         </div>
       </div>
     </section>
@@ -119,7 +119,7 @@ function Chapters() {
                         <div key={m} className="rounded-2xl bg-green p-5">
                           <p className="m-0 text-[13px] uppercase tracking-[0.16em] text-gold">Module {m + 1}</p>
                           <p className="m-0 mt-1 font-serif text-[22px] leading-tight">{PART1[m].t}</p>
-                          <ul className="m-0 mt-3 list-none space-y-1 p-0 text-[14px] text-mist">{PART1[m].l.map(([t, k]) => <li key={t} className="flex justify-between gap-3"><span>{t}</span><span className="opacity-60">{k}</span></li>)}</ul>
+                          <ul className="m-0 mt-3 list-none space-y-1 p-0 text-[14px] text-mist">{PART1[m].l.map(([t, k]) => <li key={t} className="flex justify-between gap-3"><span>{t}</span><span className="text-mist-dim">{k}</span></li>)}</ul>
                         </div>
                       ))}
                     </div>
@@ -144,12 +144,12 @@ function Mountain() {
           <span className="eyebrow">Part two · the mountain</span>
           <Reveal><h2 className="h-sec mt-4">Then the circle <i className="text-gold">comes to Saint Lucia.</i></h2></Reveal>
         </div>
-        <p className="lede m-0 max-w-lg">A full-time practical at Mount Kailash in Marc. Accommodation is included. You take vitals, examine clients, make remedies by hand and walk the forest with Priest Kailash.</p>
+        <p className="lede m-0 max-w-lg">A full-time practical at Mount Kailash in Saint Lucia; its length and dates are confirmed on enquiry. You take vitals, examine clients, make remedies by hand and walk the forest with Priest Kailash.</p>
       </div>
       <div className="wrap mt-12"><div className="strip" tabIndex={0} aria-label="Moments from the in-person practical">
         {MOUNTAIN.map((m, i) => (
           <figure key={m.t} className="m-0">
-            <img src={sm(shots[i % shots.length])} alt="" loading="lazy" className="aspect-[3/4] w-full rounded-photo bg-green-soft object-cover" />
+            <img decoding="async" src={sm(shots[i % shots.length])} alt="" loading="lazy" className="aspect-[3/4] w-full rounded-photo bg-green-soft object-cover" />
             <figcaption className="mt-4 flex flex-col gap-1">
               <span className="text-[14px] text-gold">{String(i + 1).padStart(2, "0")} · on the mountain</span>
               <span className="font-serif text-[28px] leading-[1.05]">{m.t}</span>
@@ -165,7 +165,7 @@ function Mountain() {
 function People() {
   const photos = [liveAssets.priestKailashHost, liveAssets.goddessItopia];
   return (
-    <section className="bg-cream text-green">
+    <section className="on-cream bg-cream text-green">
       <div className="wrap py-20 sm:py-28">
         <span className="eyebrow !text-green-leaf">The people around the fire</span>
         <Reveal><h2 className="h-sec mt-4 mb-12">Who holds <i>the circle.</i></h2></Reveal>
@@ -173,12 +173,12 @@ function People() {
           {LEADS.map((l, i) => (
             <Reveal key={l.name} delay={i * 0.1}>
               <figure className="m-0">
-                <img src={photos[i]} alt={l.name} loading="lazy" className="aspect-[4/5] w-full rounded-photo bg-mist object-cover" style={{ objectPosition: "50% 25%" }} />
+                <img decoding="async" src={photos[i]} alt={l.name} loading="lazy" className="aspect-[4/5] w-full rounded-photo bg-mist object-cover" style={{ objectPosition: "50% 25%" }} />
                 <figcaption className="mt-5 flex flex-col gap-2">
                   <span className="text-[14px] uppercase tracking-[0.16em] text-green-leaf">{l.tag}</span>
                   <span className="font-serif text-[34px] leading-[1.05]">{l.name}</span>
                   <span className="text-[16px] text-ink-mute">{l.role}</span>
-                  <span className="mt-2 font-serif text-[22px] italic leading-snug">{i === 0 ? `“${l.quote}”` : l.quote}</span>
+                  {l.quote && <span className="mt-2 text-[17px] leading-relaxed text-ink-soft">{l.quote}</span>}
                 </figcaption>
               </figure>
             </Reveal>
@@ -240,7 +240,7 @@ function Voices() {
 function VideoTile({ v, big, onPlay }: { v: { id: string; t: string }; big?: boolean; onPlay: (id: string) => void }) {
   return (
     <button type="button" onClick={() => onPlay(v.id)} className="group relative block w-full overflow-hidden rounded-photo text-left">
-      <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" className="aspect-video w-full bg-green-soft object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+      <img decoding="async" src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" className="aspect-video w-full bg-green-soft object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
       <span className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
       <span className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
         <span className={`font-serif leading-tight text-cream ${big ? "text-[clamp(24px,2.6vw,38px)]" : "text-[22px]"}`}>{v.t}</span>
@@ -276,7 +276,7 @@ function Graduation() {
       <div className="wrap grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
         <Reveal>
           <figure className="m-0">
-            <img src={liveAssets.schoolFacultyCeremony} alt="Faculty at a Mount Kailash school ceremony" loading="lazy" className="aspect-[5/4] w-full rounded-photo bg-green-soft object-cover" />
+            <img decoding="async" src={liveAssets.schoolFacultyCeremony} alt="Faculty at a Mount Kailash school ceremony" loading="lazy" className="aspect-[5/4] w-full rounded-photo bg-green-soft object-cover" />
             <figcaption className="mt-3 text-[14px] text-mist">Ceremony at the end of the practical.</figcaption>
           </figure>
         </Reveal>
@@ -295,23 +295,22 @@ function Graduation() {
 
 function Join() {
   return (
-    <section className="bg-gold text-green">
+    <section className="on-cream bg-gold text-green">
       <div className="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-[1.2fr_1fr]">
         <div className="flex flex-col gap-6">
           <span className="eyebrow !text-green">Applications</span>
           <h2 className="m-0 font-serif text-[clamp(52px,7vw,120px)] font-normal leading-[0.9]">Take your seat <i>in the circle.</i></h2>
-          <p className="m-0 max-w-lg text-[18px]">Admission is by application. The school reviews each one to keep the cohort balanced. Next cohort: dates on enquiry.</p>
+          <p className="m-0 max-w-lg text-[18px]">Admission is by application. The school reviews each one to keep the cohort balanced. {SCHOOL.facts}</p>
           <div className="flex flex-wrap gap-3">
-            <a href={SCHOOL_ENROL} target="_blank" rel="noreferrer" className="btn btn-green">Apply now {I.ext({ size: 15 })}</a>
+            <Jump to="apply" className="btn btn-green">Apply now {I.arrow({ size: 15 })}</Jump>
             <a href={admissionsLink()} target="_blank" rel="noreferrer" className="btn btn-ghost-dark">{I.whatsapp({ size: 16 })} Speak to admissions</a>
           </div>
         </div>
         <div className="rounded-[28px] bg-cream p-8">
-          <p className="m-0 text-[14px] uppercase tracking-[0.16em] text-green-leaf">Tuition</p>
-          <p className="m-0 mt-2 font-serif text-[56px] leading-none">{usd(7400)}</p>
-          <p className="m-0 mt-2 text-[15px] text-ink-mute">Paid in full, saving {usd(900)} on the {usd(SCHOOL.listPrice)} programme ({usd(SCHOOL.part1)} online + {usd(SCHOOL.part2)} in person, accommodation included).</p>
-          <p className="m-0 mt-4 text-[15px]">Or in 2, 3 or 4 payments, from {usd(2075)}.</p>
-          <Link to="/school/variant-b" className="link-u mt-6 inline-block text-[15px]">Read the full prospectus and plans</Link>
+          <p className="m-0 text-[14px] uppercase tracking-[0.16em] text-green-leaf">Intake, class size and fees</p>
+          <p className="m-0 mt-2 font-serif text-[40px] leading-[1.05]">Confirmed on enquiry.</p>
+          <p className="m-0 mt-3 text-[15px] text-ink-soft">Admissions sends dates, class size and fees in writing after you apply. Nothing is paid before you accept a place.</p>
+          <Link to="/school/variant-b" className="link-u mt-6 inline-block text-[15px]">Read the full prospectus</Link>
           <div className="mt-6"><Accordion tone="light" items={SCHOOL_FAQ.slice(1, 4)} /></div>
         </div>
       </div>

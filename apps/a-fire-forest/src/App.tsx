@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header";
-import { ChatEntry, CompareBar, CookieBanner, Footer } from "./components/Chrome";
+import { ChatEntry, CompareBar, Footer } from "./components/Chrome";
 import { CompareProvider, useCompare } from "./lib/compare";
 import { ToastProvider } from "./lib/toast";
 import Home from "./pages/Home";
@@ -36,24 +36,25 @@ const Pay = lazy(() => import("./pages/Pay"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 /** Pages whose first section is a full-bleed photo that runs under the header. */
-const HERO = [/^\/$/, /^\/retreats$/, /^\/story$/, /^\/school\/herbal-physician$/, /^\/wholesale$/, /^\/webinars$/, /^\/the-answer$/, /^\/gate$/];
+const HERO = [/^\/$/, /^\/retreats$/, /^\/story$/, /^\/school\/herbal-physician$/, /^\/wholesale$/, /^\/webinars$/, /^\/the-answer$/];
 /** Pages that stand alone, without the site footer. */
-const BARE = [/^\/gate$/, /^\/goddess$/];
+const BARE = [/^\/goddess$/];
 
 function Loading() {
   return <div className="grid min-h-[70vh] place-items-center" aria-busy="true"><span className="h-10 w-10 rounded-full border-2 border-line2 border-t-ember spin" /><span className="sr-only">Loading</span></div>;
 }
 
 function Shell() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const { ids, dismissed } = useCompare();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  // Scroll to top on a new page, unless the link points at a section (e.g. /terms-and-conditions#shipping).
+  useEffect(() => { if (!hash) window.scrollTo(0, 0); }, [pathname, hash]);
   const hero = HERO.some((r) => r.test(pathname));
   const bare = BARE.some((r) => r.test(pathname));
   const trayUp = ids.length > 0 && !dismissed && pathname !== "/compare";
   return (
     <>
-      {pathname !== "/gate" && <Header overHero={hero} />}
+      <Header overHero={hero} />
       <main id="main" className={hero || bare ? "" : "pt-[76px] lg:pt-[96px]"}>
         <Suspense fallback={<Loading />}>
           <Routes>
@@ -94,8 +95,8 @@ function Shell() {
       </main>
       {!bare && <Footer />}
       <CompareBar />
+      {/* One floating element only (review S8): no cookie banner, since previews set no tracking cookies. */}
       <ChatEntry raised={trayUp} />
-      <CookieBanner />
     </>
   );
 }

@@ -2,11 +2,12 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useConsultationServices } from "@shared/lib/data";
 import { useStore } from "@shared/lib/store";
-import { liveAssets, media } from "@shared/lib/site";
+import { liveAssets, media, site, sm } from "@shared/lib/site";
+import { consultFormats, consultTerms } from "@shared/lib/policy";
 import type { ConsultationService } from "@shared/lib/types";
 import schedule from "@shared/data/consultation_availability.json";
 import { Field, PreviewSent, Reveal } from "../components/bits";
-import { Jump } from "../components/bits";
+import { Jump, scrollBehavior } from "../components/bits";
 import { CardForm } from "../components/CardForm";
 import { Faq, PageHero } from "../components/Page";
 import { Icon } from "../components/Icon";
@@ -21,10 +22,10 @@ const svcPal = (s: ConsultationService) => palette(SERVICE_COLOUR[s.icon ?? ""] 
 const FAQ = [
   { q: "How long is a private consultation with Priest Kailash?", a: "Sessions run 30 to 45 minutes, one to one with Rt. Hon. Priest Kailash. The full 45 minutes is reserved for you, and a session that finishes early simply ends early." },
   { q: "How much does a consultation cost?", a: "A single private consultation is USD 300, which is 810 XCD at our standard rate. The five session package is USD 1,200, and a follow-on session inside an existing package takes no further payment. Payment is taken at the time of booking, which is what reserves the time in the calendar." },
-  { q: "Can I meet online instead of travelling to Saint Lucia?", a: "Yes. Online bookings receive a private video link by email once the booking is confirmed." },
+  { q: "Can I meet in person instead of online?", a: "Every consultation booked on this page is a private video call. Face-to-face consultations happen during a retreat stay, or by arrangement: message the team on WhatsApp to set a date for a one-off in-person visit in Saint Lucia." },
   { q: "When are consultations held?", a: "Open times are published on this page as Priest Kailash releases them. Only times he has open appear in the calendar, so whatever you can select is genuinely available." },
   { q: "Can I reschedule or cancel?", a: "Yes. Every confirmation email contains a private link where you can move your session to another open time or cancel it, subject to the notice period stated on that page." },
-  { q: "Is this medical treatment?", a: "No. A consultation is traditional herbal guidance rooted in decades of practice with Saint Lucia's mineral rich soil and its botanicals. It is not a substitute for diagnosis or treatment by a licensed medical practitioner." },
+  { q: "Is this medical treatment?", a: "No. A consultation is traditional herbal guidance rooted in Saint Lucia's botanicals. It is not a substitute for diagnosis or treatment by a licensed medical practitioner." },
   { q: "What do I need to have ready?", a: "For an online session, a stable internet connection and somewhere quiet to sit. The booking form has space for anything you would like him to know beforehand." },
 ];
 
@@ -62,7 +63,7 @@ export default function Consultations() {
   return (
     <>
       <PageHero c={C} kicker="Private practice · Saint Lucia" title="A session with Rt. Hon. Priest Kailash"
-        lede="One-to-one sessions, held online. Choose a single consultation, a five session package, a follow-on session from an existing package, or a business consultation. Only open times appear below."
+        lede="One-to-one sessions by video, booked here. In-person visits in Saint Lucia are arranged with the team. Choose a single consultation, a five session package, a follow-on session from an existing package, or a business consultation."
         imgNode={
           <div className="relative mx-auto aspect-square w-full max-w-[520px]">
             <div className="absolute inset-[6%] overflow-hidden rounded-full" style={{ background: C.base + "33" }}>
@@ -71,30 +72,68 @@ export default function Consultations() {
             {services.slice(0, 4).map((s, i) => {
               const p = svcPal(s);
               const pos = ["left-0 top-[8%]", "right-0 top-[18%]", "left-[4%] bottom-[10%]", "right-[2%] bottom-[2%]"][i];
-              return <span key={s.id} className={`bob absolute ${pos} rounded-full px-4 py-2 text-[14px] font-medium text-white shadow-lg`} style={{ background: p.solid, animationDelay: `${i * 0.7}s` }}>{s.icon === "package" ? "5 sessions" : s.icon === "continuing" ? "Follow-on" : s.icon === "business" ? "Business" : "Single session"}</span>;
+              return <span key={s.id} className={`absolute ${pos} rounded-full px-4 py-2 text-[14px] font-medium text-white shadow-lg`} style={{ background: p.solid, animationDelay: `${i * 0.7}s` }}>{s.icon === "package" ? "5 sessions" : s.icon === "continuing" ? "Follow-on" : s.icon === "business" ? "Business" : "Single session"}</span>;
             })}
           </div>
         }>
-        <Jump to="book" className="btn-deep">Choose a session</Jump>
+        <Jump to="book" className="btn-deep">Book an online consultation</Jump>
+        <a href={site.whatsappLink("Hello, I'd like to arrange an in-person consultation with Priest Kailash in Saint Lucia.")} target="_blank" rel="noreferrer" className="btn-line">Ask about an in-person visit</a>
         <span className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[15px] text-moss">
           <span className="inline-flex items-center gap-1.5"><Icon name="clock" size={17} />{first?.duration_display_label ?? "30–45 minutes"}, one to one</span>
           {first && <span className="inline-flex items-center gap-1.5"><Icon name="leaf" size={17} />From {priceOf(first)}</span>}
-          <span className="inline-flex items-center gap-1.5"><Icon name="globe" size={17} />Online video room</span>
+          <span className="inline-flex items-center gap-1.5"><Icon name="globe" size={17} />Online by video, or in person by arrangement</span>
         </span>
       </PageHero>
 
-      <section className="wrap py-16">
-        <Reveal className="grid gap-6 lg:grid-cols-[1fr_2fr]">
-          <p className="eyebrow m-0 pt-3" style={{ color: C.ink }}>How do I book?</p>
-          <p className="m-0 text-[clamp(22px,2.4vw,32px)] leading-[1.3] tracking-[-0.01em]">Choose one of the four consultations, pick an open time, and pay the fee, which starts at USD 300. The time is reserved for you immediately and a confirmation with a calendar invitation and a private video link arrives by email.</p>
+      <section className="wrap py-16" aria-labelledby="formats-h">
+        <Reveal className="mb-8 flex flex-col gap-3">
+          <span className="eyebrow" style={{ color: C.ink }}>Two ways to meet</span>
+          <h2 id="formats-h" className="h-lg m-0">Online or in person: how each is booked</h2>
         </Reveal>
+        <div className="grid gap-4 md:grid-cols-2">
+          {consultFormats.map((fm, i) => {
+            const p = palette(i === 0 ? "#6A4BA8" : "#0F7F93");
+            return (
+              <Reveal key={fm.id} delay={i * 0.06}>
+                <div className="flex h-full flex-col gap-4 rounded-[28px] p-7 sm:p-8" style={{ background: p.tint }}>
+                  <span className="grid h-11 w-11 place-items-center rounded-full text-white" style={{ background: p.solid }}><Icon name={fm.id === "online" ? "globe" : "pin"} size={20} /></span>
+                  <h3 className="m-0 text-[28px] font-normal leading-tight">{fm.title}</h3>
+                  <p className="m-0 text-[17px] leading-relaxed text-moss">{fm.body}</p>
+                  <div className="mt-auto pt-2">
+                    {fm.id === "online"
+                      ? <Jump to="book" className="btn text-white" style={{ background: p.solid }}>{fm.cta}<Icon name="arrow" size={18} /></Jump>
+                      : <a href={site.whatsappLink("Hello, I'd like to arrange an in-person consultation with Priest Kailash in Saint Lucia.")} target="_blank" rel="noreferrer" className="btn text-white" style={{ background: p.solid }}>{fm.cta}<Icon name="external" size={16} /></a>}
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
       </section>
 
       <Wizard services={services} priceOf={priceOf} />
 
+      <section className="wrap grid gap-8 pt-20 lg:grid-cols-[1fr_1.4fr]" aria-labelledby="returning-h">
+        <Reveal className="flex flex-col gap-4">
+          <span className="eyebrow" style={{ color: C.ink }}>Returning clients and packages</span>
+          <h2 id="returning-h" className="h-lg m-0">Changes, follow-ups and packages</h2>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Link to="/login" className="btn-line">Sign in</Link>
+            <Link to="/consultations/manage/sample" className="btn-ghost px-0">See a sample booking page<Icon name="arrow" size={16} /></Link>
+          </div>
+        </Reveal>
+        <ul className="m-0 flex list-none flex-col gap-3 p-0">
+          {consultTerms.map((t, i) => (
+            <li key={t} className="flex gap-4 rounded-[20px] bg-white p-5 text-[17px] leading-relaxed" style={{ boxShadow: "inset 0 0 0 1px #e6e0d8" }}>
+              <span className="grid h-8 w-8 flex-none place-items-center rounded-full font-mono text-[13px] text-white" style={{ background: C.solid }}>{i + 1}</span>{t}
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="wrap grid gap-4 py-20 md:grid-cols-3">
         {[
-          { c: palette("#6A4BA8"), t: "Online", b: "A private video link is emailed once your booking is confirmed. You will need a stable internet connection and somewhere quiet to sit.", i: "globe" },
+          { c: palette("#6A4BA8"), t: "Your video link", b: "A private video link is emailed once your booking is confirmed. You will need a stable internet connection and somewhere quiet to sit.", i: "globe" },
           { c: palette("#0F7F93"), t: "Your practitioner", b: "Rt. Hon. Priest Kailash is a herbal physician and the founder of Mount Kailash Rejuvenation Centre in Saint Lucia, guiding people through fortification and rejuvenation rooted in traditional practice.", i: "leaf" },
           { c: palette("#B83A6F"), t: "Times and changes", b: "All times are shown in your own timezone and confirmed in Saint Lucia time as well. Your confirmation carries a private link to move or cancel the session.", i: "calendar" },
         ].map((x, i) => (
@@ -109,7 +148,7 @@ export default function Consultations() {
       </section>
 
       <section className="grid bg-deep text-cream md:grid-cols-2">
-        <img src={media.healerRootCalabash} alt="Preparing root medicine in a calabash" loading="lazy" className="h-[340px] w-full object-cover md:h-full md:min-h-[480px]" />
+        <img src={sm(media.healerRootCalabash)} alt="Preparing root medicine in a calabash" loading="lazy" decoding="async" className="h-[340px] w-full object-cover md:h-full md:min-h-[480px]" />
         <Reveal className="flex flex-col justify-center gap-5 px-6 py-14 sm:p-14">
           <span className="eyebrow text-[#cbbbe9]">Before you book</span>
           <p className="m-0 text-[clamp(24px,2.6vw,34px)] leading-[1.25]">Consultations are traditional herbal guidance and are not a substitute for diagnosis or treatment by a licensed medical practitioner.</p>
@@ -143,7 +182,7 @@ function Wizard({ services, priceOf }: { services: ConsultationService[]; priceO
   if (!paid && !/^\S+@\S+\.\S+$/.test(f.pkg)) errs.pkg = "Enter the email used on your package purchase.";
   if (!f.ok) errs.ok = "Please confirm you understand.";
   const err = (k: string) => (touched ? errs[k] : undefined);
-  const go = (n: number) => { setStep(n); document.getElementById("book")?.scrollIntoView({ behavior: "smooth" }); };
+  const go = (n: number) => { setStep(n); document.getElementById("book")?.scrollIntoView({ behavior: scrollBehavior() }); };
   const doneIdx = labels.length - 1;
 
   return (
@@ -176,7 +215,7 @@ function Wizard({ services, priceOf }: { services: ConsultationService[]; priceO
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <button type="button" disabled={!svc} onClick={() => go(1)} className="btn text-white" style={{ background: P.solid }}>Choose a time<Icon name="arrow" size={18} /></button>
-              <span className="text-[14px] text-muted">All sessions are held online. You’ll receive joining details by email once your booking is confirmed.</span>
+              <span className="text-[14px] text-muted">Sessions booked here are held online by video. For an in-person visit, use “Ask about an in-person visit” above.</span>
             </div>
           </div>
         )}
@@ -192,9 +231,9 @@ function Wizard({ services, priceOf }: { services: ConsultationService[]; priceO
                   return (
                     <button key={d} type="button" onClick={() => { setDay(d); setSlot(null); }} aria-pressed={on}
                       className="flex min-w-[96px] flex-none flex-col items-center gap-0.5 rounded-[20px] bg-white px-3 py-4 transition-colors" style={on ? { background: P.solid, color: "#fff" } : undefined}>
-                      <span className="text-[13px] uppercase tracking-[0.1em] opacity-70">{dt.toLocaleDateString("en-GB", { weekday: "short" })}</span>
+                      <span className="text-[13px] uppercase tracking-[0.1em]">{dt.toLocaleDateString("en-GB", { weekday: "short" })}</span>
                       <span className="text-[28px] leading-none">{dt.getDate()}</span>
-                      <span className="text-[13px] opacity-70">{dt.toLocaleDateString("en-GB", { month: "short" })}</span>
+                      <span className="text-[13px]">{dt.toLocaleDateString("en-GB", { month: "short" })}</span>
                     </button>
                   );
                 })}

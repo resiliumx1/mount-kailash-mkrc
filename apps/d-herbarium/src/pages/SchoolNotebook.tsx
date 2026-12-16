@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { liveAssets, media, sm } from "@shared/lib/site";
 import { useTitle } from "@/lib/hooks";
-import { ABILITIES, BROCHURE, CAMPS, COHORT, CREATES, ENROL, FACULTY, FAQS, PACKING, PART2, REQUIREMENTS, admissions, mod } from "@/lib/school";
+import { ABILITIES, CAMPS, COHORT, CREATES, FACULTY, FAQS, PACKING, PART2, PLANS, REQUIREMENTS, admissions, mod, money } from "@/lib/school";
+import { SchoolApply } from "@/components/SchoolApply";
 import { Botanical, Ridge } from "@/components/Botanical";
-import { Accordion, Icon, Img, Reveal, Seal, Stamp } from "@/components/ui";
+import { Accordion, Icon, Img, Jump, Reveal, Seal, Stamp } from "@/components/ui";
 
 function useActiveCamp(n: number) {
   const refs = useRef<(HTMLElement | null)[]>([]);
@@ -29,12 +30,12 @@ export default function SchoolNotebook() {
           <p className="tag-mono text-sulfur">Field notebook · Level 1 Herbal Physician Certification · HSEK</p>
           <h1 className="h-display mt-6 max-w-[1100px] text-[clamp(56px,8.6vw,136px)]">Become a herbal <em className="text-sulfur">physician.</em></h1>
           <p className="mt-6 max-w-[620px] font-display text-[clamp(22px,2.2vw,30px)] italic leading-[1.3] text-paper/85">“Come learn to heal yourself that you can heal others.”</p>
-          <p className="mt-2 font-mono text-[13px] text-paper/60">— Rt Hon Priest Kailash K Leonce</p>
+          <p className="mt-2 font-mono text-[13px] text-paper/85">— Rt Hon Priest Kailash K Leonce</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href={ENROL} target="_blank" rel="noreferrer" className="btn-sulfur">Apply to the school <Icon.external className="h-4 w-4" /></a>
+            <Jump to="apply" className="btn-sulfur">Apply to the school <Icon.arrow className="h-4 w-4" /></Jump>
             <a href={admissions} target="_blank" rel="noreferrer" className="btn-line-light"><Icon.whatsapp className="h-5 w-5" /> Speak to admissions</a>
           </div>
-          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[13px] text-paper/70">
+          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[13px] text-paper/90">
             <li>Admittance by application only</li><li>Part 1 · online</li><li>Part 2 · 10 days in Saint Lucia</li><li>{COHORT}</li>
           </ul>
         </div>
@@ -100,7 +101,7 @@ export default function SchoolNotebook() {
                     <div className={`relative px-7 py-9 sm:px-10 ${summit ? "" : "ruled bg-card"}`}>
                       <div className="flex items-center justify-between font-mono text-[12px]">
                         <span className={summit ? "text-sulfur" : "text-moss"}>Camp {c.key} · {summit ? "Part 2 · in person" : "Part 1 · online"}</span>
-                        <span className={summit ? "text-paper/60" : "text-ink-mute"}>{String(i + 1).padStart(2, "0")} / 05</span>
+                        <span className={summit ? "text-paper/85" : "text-ink-mute"}>{String(i + 1).padStart(2, "0")} / 05</span>
                       </div>
                       <h3 className="h-display mt-4 text-[clamp(34px,3.6vw,54px)]">{c.name}</h3>
                       <p className={`mt-3 font-display text-[21px] italic ${summit ? "text-paper/80" : "text-ink-soft"}`}>“{c.line}”</p>
@@ -109,7 +110,7 @@ export default function SchoolNotebook() {
                           <li key={m.n} className={`flex items-baseline gap-4 border-b py-3 ${summit ? "border-paper/20" : "border-ink/15"}`}>
                             <span className={`w-14 shrink-0 font-mono text-[12px] ${summit ? "text-sulfur" : "text-moss"}`}>{summit ? "P2" : "M"}.{String(m.n).padStart(2, "0")}</span>
                             <span className="flex-1 text-[17px]">{m.title}</span>
-                            <span className={`font-mono text-[11px] ${summit ? "text-paper/60" : "text-ink-mute"}`}>{m.lessons.length} items</span>
+                            <span className={`font-mono text-[11px] ${summit ? "text-paper/85" : "text-ink-mute"}`}>{m.lessons.length} items</span>
                           </li>
                         ))}
                       </ol>
@@ -132,7 +133,7 @@ export default function SchoolNotebook() {
                       {[["Attend to clients", "Take and record vitals, examine patients, work through clinical case studies."], ["Make the medicine", "Daily hands-on sessions creating herbal products: poultices, yoni steams, herbal baths, tinctures, labelling."], ["Walk the land", "Wild herb identification on the island's mountains and forests, and a wellness-medicine walk with Priest Kailash."]].map(([t, d]) => (
                         <div key={t}><p className="font-display text-[24px]">{t}</p><p className="mt-2 text-[16px] leading-[1.6] text-paper/75">{d}</p></div>
                       ))}
-                      <p className="font-mono text-[12px] text-paper/60 md:col-span-3">Accommodation and meals are included in Part 2. Part 2 dates are offered more than once a year; if you cannot make one, you may defer to the next at no extra cost.</p>
+                      <p className="font-mono text-[12px] text-paper/85 md:col-span-3">Accommodation and meals are included in Part 2. Part 2 dates are offered more than once a year; if you cannot make one, you may defer to the next at no extra cost.</p>
                     </div>
                   )}
                 </article>
@@ -182,7 +183,7 @@ export default function SchoolNotebook() {
                 <div>
                   <h3 className="font-display text-[30px] leading-[1.05]">{f.name}</h3>
                   <p className="mt-2 font-mono text-[12px] text-moss">{f.title}</p>
-                  <p className={`mt-4 text-[17px] leading-[1.6] text-ink-soft ${i === 0 ? "font-display text-[20px] italic" : ""}`}>{i === 0 ? `“${f.quote}”` : f.quote}</p>
+                  <p className="mt-4 text-[17px] leading-[1.6] text-ink-soft">{f.quote}</p>
                 </div>
               </Reveal>
             ))}
@@ -204,7 +205,7 @@ export default function SchoolNotebook() {
             ))}
           </ol>
         </div>
-        <div className="relative mx-auto grid aspect-square w-full max-w-[420px] place-items-center rounded-full border border-dashed border-ink/30">
+        <div className="relative mx-auto grid aspect-square w-full max-w-[420px] place-items-center">
           <Seal text="LEVEL 1 · HERBAL PHYSICIAN · CERTIFIED · HSEK · " center="L1" size={260} />
         </div>
       </section>
@@ -214,11 +215,11 @@ export default function SchoolNotebook() {
         <div className="wrap grid gap-12 py-24 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <p className="eyebrow text-sulfur">The cost of the climb</p>
-            <p className="mt-4 font-display text-[clamp(60px,7vw,104px)] leading-none">$7,400</p>
-            <p className="mt-2 font-mono text-[13px] text-paper/70">paid in full · list price $8,300 · save $900</p>
-            <p className="mt-6 max-w-[440px] text-[17px] leading-[1.6] text-paper/80">Or spread it across 2, 3 or 4 interest-free payments from $2,075. No credit check. Part 2 includes accommodation and meals.</p>
+            <p className="mt-4 font-display text-[clamp(60px,7vw,104px)] leading-none">{money(PLANS[0].total)}</p>
+            <p className="mt-2 font-mono text-[13px] text-paper/90">paid in full · or {PLANS.length - 1} instalment plans from {money(PLANS[PLANS.length - 1].per)}</p>
+            <p className="mt-6 max-w-[440px] text-[17px] leading-[1.6] text-paper/90">As currently listed; {COHORT.toLowerCase()}. Part 2 includes accommodation and meals. You apply first and pay only once accepted.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={ENROL} target="_blank" rel="noreferrer" className="btn-sulfur">Apply now <Icon.external className="h-4 w-4" /></a>
+              <Jump to="apply" className="btn-sulfur">Apply first <Icon.arrow className="h-4 w-4" /></Jump>
               <Link to="/school/variant-b#tuition" className="btn-line-light">See every plan</Link>
             </div>
           </div>
@@ -231,13 +232,8 @@ export default function SchoolNotebook() {
         <div className="wrap grid items-center gap-10 py-24 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <h2 className="h-display text-[clamp(44px,6vw,96px)]">The world needs healers.</h2>
-            <p className="mt-5 max-w-[600px] font-display text-[24px] italic leading-[1.35] text-ink-soft">“All disease is dis-ease. When the body is at ease, health flows naturally through the power of plants.”</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <a href={ENROL} target="_blank" rel="noreferrer" className="btn-ink">Begin your application <Icon.external className="h-4 w-4" /></a>
-              <a href={BROCHURE} target="_blank" rel="noreferrer" className="btn-line">Brochure <span className="font-mono text-[11px]">PDF</span></a>
-              <a href={admissions} target="_blank" rel="noreferrer" className="btn-line"><Icon.whatsapp className="h-5 w-5" /> Admissions</a>
-            </div>
-            <p className="mt-6 font-mono text-[12px] text-ink-mute">Applications and payment are handled on the school's enrolment site. {COHORT}.</p>
+            <p className="mt-5 max-w-[600px] text-[19px] leading-[1.55] text-ink-soft">Admission is by application. Tell admissions who you are and why you want to study; they reply with the next intake. {COHORT}.</p>
+            <div id="apply" className="mt-9 scroll-mt-[90px]"><SchoolApply /></div>
           </div>
           <div className="relative">
             <Img src={sm(media.healerRootCalabash)} alt="A healer holding roots in a calabash" className="tilt-img aspect-[4/5] w-full object-cover shadow-[0_24px_50px_rgba(29,42,34,.2)]" />

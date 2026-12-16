@@ -2,25 +2,26 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { liveAssets, media, site, sm } from "@shared/lib/site";
-import { useProduct } from "@shared/lib/data";
+import { useProduct, useReviewStats } from "@shared/lib/data";
+import { delivery, discount } from "@shared/lib/policy";
 import { useStore } from "@shared/lib/store";
-import { Accordion, Caption, FDA, I, Jump, Marquee, ProductPlate, Reveal, Words, cx } from "../components/ui";
+import { Accordion, Caption, FDA, I, Jump, ProductPlate, Reveal, Stars, Words, cx } from "../components/ui";
 import { ExploreAlso } from "../components/Explore";
 import { useTitle } from "../lib/util";
 
 const FAQ = [
-  { q: "What is The Answer tincture from Mount Kailash Rejuvenation Centre?", a: "The Answer is the flagship botanical tincture of Mount Kailash Rejuvenation Centre in Saint Lucia, formulated by Rt. Hon. Priest Kailash K. Leonce. It is a wildcrafted extraction steeped for 21 days in oak barrels and used as a daily cellular support and cleansing tonic." },
+  { q: "What is The Answer tincture from Mount Kailash Rejuvenation Centre?", a: "The Answer is the flagship botanical tincture of Mount Kailash Rejuvenation Centre in Saint Lucia, formulated by Rt. Hon. Priest Kailash K. Leonce. It is a wildcrafted extraction steeped for 21 days in oak barrels and taken as a daily tonic for immune support, in the St. Lucian wellness tradition." },
   { q: "What are the ingredients in The Answer?", a: "The formulation is built on Foy Duran (Anamu), Vervain and Soursop leaves, all wildcrafted in Saint Lucia. Nothing synthetic is added — the liquid is plant material, extraction medium and time." },
   { q: "How do I take The Answer, and how much?", a: "The standard adult serving is one capful or the dropper measure stated on the bottle, taken once or twice daily in a little water, away from heavy food. Begin at half the serving for the first three days so the body can adjust." },
-  { q: "How long does one bottle last and when will I notice a difference?", a: "At one serving per day a bottle typically lasts about four weeks. Most people report changes in digestion, energy and sleep within the first two to three weeks of consistent use." },
+  { q: "How long does one bottle last?", a: "At one serving per day a bottle typically lasts about four weeks. Everyone is different, and The Answer is a traditional wellness tonic, not a treatment for any disease." },
   { q: "Is The Answer safe to take with other supplements or medication?", a: "The Answer is a food-grade botanical preparation and is commonly taken alongside other herbs. If you are pregnant, nursing, or on prescription medication, review it with your physician first or book a consultation with the Mount Kailash Rejuvenation Centre team." },
-  { q: "Do you ship The Answer to the United States and internationally?", a: "Yes. Orders ship from Saint Lucia and from a Miami fulfilment point, with most United States deliveries arriving in about three business days, and international shipping is available at checkout." },
+  { q: "Do you ship The Answer to the United States and internationally?", a: `Yes. ${delivery.options.map((o) => `${o.label}: ${o.price} (${o.detail.charAt(0).toLowerCase() + o.detail.slice(1)})`).join(". ")}. You choose at checkout, and the full cost shows before you pay.` },
 ];
 
 const HERBS = [
-  { n: "Anamu", l: "Petiveria alliacea", k: "Foy Duran, the Caribbean's secret weapon", s: "Used for centuries across the Caribbean to fortify the immune system. Rich in dibenzyl trisulphide, a rare organic sulphur compound.", m: "Traditionally harvested from wild populations in St. Lucia's rainforest, this herb forms the backbone of The Answer.", tags: ["Immunomodulatory", "Traditional use", "Wildcrafted"], c: "#8E44AD" },
-  { n: "Vervain", l: "Verbena officinalis", k: "The sacred cleansing herb", s: "Revered throughout the Caribbean for its cleansing properties. A staple in traditional herbal practice.", m: "Used for generations to cleanse the blood, calm the nerves and strengthen the body. Wildcrafted and extracted within 6 hours of harvest.", tags: ["Blood cleanser", "Nerve tonic", "Wildcrafted"], c: "#7E6BB0" },
-  { n: "Soursop leaves", l: "Annona muricata", k: "Nature's cellular guardian", s: "Widely used across the Caribbean and Latin America as an immune tonic.", m: "The leaves are hand-selected at peak potency from trees growing in St. Lucia's mineral rich soil.", tags: ["Immune tonic", "Antioxidant", "Hand-selected"], c: "#4E9A4F" },
+  { n: "Anamu", l: "Petiveria alliacea", k: "Also called Foy Duran", s: "Used for generations across the Caribbean as a traditional immune-support herb.", m: "Traditionally harvested from wild populations in St. Lucia, this herb forms the backbone of The Answer.", tags: ["Traditional use", "Wildcrafted"], c: "#8E44AD" },
+  { n: "Vervain", l: "Verbena officinalis", k: "The sacred cleansing herb", s: "Valued throughout the Caribbean as a cleansing herb. A staple in traditional herbal practice.", m: "Used for generations in traditional practice as a cleansing and calming herb. Wildcrafted on the island.", tags: ["Traditional use", "Wildcrafted"], c: "#7E6BB0" },
+  { n: "Soursop leaves", l: "Annona muricata", k: "The leaf, not the fruit", s: "Widely used across the Caribbean and Latin America as a traditional tonic.", m: "The leaves are hand-selected from trees growing in Saint Lucia.", tags: ["Traditional use", "Hand-selected"], c: "#4E9A4F" },
 ];
 
 const CRAFT = [
@@ -35,6 +36,9 @@ export default function TheAnswer() {
   useTitle("The Answer Tincture — Anamu & Soursop | Mount Kailash");
   const p = useProduct("the-answer");
   const { formatPrice, add, currency } = useStore();
+  const allStats = useReviewStats();
+  const stats = p ? allStats[p.id] : undefined;
+  const off = p ? discount(p) : null;
   const [added, setAdded] = useState(false);
   const buy = () => { if (p) { add(p.id); setAdded(true); window.setTimeout(() => setAdded(false), 2000); } };
   const orig = p ? (currency === "XCD" ? p.original_price_xcd : p.original_price_usd) : null;
@@ -49,31 +53,33 @@ export default function TheAnswer() {
       {/* Hero */}
       <section className="wrap grid items-center gap-10 pb-16 pt-10 lg:grid-cols-[1.1fr_1fr] lg:pt-14">
         <div className="flex flex-col gap-6">
-          <span className="eyebrow">The Caribbean immune elixir · 21 days oak-aged</span>
+          <span className="eyebrow">Caribbean immune-support tincture · 21 days oak-aged</span>
           <h1 className="m-0 font-serif text-[clamp(84px,13vw,220px)] font-normal leading-[0.82] tracking-[-0.02em]"><span className="sr-only">The Answer — Caribbean immune tincture by Mount Kailash. </span>The <i className="text-gold">Answer.</i></h1>
-          <p className="lede m-0 max-w-[520px]">Daily defence, steeped in oak and roots. Anamu, Vervain and Soursop leaves, hand-selected on the island and oak-aged for twenty-one days.</p>
+          <p className="lede m-0 max-w-[520px]">A daily ritual, steeped in oak and roots. Anamu, Vervain and Soursop leaves, hand-selected on the island and oak-aged for twenty-one days.</p>
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" onClick={buy} className="btn-gold">{added ? <>{I.check({ size: 18 })} Added to cart</> : <>Start your 21-day ritual · {p ? formatPrice(p) : ""}</>}</button>
             <Jump to="herbs" className="btn-ghost">Meet the herbs</Jump>
           </div>
-          <p className="m-0 text-[14px] text-mist-dim">Endorsed by Chronixx{p && orig && orig > (p.price_usd ?? 0) ? ` · ${p.promotion_badge ?? "On offer"}` : ""}</p>
+          <p className="m-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-mist">
+            {off && <span className="rounded-full bg-gold px-3 py-0.5 text-[13px] text-ink">{off.pct} off</span>}
+            {stats && <Link to="/shop/the-answer#reviews" className="flex items-center gap-2 hover:text-gold"><Stars value={stats.avg} size={14} /> {stats.count} review{stats.count === 1 ? "" : "s"}</Link>}
+            <span>Endorsed by Chronixx</span>
+          </p>
         </div>
         <div className="grid grid-cols-[1fr_0.7fr] gap-3">
           {p ? <ProductPlate p={p} shape="arch" size="hero" eager className="aspect-[3/4] w-full" /> : <div className="arch aspect-[3/4] bg-gold/20" />}
           <div className="flex flex-col gap-3 pt-20">
-            <img src={liveAssets.answerChronixxBottle} alt="The Answer, oak-aged Caribbean immune elixir" className="aspect-[3/4] w-full rounded-photo bg-green-soft object-cover" />
+            <img src={liveAssets.answerChronixxBottle} alt="The Answer tincture bottle" loading="lazy" decoding="async" className="aspect-[3/4] w-full rounded-photo bg-green-soft object-cover" />
             <span className="text-[14px] text-mist-dim">The bottle, on tour</span>
           </div>
         </div>
       </section>
 
-      <Marquee items={["One dose", "Every morning", "For life", "Twenty-one days in oak"]} />
-
       {/* Direct answer */}
       <section className="on-cream bg-cream text-green">
         <div className="wrap grid gap-8 py-20 lg:grid-cols-[300px_1fr] lg:gap-16 lg:py-28">
           <span className="eyebrow !text-green-leaf">What is The Answer tincture?</span>
-          <Reveal><p className="m-0 font-serif text-[clamp(28px,3.1vw,48px)] leading-[1.12]">Mount Kailash's flagship Caribbean botanical tincture: Foy Duran (Anamu), Vervain and Soursop leaves, hand-extracted in Saint Lucia and <i>oak-aged for twenty-one days</i>. A small dropper measure once or twice a day, as a steady traditional wellness ritual. No fillers, synthetic flavours or preservatives.</p></Reveal>
+          <Reveal><p className="m-0 font-serif text-[clamp(28px,3.1vw,48px)] leading-[1.12]">Mount Kailash's flagship Caribbean botanical tincture: Foy Duran (Anamu), Vervain and Soursop leaves, hand-extracted in Saint Lucia and <i>oak-aged for twenty-one days</i>. A small dropper measure once or twice a day, as a steady traditional wellness ritual for immune support.</p></Reveal>
         </div>
       </section>
 
@@ -81,7 +87,7 @@ export default function TheAnswer() {
       <section id="herbs" className="wrap scroll-mt-24 py-24">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <h2 className="h-sec m-0">Three herbs. <i className="text-gold">Centuries of use.</i></h2>
-          <p className="m-0 max-w-sm text-[17px] text-mist">Every drop carries a blend of Caribbean medicinal herbs, each chosen for its traditional role in fortifying the body.</p>
+          <p className="m-0 max-w-sm text-[17px] text-mist">Three Caribbean herbs, each chosen for its traditional role in supporting the body.</p>
         </div>
         <div className="grid gap-5 lg:grid-cols-3">
           {HERBS.map((h, i) => <Herb key={h.n} h={h} i={i} />)}
@@ -95,7 +101,7 @@ export default function TheAnswer() {
             <div>
               <span className="eyebrow">The craft</span>
               <h2 className="h-sec m-0 mt-3">From root <i className="text-gold">to remedy.</i></h2>
-              <p className="m-0 mt-4 max-w-lg text-[17px] text-mist">Every batch is hand-selected, carefully steeped, and aged in oak barrels for 21 days. No shortcuts. No chemicals. Just nature, patience, and precision.</p>
+              <p className="m-0 mt-4 max-w-lg text-[17px] text-mist">Every batch is hand-selected, carefully steeped, and aged in oak barrels for 21 days.</p>
             </div>
             <div className="flex items-end gap-3" aria-label="Twenty-one days in oak">
               <motion.span className="font-serif text-[clamp(120px,14vw,220px)] leading-[0.75] text-gold">{dayText}</motion.span>
@@ -105,7 +111,7 @@ export default function TheAnswer() {
           <div className="strip" tabIndex={0} aria-label="The five steps">
             {CRAFT.map(([n, t, b, img]) => (
               <figure key={n} className="m-0 flex flex-col gap-3">
-                <img src={sm(img)} alt="" loading="lazy" className="aspect-[4/5] w-full rounded-photo object-cover" />
+                <img src={sm(img)} alt="" loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-photo object-cover" />
                 <Caption when={`Step ${n}`} title={t} />
                 <p className="m-0 text-[15px] leading-relaxed text-mist">{b}</p>
               </figure>
@@ -117,7 +123,7 @@ export default function TheAnswer() {
       {/* Ritual */}
       <section className="wrap grid items-center gap-12 py-24 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <div className="relative">
-          <img src={liveAssets.answerTincture} alt="The Answer tincture bottle" loading="lazy" className="aspect-[4/5] w-full rounded-photo bg-green-soft object-cover" />
+          <img src={liveAssets.answerTincture} alt="The Answer tincture bottle" loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-photo bg-green-soft object-cover" />
           <span className="absolute left-5 top-5 rounded-full bg-gold px-4 py-2 text-[14px] text-ink">21 days steeped in oak</span>
         </div>
         <div>
@@ -136,7 +142,7 @@ export default function TheAnswer() {
             ))}
           </ol>
           <ul className="m-0 mt-6 flex list-none flex-wrap gap-2 p-0 text-[14px]">
-            {["Vegan", "Non-GMO", "Hand-selected", "Chemical-free", "Made in Saint Lucia"].map((c) => <li key={c} className="flex items-center gap-1.5 rounded-full border border-cream/25 px-3 py-1.5 text-mist"><span className="text-gold">{I.check({ size: 14 })}</span>{c}</li>)}
+            {["Hand-selected", "Oak-aged 21 days", "Made in Saint Lucia"].map((c) => <li key={c} className="flex items-center gap-1.5 rounded-full border border-cream/25 px-3 py-1.5 text-mist"><span className="text-gold">{I.check({ size: 14 })}</span>{c}</li>)}
           </ul>
         </div>
       </section>
@@ -146,13 +152,13 @@ export default function TheAnswer() {
         <div className="wrap grid items-center gap-10 py-20 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <span className="text-[13px] uppercase tracking-[0.22em]">The covenant</span>
-            <h2 className="m-0 mt-4 font-serif text-[clamp(44px,5.6vw,88px)] font-normal italic leading-[0.95]"><Words text="Your immune system deserves The Answer." /></h2>
-            <p className="m-0 mt-5 text-[19px]">One dose. Every morning. For life.</p>
+            <h2 className="m-0 mt-4 font-serif text-[clamp(44px,5.6vw,88px)] font-normal italic leading-[0.95]"><Words text="A daily ritual for immune support." /></h2>
+            <p className="m-0 mt-5 text-[19px]">One dose. Every morning.</p>
           </div>
           <div className="flex flex-col gap-4 rounded-[28px] bg-cream p-7 text-green">
-            <div className="flex items-baseline gap-3"><span className="font-serif text-[56px] leading-none">{p ? formatPrice(p) : ""}</span>{p && orig && orig > (currency === "XCD" ? p.price_xcd ?? 0 : p.price_usd ?? 0) && <s className="text-[18px] text-ink-mute">{currency === "XCD" ? "EC$" : "US$"}{orig.toFixed(2)}</s>}</div>
+            <div className="flex items-baseline gap-3"><span className="font-serif text-[56px] leading-none">{p ? formatPrice(p) : ""}</span>{off && orig ? <s className="text-[18px] text-ink-soft">{currency === "XCD" ? "EC$" : "US$"}{orig.toFixed(2)}</s> : null}{off && <span className="rounded-full bg-gold px-3 py-1 text-[13px] text-ink">{off.pct} off</span>}</div>
             <p className="m-0 text-[15px] text-ink-soft">{p?.size_info ?? "4oz amber glass bottle with dropper"}</p>
-            <button type="button" onClick={buy} className={cx("btn-green w-full")}>{added ? <>{I.check({ size: 18 })} Added to cart</> : <>{I.bag({ size: 18 })} Begin the ritual</>}</button>
+            <button type="button" onClick={buy} className={cx("btn-green w-full")}>{added ? <>{I.check({ size: 18 })} Added to cart</> : <>{I.cart({ size: 18 })} Begin the ritual</>}</button>
             <Link to="/shop/the-answer" className="text-center text-[15px] underline underline-offset-4">Full product details and reviews</Link>
           </div>
         </div>
@@ -165,7 +171,7 @@ export default function TheAnswer() {
           <h2 className="h-sec m-0 mt-3">Share your <i className="text-gold">Answer story</i></h2>
           <p className="m-0 mt-4 text-[17px] text-mist">Show how The Answer fits your wellness journey, and win a 3-month supply.</p>
           <a href={site.instagram} target="_blank" rel="noreferrer" className="btn-gold mt-6">{I.instagram({ size: 18 })} Enter the challenge</a>
-          <p className="m-0 mt-4 text-[13px] text-mist-dim">Challenge runs monthly. Winners announced on our social media. Must be 18+ to enter. Open worldwide.</p>
+          <p className="m-0 mt-4 text-[14px] text-mist">Challenge runs monthly. Winners announced on our social media. Must be 18+ to enter. Open worldwide.</p>
         </div>
         <ol className="m-0 grid list-none gap-4 p-0 sm:grid-cols-3">
           {[["Record", "Film a short video (30–90 seconds) of you using The Answer and sharing your ritual."], ["Share", "Post it on TikTok or Instagram with #MyAnswerStory and tag @mountkailashslu."], ["Win", "The team picks a winner each month: a free 3-month supply shipped to your door."]].map(([t, b], i) => (
@@ -178,18 +184,18 @@ export default function TheAnswer() {
         <div className="wrap grid gap-12 py-24 lg:grid-cols-[1fr_1.6fr]">
           <div>
             <h2 className="h-sec m-0">The Answer, <i>asked</i></h2>
-            <img src={sm(media.handsChoppingChives)} alt="" className="mt-10 hidden aspect-[4/5] w-full max-w-sm rounded-photo object-cover lg:block" loading="lazy" />
+            <img src={sm(media.handsChoppingChives)} alt="" className="mt-10 hidden aspect-[4/5] w-full max-w-sm rounded-photo object-cover lg:block" loading="lazy" decoding="async" />
           </div>
           <div>
             <Accordion items={FAQ} tone="light" />
-            <FDA className="mt-8 text-ink-soft" />
+            <FDA className="mt-8 text-ink" />
           </div>
         </div>
       </section>
 
       <ExploreAlso items={[
         { to: "/shop", t: "The apothecary", b: "Every formula from the mountain, from tonics to teas." },
-        { to: "/retreats", t: "Retreats", b: "Seven days in the cabins at Marc, fed from the kitchen." },
+        { to: "/retreats", t: "Retreats", b: "Stay at the retreat in Soufrière, fed from the kitchen." },
         { to: "/school", t: "The School", b: "Learn the medicine behind the bottle." },
       ]} />
     </div>

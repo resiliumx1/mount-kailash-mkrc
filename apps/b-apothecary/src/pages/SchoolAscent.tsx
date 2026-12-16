@@ -7,11 +7,11 @@ import { useTitle } from "../lib/ui";
 import { Icon } from "../components/Icon";
 import { Jump, Reveal } from "../components/bits";
 import { Faq } from "../components/Page";
-import { ADMISSIONS, COHORT, CREDENTIAL, ENROL_URL, FACULTY, FAQ, GRADUATION, LIST_PRICE, PLANS, REQUIREMENTS, SCHOOL_NAME, STAGES, money } from "../lib/school";
+import { ADMISSIONS, APPLY_TO, COHORT, CREDENTIAL, FACULTY, LENGTH, FAQ, GRADUATION, LIST_PRICE, PLANS, REQUIREMENTS, SCHOOL_NAME, STAGES, money } from "../lib/school";
 
 const C = SECTION.school;
-const STAGE_IMG = [sm(media.healerRootCalabash), liveAssets.bushMedicineBasket, liveAssets.herbProcessing, sm(media.gardenTourAlt), liveAssets.pillarSchool];
-const STAGE_ALT = ["A healer holding a root in a calabash", "A basket of bush medicine", "Herbs being processed by hand", "A garden tour at Mount Kailash", "Students at the Mount Kailash school in Saint Lucia"];
+const STAGE_IMG = [sm(media.healerRootCalabash), sm(media.handsChoppingChives), sm(media.symposiumElderSpeaker), sm(media.gardenTourAlt), liveAssets.pillarSchool];
+const STAGE_ALT = ["A healer holding a root in a calabash", "Hands preparing fresh herbs", "An elder teaching at the Mount Kailash symposium", "A garden tour at Mount Kailash", "Students at the Mount Kailash school in Saint Lucia"];
 
 function Stage({ i, onActive }: { i: number; onActive: (i: number) => void }) {
   const s = STAGES[i];
@@ -31,7 +31,7 @@ function Stage({ i, onActive }: { i: number; onActive: (i: number) => void }) {
             <span className="chip !min-h-0 !py-1 text-[13px]" style={{ borderColor: s.c.ink, color: s.c.ink }}><Icon name={s.mode === "Online" ? "globe" : "pin"} size={14} />{s.mode}</span>
           </span>
           <h3 className="display m-0 text-[clamp(44px,6vw,84px)] leading-[0.95] tracking-[-0.02em]">{s.t}</h3>
-          <p className="m-0 max-w-[520px] text-[22px] italic leading-snug" style={{ color: s.c.ink }}>“{s.line}”</p>
+          <p className="m-0 max-w-[520px] text-[22px] leading-snug" style={{ color: s.c.ink }}>{s.line}</p>
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {s.subjects.map((x, j) => (
               <li key={x} className="flex items-center gap-3 rounded-[16px] bg-white/75 px-4 py-3 text-[17px]">
@@ -39,11 +39,11 @@ function Stage({ i, onActive }: { i: number; onActive: (i: number) => void }) {
               </li>
             ))}
           </ul>
-          {summit && <a href={ENROL_URL} target="_blank" rel="noreferrer" className="btn self-start bg-deep text-cream">Begin the climb <Icon name="external" size={16} /></a>}
+          {summit && <Link to={APPLY_TO} className="btn self-start bg-deep text-cream">Apply to begin the climb <Icon name="arrow" size={16} /></Link>}
         </Reveal>
         <Reveal delay={0.08}>
           <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] sm:aspect-[5/4] xl:aspect-[4/5]" style={{ background: s.c.base + "33" }}>
-            <img src={STAGE_IMG[i]} alt={STAGE_ALT[i]} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={STAGE_IMG[i]} alt={STAGE_ALT[i]} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
             <span className="absolute left-4 top-4 grid h-16 w-16 place-items-center rounded-full font-mono text-[22px] text-white" style={{ background: s.c.solid }}>{summit ? <Icon name="mountain" size={26} /> : String(i + 1).padStart(2, "0")}</span>
           </div>
         </Reveal>
@@ -73,26 +73,17 @@ export default function SchoolAscent() {
         <motion.img style={{ y: imgY }} src={liveAssets.heroFarm} alt="" className="absolute inset-0 -z-10 h-[115%] w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0c1a12] via-[#0c1a12]/55 to-[#0c1a12]/10" />
         <motion.div style={{ y: textY }} className="wrap flex flex-col gap-6 pb-16 pt-32 sm:pb-24">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[14px] text-cream/80">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[14px] text-cream">
             <Link to="/school" className="inline-flex min-h-[44px] items-center underline-offset-4 hover:underline">School</Link><span aria-hidden>/</span><span>The ascent</span>
           </nav>
           <span className="chip pop self-start border-cream/50 text-cream"><span className="inline-block h-2 w-2 rounded-full" style={{ background: C.base }} />{CREDENTIAL}</span>
           <h1 className="display pop m-0 max-w-[1000px] text-[clamp(52px,9vw,140px)] leading-[0.9] tracking-[-0.03em] text-cream">Four camps.<br />One summit.</h1>
-          <p className="lede pop m-0 max-w-[600px] text-cream/85">Become a herbal physician the way the plants grow: from the roots up. Online study from wherever you are, then the climb ends on the mountain in Saint Lucia.</p>
+          <p className="lede pop m-0 max-w-[600px] text-cream">Become a herbal physician the way the plants grow: from the roots up. Online study from wherever you are, then the climb ends on the mountain in Saint Lucia.</p>
           <div className="pop flex flex-wrap gap-3">
             <Jump to="camp-1" className="btn bg-cream text-deep">Start the ascent <Icon name="arrow" size={18} /></Jump>
             <a href={ADMISSIONS} target="_blank" rel="noreferrer" className="btn border border-cream/50 text-cream">Speak to admissions</a>
           </div>
         </motion.div>
-      </section>
-
-      {/* Founder quote */}
-      <section className="wrap py-20 sm:py-28">
-        <Reveal className="mx-auto flex max-w-[980px] flex-col items-center gap-6 text-center">
-          <span className="grid h-14 w-14 place-items-center rounded-full text-white" style={{ background: C.solid }}><Icon name="leaf" /></span>
-          <p className="display m-0 text-[clamp(30px,4vw,56px)] leading-[1.05] tracking-[-0.015em]">“All disease is dis-ease. When the body is at ease, health flows naturally through the power of plants.”</p>
-          <span className="font-mono text-[13px] uppercase tracking-wider text-muted">Rt. Hon. Priest Kailash K. Leonce, founder</span>
-        </Reveal>
       </section>
 
       {/* The climb */}
@@ -121,7 +112,7 @@ export default function SchoolAscent() {
                         <span className="absolute -left-8 top-1 grid h-[21px] w-[21px] place-items-center rounded-full border-[3px] bg-paper transition-colors" style={{ borderColor: on || done ? s.c.solid : "#d9d2c8", background: done ? s.c.solid : "#FBF9F6" }} />
                         <Jump to={`camp-${i + 1}`} className="flex min-h-[44px] flex-col text-left">
                           <span className="font-mono text-[11px] uppercase tracking-wider" style={{ color: on ? s.c.ink : "#536b5d" }}>{s.k}</span>
-                          <span className={`text-[17px] leading-tight transition-opacity ${on ? "" : "opacity-60"}`}>{s.t}</span>
+                          <span className={`text-[17px] leading-tight ${on ? "" : "text-moss"}`}>{s.t}</span>
                         </Jump>
                       </li>
                     );
@@ -137,12 +128,12 @@ export default function SchoolAscent() {
         </div>
       </section>
 
-      {/* Pack your bag */}
+      {/* What to bring */}
       <section className="wrap py-20">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
           <Reveal className="flex flex-col gap-4">
             <span className="eyebrow" style={{ color: C.ink }}>Before you set off</span>
-            <h2 className="h-lg m-0">Pack your bag.</h2>
+            <h2 className="h-lg m-0">What to bring.</h2>
             <p className="lede m-0">No prior herbal or medical experience is needed. The course asks for these.</p>
           </Reveal>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -169,11 +160,11 @@ export default function SchoolAscent() {
             {FACULTY.map((f, i) => (
               <Reveal key={f.name} delay={i * 0.06}>
                 <figure className="m-0 flex h-full flex-col overflow-hidden rounded-[30px] bg-white/5">
-                  <img src={f.img} alt={f.name} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                  <img src={f.img} alt={f.name} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
                   <figcaption className="flex flex-col gap-3 p-6">
                     <span className="text-[26px] leading-tight">{f.name}</span>
                     <span className="font-mono text-[12px] uppercase tracking-wider text-[#f0b38a]">{f.role}</span>
-                    <p className="m-0 text-cream/85">{i === 0 ? <>“{f.quote}”</> : f.quote}</p>
+                    <p className="m-0 text-cream">{f.bio}</p>
                   </figcaption>
                 </figure>
               </Reveal>
@@ -223,9 +214,9 @@ export default function SchoolAscent() {
             ))}
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href={ENROL_URL} target="_blank" rel="noreferrer" className="btn text-white" style={{ background: C.solid }}>Apply now <Icon name="external" size={16} /></a>
+            <Link to={APPLY_TO} className="btn text-white" style={{ background: C.solid }}>Apply now <Icon name="arrow" size={16} /></Link>
             <Link to="/school/herbal-physician" className="btn btn-line">Read the full prospectus</Link>
-            <span className="font-mono text-[12px] uppercase tracking-wider text-muted">{COHORT}</span>
+            <span className="text-[14px] text-muted">{COHORT}. {LENGTH}. Applying is free; no payment until you are accepted.</span>
           </div>
         </div>
       </section>

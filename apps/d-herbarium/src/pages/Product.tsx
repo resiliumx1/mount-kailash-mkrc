@@ -1,14 +1,15 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { useRelatedProducts, useReviews } from "@shared/lib/data";
+import { useRelatedProducts, useReviewStats, useReviews } from "@shared/lib/data";
+import { delivery, returnsPolicy, sizeOf, stockOf } from "@shared/lib/policy";
 import { useStore, USD_TO_XCD } from "@shared/lib/store";
 import { site } from "@shared/lib/site";
-import { badgeText, formLabel, formOf, ingredientList, latinPlants, plateFor, saleOf, splitName, stockText, useCatalogue } from "@/lib/catalog";
+import { badgeText, formLabel, formOf, ingredientList, latinPlants, plateFor, saleOf, splitName, useCatalogue } from "@/lib/catalog";
 import { fmtDate, useTitle } from "@/lib/hooks";
 import { useUI } from "@/lib/ui-state";
 import { SpecimenCard } from "@/components/Specimen";
 import { Botanical } from "@/components/Botanical";
-import { Accordion, Crumbs, FDA, Icon, Img, PreviewDone, Qty, Reveal, Stamp } from "@/components/ui";
+import { Accordion, Crumbs, FDA, Icon, Img, Jump, PreviewDone, Qty, Reveal, Stamp } from "@/components/ui";
 
 const REDIRECTS: Record<string, string> = { "blood-detox": "herbal-detox", dewormer: "gut-balance", "fey-duvan-syrup": "anamu-syrup", fertility: "feminine-balance", "virility-herbal-virility-supplement": "male-balance", virility: "male-balance" };
 
@@ -59,6 +60,7 @@ export default function Product() {
   const { products, no, needs } = useCatalogue();
   const p = products.find((x) => x.slug === slug);
   const reviews = useReviews(p?.id);
+  const stats = useReviewStats();
   const related = useRelatedProducts(p, 4);
   const { formatPrice, format, currency, add, price } = useStore();
   const { toast, compare, toggleCompare } = useUI();
@@ -87,12 +89,13 @@ export default function Product() {
   const plants = latinPlants(p);
   const form = formOf(p);
   const sale = saleOf(p);
-  const stock = stockText(p);
+  const stock = stockOf(p);
+  const size = sizeOf(p);
+  const rev = stats[p.id] ?? { count: 0, avg: 0 };
   const images = [p.image_url, ...(p.additional_images ?? [])].filter(Boolean) as string[];
   const ns = needs(p);
   const other = currency === "USD" ? `EC$${Number(p.price_xcd ?? Number(p.price_usd) * USD_TO_XCD).toFixed(2)}` : `US$${Number(p.price_usd).toFixed(2)}`;
   const orig = sale ? format(currency === "XCD" ? Number(p.original_price_xcd ?? Number(p.original_price_usd) * USD_TO_XCD) : Number(p.original_price_usd)) : null;
-  const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
   const inCmp = compare.includes(p.id);
   const desc = (p.description ?? "").split(/\n+/).filter(Boolean);
 
@@ -108,14 +111,13 @@ export default function Product() {
 
   const acc = [
     ...(p.ingredients ? [{ q: "Ingredients", a: <ul className="flex flex-col gap-1.5 font-mono text-[14px]">{ingredientList(p.ingredients).map((i) => <li key={i} className="flex gap-3"><span className="text-moss">—</span>{i}</li>)}</ul> }] : []),
-    ...(p.pharmaceutical_info ? [{ q: "The science", a: <p>{p.pharmaceutical_info}</p> }] : []),
     { q: "Sourcing and integrity", a: <ul className="grid gap-1.5 sm:grid-cols-2">{["100% natural", "Vegan and non-GMO", "Made in Saint Lucia", "No synthetic fillers or artificial colouring"].map((x) => <li key={x} className="flex items-center gap-2"><Icon.check className="h-4 w-4 text-moss" />{x}</li>)}</ul> },
-    { q: "Shipping and delivery", a: <div className="grid gap-4 sm:grid-cols-2"><div><p className="font-medium text-ink">St. Lucia, local delivery</p><p>Call our local number for expedited delivery in St. Lucia. Delivery fees EC$15–25 depending on zone, or collect in person at Mount Kailash.</p></div><div><p className="font-medium text-ink">International shipping</p><p>Orders ship from Saint Lucia and from a Miami fulfilment point. Tracking provided for all orders.</p></div></div> },
+    { q: "Shipping and returns", a: <div className="flex flex-col gap-3"><ul className="flex flex-col gap-2">{delivery.options.map((o) => <li key={o.id}><span className="font-medium text-ink">{o.label}, {o.price}.</span> {o.detail}.</li>)}</ul><p>{returnsPolicy.short}</p><p><Link to="/terms-and-conditions#shipping" className="link-u">Shipping terms</Link> · <Link to="/terms-and-conditions#returns" className="link-u">Returns policy</Link></p></div> },
   ];
 
   return (
     <>
-      <div className="wrap pb-6 pt-4"><Crumbs items={[{ to: "/", label: "Home" }, { to: "/shop", label: "Collection" }, { label: name.common }]} /></div>
+      <div className="wrap pb-6 pt-4"><Crumbs items={[{ to: "/", label: "Home" }, { to: "/shop", label: "Shop" }, { label: name.common }]} /></div>
       <section className="wrap grid gap-12 pb-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 [&>*]:min-w-0">
         {/* plate */}
         <div className="lg:sticky lg:top-[96px] lg:self-start">
@@ -149,27 +151,37 @@ export default function Product() {
 
         {/* label */}
         <div className="flex flex-col gap-6">
-          <Link to={`/shop?form=${form}`} className="eyebrow self-start hover:underline">Specimen No. {no(p)} · {p.product_categories?.name ?? formLabel(form)}</Link>
+          <Link to={p.product_categories?.slug ? `/shop?category=${p.product_categories.slug}` : "/shop"} className="eyebrow self-start hover:underline">Specimen No. {no(p)} · {p.product_categories?.name ?? formLabel(form)}</Link>
           <div>
             <h1 className="h-display text-[clamp(46px,5.6vw,84px)]">{name.common}</h1>
             {name.latin && <p className="mt-2 font-display text-[24px] italic text-ink-soft">{name.latin}</p>}
           </div>
           {p.short_description && <p className="lede whitespace-pre-line">{p.short_description}</p>}
-          <div className="flex flex-wrap items-end gap-x-4 gap-y-1 border-y border-ink py-5">
-            <span className="font-mono text-[34px] leading-none">{formatPrice(p)}</span>
-            {orig && <s className="font-mono text-[18px] text-ink-mute">{orig}</s>}
-            <span className="font-mono text-[14px] text-ink-soft">≈ {other}</span>
-            {stock && <span className="ml-auto font-mono text-[13px] text-seal">{stock}</span>}
-            {p.promotion_text && sale && <span className="w-full pt-2 text-[15px] text-seal">{sale.label}</span>}
+          {rev.count > 0 && <Jump to="reviews" className="-mt-2 self-start font-mono text-[13px] text-ink-soft hover:text-ink"><Stars n={Math.round(rev.avg)} /> {rev.avg.toFixed(1)} · {rev.count} review{rev.count === 1 ? "" : "s"}</Jump>}
+
+          {/* purchase block: size, price, quantity, stock and Add to cart together */}
+          <div className="flex flex-col gap-4 rounded-tag border border-ink bg-card p-5 sm:p-6" aria-label="Buy">
+            {size && <p className="font-mono text-[13px]"><span className="text-ink-soft">Size</span> · {size}</p>}
+            <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
+              <span className="font-mono text-[34px] leading-none">{formatPrice(p)}</span>
+              {orig && <s className="font-mono text-[18px] text-ink-mute">{orig}</s>}
+              {sale && <span className="rounded-tag border border-seal px-2 py-0.5 font-mono text-[13px] text-seal">Save {sale.pct}</span>}
+              <span className="font-mono text-[14px] text-ink-soft">≈ {other}</span>
+            </div>
+            <p className={`flex items-center gap-2 font-mono text-[13px] ${stock.tone === "ok" ? "text-moss" : "text-seal"}`}><span aria-hidden className={`h-2 w-2 rounded-full ${stock.tone === "ok" ? "bg-moss" : "bg-seal"}`} />{stock.label}</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Qty value={qty} onChange={(n) => setQty(Math.max(1, n))} label={p.name} />
+              <button type="button" disabled={!stock.canBuy} onClick={() => { add(p.id, qty); toast({ title: `${qty} × ${name.common} in your cart`, action: { label: "View cart", to: "/cart" } }); }} className="btn-ink min-w-[200px] flex-1 disabled:opacity-50">
+                {!stock.canBuy ? "Out of stock" : `Add to cart · ${format(price(p) * qty)}`}
+              </button>
+            </div>
+            <ul className="flex flex-col gap-1 border-t border-ink/20 pt-4 text-[14px] leading-[1.5] text-ink-soft">
+              <li><span className="text-ink">Delivery:</span> {delivery.options.map((o) => `${o.label.replace(" in Saint Lucia", "")} ${o.price.split(" (")[0].toLowerCase() === "free" ? "free" : o.price.split(" (")[0]}`).join(" · ")}.</li>
+              <li><span className="text-ink">Returns:</span> unopened within 7 days; damaged or faulty items replaced or refunded.</li>
+              <li><Link to="/terms-and-conditions#shipping" className="link-u">Shipping</Link> · <Link to="/terms-and-conditions#returns" className="link-u">Returns policy</Link></li>
+            </ul>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Qty value={qty} onChange={(n) => setQty(Math.max(1, n))} label={p.name} />
-            <button type="button" disabled={p.stock_status === "out_of_stock"} onClick={() => { add(p.id, qty); toast({ title: `${qty} × ${name.common} in your basket`, action: { label: "View basket", to: "/cart" } }); }} className="btn-ink min-w-[200px] flex-1 disabled:opacity-50">
-              {p.stock_status === "out_of_stock" ? "Out of stock" : `Add to basket · ${format(price(p) * qty)}`}
-            </button>
-            <button type="button" onClick={() => toggleCompare(p.id)} aria-pressed={inCmp} className={`btn ${inCmp ? "bg-ink text-paper" : "border border-ink"} !px-4`}><Icon.scale className="h-5 w-5" />{inCmp ? "On the tray" : "Compare"}</button>
-          </div>
-          <p className="font-mono text-[12.5px] text-ink-soft">{p.badge === "fermented" ? "Fermented formulation · " : ""}100% natural · Made in Saint Lucia · Non-GMO · Vegan</p>
+          <button type="button" onClick={() => toggleCompare(p.id)} aria-pressed={inCmp} className={`btn self-start ${inCmp ? "bg-ink text-paper" : "border border-ink"} !min-h-[44px] !px-4`}><Icon.scale className="h-5 w-5" />{inCmp ? "On the compare tray" : "Add to compare"}</button>
           {form === "raw" && (
             <div className="rounded-tag bg-sulfur/60 p-5">
               <p className="font-display text-[22px]">Bulk orders available</p>
@@ -199,13 +211,13 @@ export default function Product() {
       </section>
 
       {/* reviews */}
-      <section className="border-t border-ink/30 bg-paper py-20" aria-labelledby="rev-title">
+      <section id="reviews" className="scroll-mt-[90px] border-t border-ink/30 bg-paper py-20" aria-labelledby="rev-title">
         <div className="wrap grid gap-12 lg:grid-cols-[320px_1fr]">
           <div className="flex flex-col gap-4">
             <span className="eyebrow">From the visitors' book</span>
             <h2 id="rev-title" className="h-display text-[clamp(34px,3.6vw,52px)]">Customer reviews</h2>
-            {reviews.length ? (
-              <p className="font-mono text-[14px] text-ink-soft"><span className="block font-display text-[48px] leading-none text-ink">{avg.toFixed(1)}</span>average of {reviews.length} approved review{reviews.length === 1 ? "" : "s"}</p>
+            {rev.count ? (
+              <p className="font-mono text-[14px] text-ink-soft"><span className="block font-display text-[48px] leading-none text-ink">{rev.avg.toFixed(1)}</span>average of {rev.count} approved review{rev.count === 1 ? "" : "s"}</p>
             ) : <p className="text-ink-soft">No reviews yet. Be the first to share your journey; your experience helps others on their wellness path.</p>}
             {!writing && <button type="button" onClick={() => setWriting(true)} className="btn-line self-start">Write a review</button>}
           </div>

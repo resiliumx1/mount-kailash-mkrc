@@ -1,7 +1,7 @@
 import { lazy, Suspense, type ReactNode } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { CompareProvider } from "./lib/compare";
-import { ChatFab, CompareBar, CookieBanner, Footer, Header, ScrollManager } from "./components/Shell";
+import { ChatFab, CompareBar, Footer, Header, ScrollManager } from "./components/Shell";
 import Home from "./pages/Home";
 
 const Shop = lazy(() => import("./pages/Shop"));
@@ -52,7 +52,6 @@ function Frame({ children }: { children: ReactNode }) {
       <Footer />
       <CompareBar />
       <ChatFab />
-      <CookieBanner />
     </>
   );
 }

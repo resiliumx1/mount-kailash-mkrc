@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { useProduct, useProducts, useRelatedProducts, useReviews } from "@shared/lib/data";
+import { useProduct, useProducts, useRelatedProducts, useReviews, useReviewStats } from "@shared/lib/data";
+import { delivery, returnsPolicy, sizeOf, stockOf } from "@shared/lib/policy";
 import { useStore } from "@shared/lib/store";
 import { media, site, sm } from "@shared/lib/site";
 import type { Product as P } from "@shared/lib/types";
-import { Accordion, FDA, Field, Plate, PreviewSent, Price, Reveal, SaleFlag, Stars } from "../components/bits";
+import { Accordion, Dot, FDA, Field, Jump, Plate, PreviewSent, Price, Reveal, SaleFlag, Stars } from "../components/bits";
 import { ProductCard } from "../components/ProductCard";
 import { Icon, WhatsAppIcon } from "../components/Icon";
 import { mix } from "../lib/colour";
@@ -41,8 +42,11 @@ function ProductView({ p }: { p: P }) {
   const [label, setLabel] = useState(false);
   const inCart = lines.find((l) => l.productId === p.id)?.quantity ?? 0;
   const pNeeds = needs(p);
-  const ringText = `${tag(p).toUpperCase()} · WILDCRAFTED · SAINT LUCIA · MOUNT KAILASH · `;
-  const out = p.stock_status === "out_of_stock";
+  const ringText = `${tag(p).toUpperCase()} · SAINT LUCIA · MOUNT KAILASH · `;
+  const stock = stockOf(p);
+  const size = sizeOf(p);
+  const out = !stock.canBuy;
+  const rs = useReviewStats()[p.id];
 
   const related = useRelatedProducts(p, 4);
   const sameNeed = useMemo(() => {
@@ -57,12 +61,12 @@ function ProductView({ p }: { p: P }) {
 
   const sections = [
     (p.ingredients || p.traditional_use) && {
-      key: "note", title: "Field note", body: (
+      key: "note", title: "Ingredients", body: (
         <div className="whitespace-pre-line">
-          {p.ingredients && <>Ingredients: {clean(p.ingredients)}{"\n"}</>}
-          Gathered: Saint Lucia, wildcrafted{"\n"}
-          Form: {formOf(p)}{p.size_info ? ` · ${p.size_info}` : ""}{"\n"}
-          {p.traditional_use && <>{"\n"}Traditionally used for: {clean(p.traditional_use)}</>}
+          {p.ingredients && <>{clean(p.ingredients)}{"\n"}</>}
+          Form: {formOf(p)}{size ? ` · ${size}` : ""}{"\n"}
+          Made in Saint Lucia{p.badge === "wildcrafted" ? ", wildcrafted" : ""}
+          {p.traditional_use && <>{"\n\n"}Traditionally used for: {clean(p.traditional_use)}</>}
         </div>
       ),
     },
@@ -70,20 +74,19 @@ function ProductView({ p }: { p: P }) {
       key: "use", title: "How to take it", body: (
         <div className="whitespace-pre-line">
           {p.dosage_instructions ? clean(p.dosage_instructions) : "Follow the directions on the label, or ask the team on WhatsApp for guidance."}
-          {p.size_info && <>{"\n\n"}Size: {p.size_info}</>}
           {p.contraindications && <>{"\n\n"}Caution: {clean(p.contraindications)}</>}
         </div>
       ),
     },
-    p.pharmaceutical_info && { key: "science", title: "The science", body: <div className="whitespace-pre-line">{clean(p.pharmaceutical_info)}</div> },
     {
-      key: "source", title: "Sourcing and integrity", body: (
-        <div className="whitespace-pre-line">100% natural{"\n"}Vegan and non-GMO{"\n"}Made in Saint Lucia{"\n"}No synthetic fillers or artificial colouring</div>
-      ),
-    },
-    {
-      key: "ship", title: "Shipping", body: (
-        <div className="whitespace-pre-line">Ships from Saint Lucia and from a Miami fulfilment point.{"\n"}St. Lucia: pickup at the centre or local delivery.{"\n"}International: shipping and tracking on every order.{"\n"}Delivery options and costs are shown at checkout.</div>
+      key: "ship", title: "Shipping and returns", body: (
+        <div className="flex flex-col gap-3 font-sans text-[16px] leading-relaxed">
+          <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+            {delivery.options.map((o) => <li key={o.id}><b className="font-medium">{o.label}: {o.price}.</b> {o.detail}</li>)}
+          </ul>
+          <p className="m-0">{returnsPolicy.short}</p>
+          <span className="flex flex-wrap gap-x-5"><Link to="/terms-and-conditions#shipping" className="underline">Shipping details</Link><Link to="/terms-and-conditions#returns" className="underline">Returns policy</Link></span>
+        </div>
       ),
     },
   ].filter(Boolean) as { key: string; title: string; body: JSX.Element }[];
@@ -95,7 +98,7 @@ function ProductView({ p }: { p: P }) {
         <div className="wrap pb-16 pt-6 sm:pb-[72px]">
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-[15px] text-moss">
             <Link to="/shop" className="inline-flex min-h-[44px] items-center gap-1.5 no-underline hover:text-deep"><Icon name="back" size={16} />The shop</Link>
-            {pNeeds[0] && <><span aria-hidden>/</span><Link to={`/shop?need=${pNeeds[0].slug}`} className="no-underline hover:text-deep">{pNeeds[0].name.replace(/&/g, "and")}</Link></>}
+            {pNeeds[0] && <><span aria-hidden>/</span><Link to={`/shop?condition=${pNeeds[0].slug}`} className="no-underline hover:text-deep">{pNeeds[0].name.replace(/&/g, "and")}</Link></>}
           </nav>
           <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-14">
             <div className="flex flex-1 flex-col items-center gap-5">
@@ -104,7 +107,7 @@ function ProductView({ p }: { p: P }) {
                   <defs><path id="ring" d="M200 200 m-176 0 a176 176 0 1 1 352 0 a176 176 0 1 1 -352 0" /></defs>
                   <text fontFamily="IBM Plex Mono" fontSize="14" fill={c.ink}><textPath href="#ring" textLength="1100" lengthAdjust="spacing">{ringText.length < 52 ? ringText + ringText : ringText}</textPath></text>
                 </svg>
-                <button type="button" onClick={() => images.length > 1 && setImg((img + 1) % images.length)} className="bob relative aspect-square w-[66%] overflow-hidden rounded-full bg-white"
+                <button type="button" onClick={() => images.length > 1 && setImg((img + 1) % images.length)} className="relative aspect-square w-[66%] overflow-hidden rounded-full bg-white"
                   style={{ boxShadow: `0 30px 60px ${mix(c.base, "#FFFFFF", 0.35)}66` }} aria-label={images.length > 1 ? "Next photo" : p.name}>
                   <Plate src={images[img]} alt={p.name} tint="#ffffff" ratio="1" className="h-full w-full" imgClass="w-[80%]" round="rounded-none" eager />
                 </button>
@@ -125,17 +128,24 @@ function ProductView({ p }: { p: P }) {
             <div className="flex flex-1 flex-col gap-[22px]">
               <div className="flex flex-wrap gap-2">
                 <span className="rounded-full px-3.5 py-1.5 text-[14px] font-medium text-white" style={{ background: c.solid }}>{tag(p)}</span>
-                {pNeeds.slice(1, 3).map((n) => <Link key={n.id} to={`/shop?need=${n.slug}`} className="rounded-full border px-3.5 py-1.5 text-[14px] no-underline hover:bg-white/60" style={{ borderColor: c.ink, color: c.ink }}>{n.name.replace(/&/g, "and")}</Link>)}
+                {pNeeds.slice(1, 3).map((n) => <Link key={n.id} to={`/shop?condition=${n.slug}`} className="rounded-full border px-3.5 py-1.5 text-[14px] no-underline hover:bg-white/60" style={{ borderColor: c.ink, color: c.ink }}>{n.name.replace(/&/g, "and")}</Link>)}
               </div>
               <h1 className="h-xl m-0 text-[clamp(46px,6vw,92px)]">{p.name}</h1>
               {intro[0] && <p className="m-0 max-w-[560px] text-[19px] leading-[1.55] text-[#2c4a3a] sm:text-[20px]">{intro[0]}</p>}
-              <div className="flex flex-wrap items-baseline gap-4">
-                <Price p={p} className="text-[36px]" strikeClass="text-[20px] opacity-60" />
-                {onSale(p) && <span className="text-[15px] font-medium" style={{ color: c.ink }}>{p.promotion_badge ?? `Save ${salePct(p)}%`}</span>}
-                {p.size_info && <span className="text-[16px] text-moss">{p.size_info}</span>}
-              </div>
+              {rs && rs.count > 0 && (
+                <Jump to="reviews" className="inline-flex min-h-[32px] items-center gap-2 self-start text-[15px] text-moss"><Stars value={rs.avg} />{rs.avg.toFixed(1)} · {rs.count} review{rs.count === 1 ? "" : "s"}</Jump>
+              )}
+              <div className="flex flex-col gap-3 rounded-[24px] bg-white/80 p-5 sm:p-6">
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <Price p={p} className="text-[36px]" strikeClass="text-[20px] text-moss" />
+                  {onSale(p) && <span className="text-[15px] font-medium" style={{ color: c.ink }}>Save {salePct(p)}</span>}
+                </div>
+                <div className="flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
+                  {size && <span className="text-moss">Size: {size}</span>}
+                  <span className="inline-flex items-center gap-1.5 font-medium" style={{ color: stock.tone === "ok" ? "#2b6a3f" : "#a13a22" }}><Dot color={stock.tone === "ok" ? "#2F7D3A" : "#C0392B"} size={8} />{stock.label}</span>
+                </div>
               <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center rounded-full bg-white">
+                <div className="flex items-center rounded-full border border-sand bg-white">
                   <button type="button" aria-label="One fewer" onClick={() => setQty(Math.max(1, qty - 1))} className="grid h-[52px] w-[52px] place-items-center rounded-full text-[22px] hover:bg-sand"><Icon name="minus" /></button>
                   <span className="min-w-[30px] text-center text-[18px]" aria-live="polite" aria-label={`Quantity ${qty}`}>{qty}</span>
                   <button type="button" aria-label="One more" onClick={() => setQty(qty + 1)} className="grid h-[52px] w-[52px] place-items-center rounded-full text-[22px] hover:bg-sand"><Icon name="plus" /></button>
@@ -145,6 +155,11 @@ function ProductView({ p }: { p: P }) {
                   style={{ background: inCart ? c.solid : "#193325" }}>
                   {out ? "Out of stock" : inCart ? `In cart (${inCart}) · add ${qty} more` : `Add to cart · ${format(price(p) * qty)}`}
                 </button>
+              </div>
+                <ul className="m-0 flex list-none flex-col gap-1 border-t border-sand p-0 pt-3 text-[14px] leading-relaxed text-moss">
+                  <li className="flex gap-2"><Icon name="truck" size={16} className="mt-[3px] flex-none" /><span>Free pickup in Saint Lucia, local delivery EC$30, international US$30 flat. Costs show before you pay. <Link to="/terms-and-conditions#shipping" className="underline">Shipping</Link></span></li>
+                  <li className="flex gap-2"><Icon name="back" size={16} className="mt-[3px] flex-none" /><span>Opened herbal products can only be returned if damaged or faulty; tell us within 7 days. <Link to="/terms-and-conditions#returns" className="underline">Returns</Link></span></li>
+                </ul>
               </div>
               <div className="flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-moss">
                 <button type="button" onClick={() => toggleCompare(p.id)} aria-pressed={compare.includes(p.id)} className="inline-flex min-h-[44px] items-center gap-2 hover:text-deep">
@@ -185,10 +200,10 @@ function ProductView({ p }: { p: P }) {
 
       {/* ---------- kitchen ---------- */}
       <section className="wrap flex flex-col gap-10 pb-20 md:flex-row md:items-center">
-        <img src={sm(media.quinoaDalCallaloo)} alt="Turmeric quinoa with dal and callaloo greens" loading="lazy" className="aspect-[4/3] w-full rounded-[28px] object-cover md:w-1/2" />
+        <img src={sm(media.quinoaDalCallaloo)} alt="Turmeric quinoa with dal and callaloo greens" loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-[28px] object-cover md:w-1/2" />
         <Reveal className="flex flex-1 flex-col gap-4">
           <h2 className="h-lg m-0">Works best with what is on your plate</h2>
-          <p className="m-0 text-[18px] leading-[1.6] text-moss">The kitchen at the centre cooks plant-based island food every day, from produce grown in mineral-rich soil. Come and eat it on a retreat, or ask Priest Kailash how to pair your remedies with your diet.</p>
+          <p className="m-0 text-[18px] leading-[1.6] text-moss">The kitchen at the centre cooks plant-based island food every day. Come and eat it on a retreat, or ask Priest Kailash how to pair your remedies with your diet.</p>
           <div className="flex flex-wrap gap-3"><Link to="/retreats" className="btn-line">See the retreats</Link><Link to="/consultations" className="btn-ghost">Book a consultation</Link></div>
         </Reveal>
       </section>

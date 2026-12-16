@@ -4,7 +4,8 @@ import { site } from "@shared/lib/site";
 export const ENROL = "https://herbalphysicianschoolmountkailash.netlify.app/mount-kailash-enrollment";
 export const BROCHURE = "https://herbalphysicianschoolmountkailash.netlify.app/mount-kailash-herbal-physician-brochure.pdf";
 export const admissions = site.whatsappLink("Hello, I'm interested in enrolling in the Herbal Physician Course Level 1. Could I speak with admissions?");
-export const COHORT = "Next cohort: dates on enquiry";
+/** The one line every school page uses for facts that are not confirmed yet (review 2026-12, K1). */
+export const COHORT = "Next intake, class size and fees confirmed on enquiry";
 
 export type LessonType = "R" | "Q" | "A" | "N";
 export const TYPE_LABEL: Record<LessonType, string> = { R: "Recording", Q: "Quiz", A: "Assignment", N: "Notes" };
@@ -59,7 +60,7 @@ export const CREATES = [
 export const REQUIREMENTS = ["Successful completion of all quizzes and assignments", "Passing grade on Comprehensive Examination Part 1 (written)", "Full attendance of the 10-day in-person practical (Part 2)", "Passing grade on Comprehensive Examination Part 2 (practical)", "Submission and defence of Research Proposal"];
 export const PACKING = ["The New Herbal Manual — Rt. Hon. Priest Kailash Kay Leonce", "Medical Herbalism — David Hoffmann", "PPE", "Lab coat", "Scrubs", "A willing heart", "Love for self, Creator and creation"];
 export const FACULTY = [
-  { name: "Rt Hon Priest Kailash K Leonce", role: "Lead Instructor", title: "Grand Master Herbal Physician & Founder, HSEK", quote: "Western medicine treats symptoms. Wellness medicine addresses terrain—the cellular environment where disease takes root. We don't fight the body; we restore its intelligence.", img: "priestKailashHost" as const },
+  { name: "Rt Hon Priest Kailash K Leonce", role: "Lead Instructor", title: "Grand Master Herbal Physician & Founder, HSEK", quote: "Founder of Mount Kailash Rejuvenation Centre and lead instructor of the Herbal School of Esoteric Knowledge. He teaches the core herbal modules online and leads the in-person practical in Saint Lucia.", img: "priestKailashHost" as const },
   { name: "Goddess Ronda Itopia Archer", role: "Co-founder", title: "Co-founder & Academic Coordinator, HSEK", quote: "Co-founder of the Herbal School of Esoteric Knowledge and an instrumental force behind the school's curriculum development and academic coordination. She ensures the highest standards of education and student support throughout the program.", img: "goddessItopia" as const },
 ];
 export const PLANS = [
@@ -69,10 +70,10 @@ export const PLANS = [
   { id: "four", name: "4 payments", per: 2075, count: 4, total: 8300, sched: "$2,075 today, then 3 monthly payments", flag: "Most flexible" },
 ];
 export const FAQS = [
-  { q: "Is this certification recognized?", a: "The Level 1 Herbal Physician Certification is issued by the Herbal School of Esoteric Knowledge (HSEK), an institution with over 21 years of practice. While herbal medicine regulation varies by country, our graduates practice in the Caribbean, United States, United Kingdom, Canada, and across Africa. The curriculum aligns with international standards in ethnobotany, phytotherapy, and traditional medicine. We recommend checking your local jurisdiction's requirements for herbal practice." },
+  { q: "Is this certification recognized?", a: "The Level 1 Herbal Physician Certification is issued by the Herbal School of Esoteric Knowledge (HSEK), the school of Mount Kailash. It is a school certificate, not a government licence. Rules for herbal practice differ from country to country, so please check your own country's requirements before you enrol; admissions can answer questions about the course itself." },
   { q: "Do I need prior experience?", a: "No prior experience is required. The program is designed for beginners, career changers, healthcare professionals expanding their toolkit, and anyone passionate about plant medicine. Phase 1 covers foundational subjects—history, academic English, and research methodology—before advancing to sciences and herbal mastery. We welcome students from all walks of life." },
   { q: "What if I can't attend the in-person portion?", a: "We understand travel requires planning. If you cannot attend the scheduled Part 2 immersion, you may defer to the next available cohort at no additional cost. Part 2 dates are offered multiple times per year. Contact admissions to arrange a reschedule—your Part 1 completion never expires." },
-  { q: "Are there payment plans?", a: "Yes. We offer four flexible payment options: Pay in Full ($7,400—save $900), 2 Payments of $4,000, 3 Payments of $2,766.67, or 4 Payments of $2,075. No credit check is required and all plans are interest-free. Payment plans are available for every student upon enrollment." },
+  { q: "Are there payment plans?", a: "Yes. The plans currently listed are: Pay in Full ($7,400), 2 Payments of $4,000, 3 Payments of $2,766.67, or 4 Payments of $2,075, all interest-free. Fees and plans are confirmed by admissions after your application is accepted, before you pay anything." },
   { q: "What's the time commitment?", a: "Part 1 (Online) requires approximately 10–15 hours per week, including live Wednesday sessions (90 minutes), Sunday presentations, and self-paced study. All sessions are recorded for flexible review. Part 2 (In-Person) is a full-time 10-day immersion at our campus in Marc, Castries, Saint Lucia." },
   { q: "Is there a refund policy?", a: "We offer a 30-day refund for the online portion (Part 1) if the program isn't the right fit. The Part 2 immersion deposit is non-refundable, as it secures your accommodation and materials. You may, however, defer your Part 2 attendance to a future cohort. Full refund terms are provided upon enrollment." },
 ];

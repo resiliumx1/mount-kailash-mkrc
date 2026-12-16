@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { liveAssets } from "@shared/lib/site";
 import { useTitle } from "@/lib/hooks";
-import { CAMPS, COHORT, ENROL, PART1, PART2, PLANS, admissions, money } from "@/lib/school";
+import { CAMPS, COHORT, PART1, PART2, PLANS, admissions, money } from "@/lib/school";
 import { Botanical, Ridge } from "@/components/Botanical";
 import { Icon, Img, Reveal, Stamp } from "@/components/ui";
 
@@ -93,7 +93,7 @@ export default function School() {
               ["Curriculum", `${PART1.length + PART2.length} modules · ${items} items`],
               ["Tuition", `${money(PLANS[0].total)} in full · from ${money(PLANS[3].per)} × 4`],
               ["Lead instructors", "Priest Kailash · Goddess Itopia Archer"],
-              ["Intake", COHORT.replace("Next cohort: ", "Next cohort ")],
+              ["Intake", COHORT],
             ].map(([k, v]) => (
               <div key={k} className="bg-canopy p-5"><dt className="font-mono text-[11px] uppercase tracking-[0.08em] text-sulfur">{k}</dt><dd className="mt-1.5 text-[17px] text-paper/90">{v}</dd></div>
             ))}
@@ -104,7 +104,7 @@ export default function School() {
       <section className="wrap flex flex-wrap items-center justify-between gap-6 py-16">
         <p className="max-w-[560px] font-display text-[26px] italic leading-[1.3] text-ink-soft">“Come learn to heal yourself that you can heal others.”</p>
         <div className="flex flex-wrap gap-3">
-          <a href={ENROL} target="_blank" rel="noreferrer" className="btn-ink">Apply <Icon.external className="h-4 w-4" /></a>
+          <Link to="/school/herbal-physician#apply" className="btn-ink">Apply <Icon.arrow className="h-4 w-4" /></Link>
           <a href={admissions} target="_blank" rel="noreferrer" className="btn-line"><Icon.whatsapp className="h-5 w-5" /> Admissions</a>
         </div>
       </section>

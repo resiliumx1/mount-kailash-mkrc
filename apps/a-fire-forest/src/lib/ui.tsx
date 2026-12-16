@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { Link } from "react-router-dom";
 import { useStore } from "@shared/lib/store";
 import { labelFor, site } from "@shared/lib/site";
+import { discount, isBestSeller } from "@shared/lib/policy";
+import { useReviewStats } from "@shared/lib/data";
 import type { Product } from "@shared/lib/types";
 import { IArrow, ICheck, IChevron, IFlame, IStar } from "./icons";
 
@@ -111,9 +113,23 @@ export function Btn({ to, href, onClick, v = "ember", size, children, className 
   return <button type={type} onClick={onClick} className={cls} disabled={disabled} aria-label={ariaLabel}>{children}</button>;
 }
 
+/* ---------------- motion ---------------- */
+/** Smooth scrolling only when the visitor has not asked for reduced motion. */
+export const scrollBehavior = (): ScrollBehavior =>
+  typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+export const scrollToId = (id: string, block: ScrollLogicalPosition = "start") =>
+  document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block });
+
 /* ---------------- prices ---------------- */
+/** On sale only when the real prices say so (the shared discount() rule). promotion_badge/text are never shown. */
 export function onSale(p: Pick<Product, "price_usd" | "original_price_usd">) {
-  return !!p.original_price_usd && !!p.price_usd && p.original_price_usd > p.price_usd;
+  return discount(p) !== null;
+}
+/** "Save 27.5%": the one discount wording used everywhere. */
+export function SaveTag({ p, className = "" }: { p: Pick<Product, "price_usd" | "original_price_usd">; className?: string }) {
+  const d = discount(p);
+  if (!d) return null;
+  return <span className={`inline-flex w-fit items-center rounded-full bg-char px-3 py-1 text-[14px] text-flame ${className}`}>Save {d.pct}</span>;
 }
 export function Price({ p, size = "md", showAlt = true }: { p: Product; size?: "sm" | "md" | "lg"; showAlt?: boolean }) {
   const { formatPrice, currency } = useStore();
@@ -124,7 +140,8 @@ export function Price({ p, size = "md", showAlt = true }: { p: Product; size?: "
   return (
     <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
       <span className={big}>{formatPrice(p)}</span>
-      {sale && orig ? <span className="text-[18px] text-stone line-through">{currency === "XCD" ? "EC$" : "$"}{Number(orig).toFixed(2)}</span> : null}
+      {sale && orig ? <span className="text-[18px] text-stone line-through"><span className="sr-only">Was </span>{currency === "XCD" ? "EC$" : "US$"}{Number(orig).toFixed(2)}</span> : null}
+      {sale && <SaveTag p={p} className="self-center" />}
       {showAlt && <span className="text-[16px] text-stone">{alt}</span>}
     </div>
   );
@@ -141,7 +158,7 @@ export function Plate({ p, size = "card", className = "", eager = false, glow = 
       style={{ background: size === "hero" ? "radial-gradient(circle at 50% 62%, #6a3a1a 0%, #2a1a10 42%, #111711 75%)" : "radial-gradient(circle at 50% 70%, #3a2a1c 0%, #161d17 70%)" }}>
       <span aria-hidden="true" className="rim absolute inset-x-[18%] bottom-[8%] h-[22%] rounded-full blur-2xl" style={{ background: `radial-gradient(closest-side, ${label}55, transparent)` }} />
       {p.image_url ? (
-        <img src={p.image_url} alt={p.name} loading={eager ? "eager" : "lazy"} decoding="async"
+        <img src={p.image_url} alt={p.name} loading={eager ? "eager" : "lazy"} decoding={eager ? "auto" : "async"}
           className={`obj relative aspect-square object-cover shadow-[0_24px_60px_-20px_rgba(0,0,0,.8)] ${inner} ${floating ? "float" : ""}`}
           style={{ background: "#e9e1d6" }} />
       ) : (
@@ -154,6 +171,8 @@ export function Plate({ p, size = "card", className = "", eager = false, glow = 
 export function ProductCard({ p, compact = false }: { p: Product; compact?: boolean }) {
   const { formatPrice } = useStore();
   const lab = labelFor(p.slug);
+  const stats = useReviewStats()[p.id];
+  const d = discount(p);
   return (
     <Link to={`/shop/${p.slug}`} className="card group flex flex-col gap-3 rounded-[20px] bg-moss p-3 pb-4 no-underline sm:gap-3.5 sm:rounded-[24px] sm:p-4 sm:pb-5">
       <Plate p={p} />
@@ -166,7 +185,13 @@ export function ProductCard({ p, compact = false }: { p: Product; compact?: bool
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-stone">
             <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: lab.color }} />
             {lab.use ?? p.product_categories?.name ?? "Remedy"}
-            {onSale(p) && <span className="rounded-full bg-char px-2.5 py-0.5 text-[12px] text-flame sm:ml-auto">On sale</span>}
+            {d && <span className="rounded-full bg-char px-2.5 py-0.5 text-[13px] text-flame sm:ml-auto">Save {d.pct}</span>}
+          </span>
+        )}
+        {!compact && (stats || isBestSeller(p)) && (
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-ash">
+            {stats && <><Stars value={stats.avg} size={13} /><span>{stats.count} review{stats.count === 1 ? "" : "s"}</span></>}
+            {isBestSeller(p) && <span className="text-flame">{stats ? "· " : ""}Best seller</span>}
           </span>
         )}
       </div>

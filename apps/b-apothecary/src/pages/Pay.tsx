@@ -36,9 +36,9 @@ export default function Pay() {
         <SampleBanner>Payment plans are private to each customer. This is a sample plan{planId ? <> for link <span className="font-mono">{planId}</span></> : null}; nothing is charged.</SampleBanner>
         <div className="overflow-hidden rounded-[28px] bg-white" style={{ boxShadow: "0 24px 60px -30px rgba(25,51,37,.35)" }}>
           <div className="flex flex-col gap-1 bg-deep p-6 text-cream">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-cream/70">Payment for</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-cream">Payment for</span>
             <span className="text-[24px]">{plan.customer}</span>
-            <span className="text-cream/80">{plan.pkg}</span>
+            <span className="text-cream">{plan.pkg}</span>
           </div>
           <div className="flex flex-col gap-3 border-b border-line p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -87,7 +87,7 @@ export default function Pay() {
             )}
           </div>
         </div>
-        <p className="m-0 text-center text-[14px] text-muted">Questions? Email <a className="underline" href={`mailto:${site.infoEmail}`}>{site.infoEmail}</a> · <Link to="/" className="underline">Back to site</Link></p>
+        <p className="m-0 text-center text-[14px] text-muted">Questions? Email <a className="underline" href={`mailto:${site.serviceEmail}`}>{site.serviceEmail}</a> · <Link to="/" className="underline">Back to site</Link></p>
       </div>
     </div>
   );

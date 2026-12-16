@@ -52,7 +52,8 @@ function useLive<T>(key: string, snapshot: T, load: () => PromiseLike<{ data: T 
 }
 
 const byOrder = <T extends { display_order?: number | null }>(a: T, b: T) => (a.display_order ?? 999) - (b.display_order ?? 999);
-const SPAM = /(hiv|herbal doctor|\+234|whats ?app|dr\.? ?\w+ ?herbal|spell)/i;
+/** Unrelated promotional spam (e.g. "herbal doctor" adverts). Genuine criticism, including low ratings, is never filtered. */
+const SPAM = /(hiv|herbal doctor|\+234|whats ?app|dr\.? ?\w+ ?herbal|spell|loan|crypto|bitcoin|https?:\/\/)/i;
 
 // ---------- Shop ----------
 export function useProducts(): Product[] {
@@ -91,6 +92,22 @@ export function useReviews(productId: string | undefined): Review[] {
   const live = useLive<Review[]>(`reviews:${productId}`, snap, () =>
     supabase.from("reviews_public").select("*").eq("product_id", productId ?? "").order("created_at", { ascending: false }) as never);
   return live.filter((r) => !SPAM.test(`${r.title ?? ""} ${r.content ?? ""}`));
+}
+
+/**
+ * Review count and average per product, from the same published-review source the product page uses,
+ * so the shop card and the product page always agree (the old site showed 95 on the card and 4 on the page).
+ */
+export function useReviewStats(): Record<string, { count: number; avg: number }> {
+  const live = useLive<Review[]>("reviews:all", reviewsSnap as unknown as Review[], () =>
+    supabase.from("reviews_public").select("id,product_id,rating,title,content") as never);
+  const out: Record<string, { count: number; avg: number }> = {};
+  for (const r of live) {
+    if (SPAM.test(`${r.title ?? ""} ${r.content ?? ""}`)) continue;
+    const s = (out[r.product_id] ??= { count: 0, avg: 0 });
+    s.avg = (s.avg * s.count + r.rating) / (s.count + 1); s.count += 1;
+  }
+  return out;
 }
 
 export function useRelatedProducts(product: Product | null | undefined, n = 4): Product[] {

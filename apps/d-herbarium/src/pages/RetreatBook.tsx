@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useRetreatDates, useRetreatTypes, useSoloTiers } from "@shared/lib/data";
 import { site } from "@shared/lib/site";
+import { retreatTerms } from "@shared/lib/policy";
 import { fmtDate, useTitle, usd } from "@/lib/hooks";
 import { soloQuote } from "@/lib/retreat";
 import { addDays, iso } from "@/components/MonthGrid";
@@ -102,6 +103,11 @@ export default function RetreatBook() {
               <div className="flex justify-between border-t border-ink pt-3 text-[20px]"><dt>Due now</dt><dd>{usd(due)}</dd></div>
               {pay === "deposit" && <div className="flex justify-between pt-1 text-[13px] text-ink-soft"><dt>Balance before arrival</dt><dd>{usd(total - due)}</dd></div>}
             </dl>
+            <ul className="mt-4 flex flex-col gap-1.5 border-t border-ink/20 pt-3 text-[13px] leading-[1.5] text-ink-soft">
+              <li><span className="text-ink">Venue:</span> {retreatTerms.venue}</li>
+              <li><span className="text-ink">Arrival:</span> {retreatTerms.arrival}</li>
+              <li><span className="text-ink">Cancellation:</span> {retreatTerms.cancellation}</li>
+            </ul>
             {tried && !ok && <p className="err mt-3" role="alert">Complete your details to continue.</p>}
             <button type="submit" className="btn-ink mt-5 w-full !min-h-[56px]"><Icon.lock className="h-5 w-5" />Pay {usd(due)} · preview</button>
             <p className="mt-3 text-center font-mono text-[12px] text-ink-soft">On the live site, card payment is processed by Authorize.net.</p>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { liveAssets, media } from "@shared/lib/site";
+import { liveAssets, media, site } from "@shared/lib/site";
 import { I, Reveal } from "../components/ui";
 import { useTitle } from "../lib/util";
 
@@ -11,7 +11,7 @@ const UBUNTU = "goddessitopia@theubuntumovement.com";
 const WA = "https://wa.me/13059429407";
 
 const ROLES = [
-  { k: "Community", org: "The Ubuntu Movement", role: "Founder & President", line: "“I am because we are.” The African philosophy of interconnectedness.", tone: "bg-[#c8682a] text-cream" },
+  { k: "Community", org: "The Ubuntu Movement", role: "Founder & President", line: "“I am because we are.” The African philosophy of interconnectedness.", tone: "bg-[#94461a] text-cream" },
   { k: "Commerce", org: "Mount Kailash Rejuvenation Centre", role: "Managing Director", line: "Nature's answer for optimum health and well being.", tone: "bg-green-leaf text-cream" },
   { k: "Education", org: "Mount Kailash Herbal School of Esoteric Knowledge", role: "Academic Coordinator", line: "Bridging ancient wisdom with modern herbal medicine training.", tone: "bg-gold text-green" },
 ];
@@ -52,7 +52,7 @@ export default function Goddess() {
         {/* portrait, editorial */}
         <div className="hidden lg:block lg:sticky lg:top-[92px]">
           <button type="button" onClick={() => setZoom(true)} className="block w-full overflow-hidden rounded-photo" aria-label="View full photo">
-            <img src={liveAssets.goddessItopia} alt={NAME} loading="eager" className="aspect-[4/5] w-full bg-green-soft object-cover" style={{ objectPosition: "50% 20%" }} />
+            <img decoding="async" src={liveAssets.goddessItopia} alt={NAME} loading="eager" className="aspect-[4/5] w-full bg-green-soft object-cover" style={{ objectPosition: "50% 20%" }} />
           </button>
           <p className="mt-4 font-serif text-[clamp(40px,4vw,64px)] leading-[0.95]">“She does not simply lead initiatives — <i className="text-gold">she cultivates ecosystems.</i>”</p>
         </div>
@@ -60,9 +60,9 @@ export default function Goddess() {
         {/* the card */}
         <article className="mx-auto w-full max-w-[480px] overflow-hidden rounded-[32px] bg-green-deep shadow-[0_30px_80px_-30px_rgba(0,0,0,.6)]">
           <header className="relative flex flex-col items-center gap-4 overflow-hidden px-6 pb-10 pt-12 text-center">
-            <div className="pulse pointer-events-none absolute left-1/2 top-16 h-64 w-64 -translate-x-1/2 rounded-full bg-gold/20 blur-3xl" aria-hidden />
-            <button type="button" onClick={() => setZoom(true)} className="relative rounded-full bg-[conic-gradient(#c8682a,#E9C27A,#3D715D,#c8682a)] p-[3px]" aria-label="View full photo">
-              <img src={liveAssets.goddessItopia} alt={NAME} className="h-44 w-44 rounded-full border-4 border-green-deep bg-green-soft object-cover" style={{ objectPosition: "50% 20%" }} />
+            <div className="pointer-events-none absolute left-1/2 top-16 h-64 w-64 -translate-x-1/2 rounded-full bg-gold/20 blur-3xl" aria-hidden />
+            <button type="button" onClick={() => setZoom(true)} className="relative rounded-full bg-gold p-[3px]" aria-label="View full photo">
+              <img decoding="async" src={liveAssets.goddessItopia} alt={NAME} className="h-44 w-44 rounded-full border-4 border-green-deep bg-green-soft object-cover" style={{ objectPosition: "50% 20%" }} />
             </button>
             <h1 className="relative m-0 font-serif text-[44px] font-normal leading-[1]">Goddess R <i className="text-gold">Itopia Archer</i></h1>
             <p className="relative m-0 text-[14px] uppercase tracking-[0.18em] text-mist">Sovereign Matriarch · Community Transformer · Healer</p>
@@ -90,10 +90,10 @@ export default function Goddess() {
             <ul className="m-0 grid list-none gap-3 p-0">
               {ROLES.map((r, i) => (
                 <Reveal as="li" key={r.org} delay={i * 0.06} className={`rounded-2xl p-5 ${r.tone}`}>
-                  <span className="text-[12px] uppercase tracking-[0.18em] opacity-80">{r.k}</span>
+                  <span className="text-[12px] uppercase tracking-[0.18em]">{r.k}</span>
                   <p className="m-0 mt-1 font-serif text-[24px] leading-tight">{r.org}</p>
                   <p className="m-0 mt-1 text-[15px] font-medium">{r.role}</p>
-                  <p className="m-0 mt-2 text-[14px] opacity-85">{r.line}</p>
+                  <p className="m-0 mt-2 text-[14px]">{r.line}</p>
                 </Reveal>
               ))}
             </ul>
@@ -106,7 +106,8 @@ export default function Goddess() {
                 ["US / Main", "+1 (305) 942-9407", `tel:${TEL}`],
                 ["Saint Lucia", "+1 (758) 285-5195", "tel:+17582855195"],
                 ["Ubuntu Movement", UBUNTU, `mailto:${UBUNTU}`],
-                ["Mount Kailash", MAIL, `mailto:${MAIL}`],
+                ["Orders and customer service", site.serviceEmail, `mailto:${site.serviceEmail}`],
+                ["Mount Kailash (direct)", MAIL, `mailto:${MAIL}`],
                 ["Website", "mountkailashslu.com", "https://mountkailashslu.com"],
               ].map(([k, v, h]) => (
                 <li key={k}><a href={h} className="flex min-h-[56px] items-center justify-between gap-4 px-4 hover:text-gold"><span className="text-mist">{k}</span><span className="break-all text-right">{v}</span></a></li>
@@ -120,7 +121,7 @@ export default function Goddess() {
             <a href={WA} target="_blank" rel="noreferrer" className="btn btn-ghost w-full">{I.whatsapp({ size: 16 })} WhatsApp</a>
           </div>
           <footer className="flex items-center justify-center gap-3 border-t border-cream/10 px-5 py-5 text-[13px] text-mist">
-            <img src={media.logoCream} alt="" className="h-8 w-8" /> The Ubuntu Movement · Mount Kailash Rejuvenation Centre
+            <img decoding="async" src={media.logoCream} alt="" className="h-8 w-8" /> The Ubuntu Movement · Mount Kailash Rejuvenation Centre
           </footer>
         </article>
       </section>
@@ -128,7 +129,7 @@ export default function Goddess() {
       <AnimatePresence>
         {zoom && (
           <motion.div role="dialog" aria-modal="true" aria-label="Photo" className="fixed inset-0 z-[70] grid place-items-center bg-black/90 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setZoom(false)}>
-            <img src={liveAssets.goddessItopia} alt={NAME} className="max-h-[86vh] max-w-full rounded-2xl object-contain" />
+            <img decoding="async" src={liveAssets.goddessItopia} alt={NAME} className="max-h-[86vh] max-w-full rounded-2xl object-contain" />
             <button type="button" autoFocus className="absolute right-4 top-4 flex h-11 items-center gap-2 rounded-full bg-cream px-4 text-green" onClick={() => setZoom(false)}>{I.close({ size: 18 })} Close</button>
           </motion.div>
         )}

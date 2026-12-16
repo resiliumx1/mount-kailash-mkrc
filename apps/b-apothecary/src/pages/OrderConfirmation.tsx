@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { useProducts } from "@shared/lib/data";
 import { useStore } from "@shared/lib/store";
 import { site } from "@shared/lib/site";
+import { delivery } from "@shared/lib/policy";
 import { Plate, PreviewBadge, Reveal } from "../components/bits";
 import { Icon } from "../components/Icon";
 import { LAST_ORDER_KEY } from "./Checkout";
@@ -29,7 +30,7 @@ export default function OrderConfirmation() {
         <div className="relative flex max-w-[620px] flex-col gap-5">
           <span className="grid h-14 w-14 place-items-center rounded-full bg-deep text-white"><Icon name="check" size={28} stroke={2.4} /></span>
           <h1 className="h-xl m-0 text-[clamp(44px,6vw,80px)]">Thank you for your order{order?.name ? `, ${order.name.split(" ")[0]}` : ""}.</h1>
-          <p className="lede m-0">Your payment was received and your order is now being prepared.</p>
+          <p className="lede m-0">On the live site this is where your paid order is confirmed. This preview took no payment.</p>
           <div className="flex flex-col gap-1 self-start rounded-2xl bg-white px-5 py-4"><span className="eyebrow text-muted">Order number</span><span className="font-mono text-[22px]">{orderNumber ?? "—"}</span></div>
           <PreviewBadge className="self-start bg-white/60" />
         </div>
@@ -55,7 +56,7 @@ export default function OrderConfirmation() {
           </div>
           <div className="flex flex-col gap-3 self-start rounded-[24px] bg-deep p-6 text-cream">
             <span className="flex justify-between"><span>Items</span><span className="tabular-nums">{format(order.subtotal)}</span></span>
-            <span className="flex justify-between text-[#c9d6ce]"><span>Shipping</span><span className="tabular-nums">{order.shipping ? format(order.shipping) : "Free"}</span></span>
+            <span className="flex justify-between gap-3 text-[#c9d6ce]"><span>{delivery.options.find((o) => o.id === order.method)?.label ?? "Delivery"}</span><span className="tabular-nums">{order.shipping ? format(order.shipping) : "Free"}</span></span>
             <span className="h-px bg-cream/20" />
             <span className="flex justify-between text-[22px]"><span>Total</span><span className="tabular-nums">{format(order.total)}</span></span>
             {order.email && <span className="text-[14px] text-[#c9d6ce]">On the live site a confirmation email goes to {order.email}.</span>}
@@ -68,7 +69,7 @@ export default function OrderConfirmation() {
         <Link to="/shop" className="btn-line">Continue shopping</Link>
         <Link to="/account/orders" className="btn-deep">View my orders</Link>
       </div>
-      <p className="mt-8 text-[15px] text-muted">Questions? Contact us at <a href={`mailto:${site.infoEmail}`} className="underline">{site.infoEmail}</a></p>
+      <p className="mt-8 text-[15px] text-muted">Questions? Contact us at <a href={`mailto:${site.serviceEmail}`} className="underline">{site.serviceEmail}</a></p>
     </div>
   );
 }

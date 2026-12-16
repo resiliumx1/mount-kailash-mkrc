@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useConsultationServices, useWebinars } from "@shared/lib/data";
 import { liveAssets, media, site } from "@shared/lib/site";
 import type { Webinar } from "@shared/lib/types";
-import { ArrowLink, Btn, Chip, Eyebrow, Field, FireBackdrop, PreviewDone, Reveal, Words, isEmail, useTitle } from "../lib/ui";
+import { ArrowLink, Btn, Chip, Eyebrow, Field, FireBackdrop, PreviewDone, Reveal, Words, isEmail, useTitle, scrollBehavior } from "../lib/ui";
 import { IClock, IClose, ILeaf, IPlay, ISearch, IVideo, IYouTube } from "../lib/icons";
 
 const CATS: { id: string; label: string; desc: string }[] = [
@@ -22,7 +22,7 @@ function Card({ w, onPlay, wide = false }: { w: Webinar; onPlay: (w: Webinar) =>
   return (
     <button type="button" onClick={() => onPlay(w)} className={`card ph group flex flex-col gap-3 text-left ${wide ? "" : "w-[78vw] shrink-0 snap-start sm:w-[340px]"}`}>
       <span className="relative block overflow-hidden rounded-[18px] bg-moss2">
-        <img src={thumb(w)} alt="" loading="lazy" className="aspect-video w-full object-cover" />
+        <img src={thumb(w)} alt="" loading="lazy" decoding="async" className="aspect-video w-full object-cover" />
         <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-gradient-to-t from-night/70 to-transparent">
           <span className="grid h-14 w-14 place-items-center rounded-full bg-ember/90 text-coal transition-transform duration-300 group-hover:scale-110"><IPlay size={22} /></span>
         </span>
@@ -94,7 +94,7 @@ export default function Webinars() {
           <Words text="Your healing journey starts with knowledge." glowLast className="m-0 max-w-5xl text-[clamp(48px,7vw,112px)] font-light leading-[0.94] tracking-[-0.03em]" />
           <p className="fade m-0 max-w-2xl text-[20px] leading-relaxed text-body" style={{ animationDelay: "1.2s" }}>Rt Hon Priest Kailash K Leonce and the Mount Kailash team share their herbal wisdom through free webinars you can watch any time.</p>
           <div className="fade flex flex-wrap gap-3" style={{ animationDelay: "1.4s" }}>
-            <Btn size="lg" onClick={() => document.getElementById("archive")?.scrollIntoView({ behavior: "smooth" })}>Browse sessions</Btn>
+            <Btn size="lg" onClick={() => document.getElementById("archive")?.scrollIntoView({ behavior: scrollBehavior() })}>Browse sessions</Btn>
             <Btn size="lg" v="ghost" href={site.youtube} ext><IYouTube size={20} /> YouTube channel</Btn>
           </div>
         </div>
@@ -104,7 +104,7 @@ export default function Webinars() {
         <section className="wrap grid items-center gap-10 py-24 lg:grid-cols-[1.3fr_1fr]">
           <Reveal>
             <button type="button" onClick={() => setPlaying(featured)} className="ph group relative block w-full overflow-hidden rounded-[28px] bg-moss2 text-left">
-              <img src={thumb(featured)} alt="" loading="lazy" className="aspect-video w-full object-cover" />
+              <img src={thumb(featured)} alt="" loading="lazy" decoding="async" className="aspect-video w-full object-cover" />
               <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-night/30"><span className="pulse grid h-20 w-20 place-items-center rounded-full bg-ember text-coal"><IPlay size={30} /></span></span>
               <span className="sr-only">Play {clean(featured.title)}</span>
             </button>
@@ -155,7 +155,7 @@ export default function Webinars() {
       {/* host */}
       <section className="bg-moss2 px-site py-24">
         <div className="mx-auto grid max-w-[1248px] items-center gap-12 lg:grid-cols-[1fr_1.3fr]">
-          <Reveal className="ph overflow-hidden rounded-[400px_400px_28px_28px]"><img src={liveAssets.priestKailashHost} alt="Rt Hon Priest Kailash K Leonce at the ridge in Saint Lucia" loading="lazy" className="aspect-[4/5] w-full object-cover" style={{ background: "#161d17" }} /></Reveal>
+          <Reveal className="ph overflow-hidden rounded-[400px_400px_28px_28px]"><img src={liveAssets.priestKailashHost} alt="Rt Hon Priest Kailash K Leonce at the ridge in Saint Lucia" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" style={{ background: "#161d17" }} /></Reveal>
           <div className="flex flex-col gap-5">
             <Eyebrow>Your host and guide</Eyebrow>
             <h2 className="m-0 text-[clamp(36px,4vw,60px)] font-light leading-none tracking-[-0.02em]">Rt Hon Priest Kailash K Leonce</h2>

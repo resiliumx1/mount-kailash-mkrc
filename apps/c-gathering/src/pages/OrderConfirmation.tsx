@@ -31,7 +31,7 @@ export default function OrderConfirmation() {
           </div>
         </div>
         <figure className="m-0">
-          <img src={sm(media.chefFoldingPatties)} alt="The chef smiling as he folds patties" className="aspect-[4/5] w-full rounded-photo object-cover" />
+          <img decoding="async" src={sm(media.chefFoldingPatties)} alt="The chef smiling as he folds patties" className="aspect-[4/5] w-full rounded-photo object-cover" />
           <figcaption className="mt-2 text-[14px] text-mist-dim">Packed by hand, the same hands that cook for the retreat.</figcaption>
         </figure>
       </section>
@@ -44,7 +44,7 @@ export default function OrderConfirmation() {
               <ul className="m-0 mt-6 list-none border-t border-green/15 p-0">
                 {items.map((l) => (
                   <li key={l.id} className="flex items-center gap-5 border-b border-green/15 py-4">
-                    <span className="h-16 w-16 flex-none overflow-hidden rounded-full bg-white">{l.image && <img src={l.image} alt="" className="h-full w-full object-contain p-1.5" />}</span>
+                    <span className="h-16 w-16 flex-none overflow-hidden rounded-full bg-white">{l.image && <img decoding="async" src={l.image} alt="" className="h-full w-full object-contain p-1.5" />}</span>
                     <Link to={`/shop/${l.slug}`} className="flex-1 font-serif text-[24px] leading-tight hover:underline">{l.name}</Link>
                     <span className="text-[15px] text-ink-soft">× {l.qty}</span>
                     <span className="w-24 text-right text-[16px]">{money(l.each * l.qty)}</span>

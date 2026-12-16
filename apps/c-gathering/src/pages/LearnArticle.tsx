@@ -25,7 +25,7 @@ export default function LearnArticle() {
             <Link to="/webinars" className="btn btn-ghost">Watch the free webinars</Link>
           </div>
         </div>
-        <img src={sm(media.healerRootCalabash)} alt="A healer holding a root over a calabash" loading="eager" className="aspect-[4/5] w-full rounded-photo bg-green-soft object-cover" />
+        <img decoding="async" src={sm(media.healerRootCalabash)} alt="A healer holding a root over a calabash" loading="eager" className="aspect-[4/5] w-full rounded-photo bg-green-soft object-cover" />
       </section>
     );
   }
@@ -40,7 +40,7 @@ export default function LearnArticle() {
         {a.excerpt && <p className="lede mt-6">{a.excerpt}</p>}
         <p className="mt-6 text-[15px] text-mist">{[a.author && `By ${a.author}`, a.published_date && `Published ${fmtLong(a.published_date)}`, updated && `Updated ${fmtLong(updated)}`].filter(Boolean).join(" · ")}</p>
       </header>
-      {a.cover_image && <div className="wrap max-w-[1100px]"><img src={a.cover_image} alt="" loading="eager" className="max-h-[520px] w-full rounded-photo object-cover" /></div>}
+      {a.cover_image && <div className="wrap max-w-[1100px]"><img decoding="async" src={a.cover_image} alt="" loading="eager" className="max-h-[520px] w-full rounded-photo object-cover" /></div>}
       <div className="bg-cream text-green on-cream mt-12">
         <div className="prose-mk wrap max-w-[760px] py-16 text-[19px] leading-[1.75] text-ink sm:py-20"><Markdown src={body} /></div>
       </div>

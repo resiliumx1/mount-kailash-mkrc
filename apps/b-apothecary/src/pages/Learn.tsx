@@ -69,7 +69,7 @@ export default function Learn() {
                   const p = needPalette(c.slug);
                   return (
                     <Reveal key={c.id} delay={(i % 2) * 0.04}>
-                      <Link to={`/shop?need=${c.slug}`} className="tile flex min-h-[96px] items-center justify-between gap-3 rounded-[22px] p-5" style={{ background: p.tint }}>
+                      <Link to={`/shop?condition=${c.slug}`} className="tile flex min-h-[96px] items-center justify-between gap-3 rounded-[22px] p-5" style={{ background: p.tint }}>
                         <span className="flex flex-col">
                           <span className="text-[19px] leading-tight">{c.name}</span>
                           <span className="text-[14px] text-moss">{NEED_SHORT[c.slug] ?? ""}</span>

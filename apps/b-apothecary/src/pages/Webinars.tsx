@@ -7,7 +7,7 @@ import { SECTION, palette, type Palette } from "../lib/colour";
 import { useTitle, fmtDate } from "../lib/ui";
 import { PageHero, VideoModal, SectionHead } from "../components/Page";
 import { Icon } from "../components/Icon";
-import { Jump, PreviewSent, Reveal } from "../components/bits";
+import { Jump, PreviewSent, Reveal, scrollBehavior } from "../components/bits";
 
 const C = SECTION.webinars;
 
@@ -23,7 +23,7 @@ const CATS: { key: string; label: string; c: Palette; blurb: string }[] = [
 const catOf = (k: string | null) => CATS.find((c) => c.key === k) ?? CATS[CATS.length - 1];
 
 const tidy = (t: string) =>
-  t.replace(/^copy of\s+/i, "").replace(/^Priest Kailash Student Testi.*$/i, "Student testimony").replace(/\s+/g, " ").trim() || "Webinar replay";
+  t.replace(/^copy of\s+/i, "").replace(/^.*zoom meeting\s*$/i, "Live session with Priest Kailash").replace(/^Priest Kailash Student Testi.*$/i, "Student testimony").replace(/\s+/g, " ").trim() || "Webinar replay";
 const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 function VideoCard({ v, onPlay, i }: { v: Webinar; onPlay: (v: Webinar) => void; i: number }) {
@@ -32,7 +32,7 @@ function VideoCard({ v, onPlay, i }: { v: Webinar; onPlay: (v: Webinar) => void;
     <Reveal delay={(i % 3) * 0.05} className="h-full">
       <button type="button" onClick={() => onPlay(v)} className="lift group flex h-full w-full flex-col overflow-hidden rounded-[24px] bg-white text-left" style={{ boxShadow: "0 1px 0 #e6e0d8" }}>
         <span className="relative block aspect-video overflow-hidden" style={{ background: cat.c.tint }}>
-          <img src={thumb(v.youtube_video_id)} alt="" loading="lazy" className="zoom absolute inset-0 h-full w-full object-cover" />
+          <img src={thumb(v.youtube_video_id)} alt="" loading="lazy" decoding="async" className="zoom absolute inset-0 h-full w-full object-cover" />
           <span className="absolute inset-0 grid place-items-center">
             <span className="grid h-14 w-14 place-items-center rounded-full text-white shadow-lg transition-transform duration-300 group-hover:scale-110" style={{ background: cat.c.solid }}><Icon name="play" size={22} /></span>
           </span>
@@ -44,7 +44,7 @@ function VideoCard({ v, onPlay, i }: { v: Webinar; onPlay: (v: Webinar) => void;
           </span>
           <span className="line-clamp-2 text-[19px] leading-snug tracking-[-0.005em]">{tidy(v.title)}</span>
           {v.description && <span className="line-clamp-2 text-[15px] text-muted">{v.description}</span>}
-          <span className="mt-auto flex items-center gap-2 pt-1 text-[15px] font-medium" style={{ color: cat.c.ink }}>Watch now <Icon name="arrow" size={16} /></span>
+          <span className="mt-auto flex items-center gap-2 pt-1 text-[15px] font-medium" style={{ color: cat.c.ink }}>Watch the recording <Icon name="play" size={14} /></span>
         </span>
       </button>
     </Reveal>
@@ -92,15 +92,15 @@ export default function Webinars() {
         c={C}
         kicker="Free video library"
         title={<>Your healing journey starts with <em className="font-normal" style={{ color: C.ink }}>knowledge.</em></>}
-        lede={<>Replays of Rt. Hon. Priest Kailash K. Leonce and the Mount Kailash team, sharing two decades of herbal practice from the mountains of Saint Lucia. Free to watch, any time, on any device.</>}
+        lede={<>Recorded talks by Rt. Hon. Priest Kailash K. Leonce and the Mount Kailash team on herbal practice from the mountains of Saint Lucia. Every replay plays from YouTube, free, any time.</>}
         imgNode={
-          <button type="button" onClick={() => document.getElementById("library")?.scrollIntoView({ behavior: "smooth" })} className="lift group relative block aspect-[5/4] w-full overflow-hidden rounded-[32px] text-left" style={{ background: C.base + "33" }} aria-label="Browse the replay library">
-            <img src={liveAssets.webinarFeatured} alt="Priest Kailash teaching a Mount Kailash webinar" className="zoom absolute inset-0 h-full w-full object-cover" />
+          <button type="button" onClick={() => document.getElementById("library")?.scrollIntoView({ behavior: scrollBehavior() })} className="lift group relative block aspect-[5/4] w-full overflow-hidden rounded-[32px] text-left" style={{ background: C.base + "33" }} aria-label="Browse the replay library">
+            <img src={liveAssets.webinarFeatured} alt="The Mount Kailash symposium tent and stage" className="zoom absolute inset-0 h-full w-full object-cover" />
             <span className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-[20px] bg-paper/95 p-4 backdrop-blur">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full text-white" style={{ background: C.solid }}><Icon name="play" size={20} /></span>
               <span className="flex flex-col">
-                <span className="eyebrow" style={{ color: C.ink }}>Featured topic</span>
-                <span className="text-[17px] leading-snug">Reproductive wellness: nature's approach to hormonal balance</span>
+                <span className="eyebrow" style={{ color: C.ink }}>The replay library</span>
+                <span className="text-[17px] leading-snug">Browse every recorded session by topic</span>
               </span>
             </span>
           </button>
@@ -116,7 +116,7 @@ export default function Webinars() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {CATS.map((c, i) => (
             <Reveal key={c.key} delay={(i % 3) * 0.05}>
-              <button type="button" onClick={() => { setCat(c.key); setShown(12); document.getElementById("library")?.scrollIntoView({ behavior: "smooth" }); }}
+              <button type="button" onClick={() => { setCat(c.key); setShown(12); document.getElementById("library")?.scrollIntoView({ behavior: scrollBehavior() }); }}
                 className="tile flex h-full min-h-[150px] w-full flex-col gap-2 rounded-[24px] p-6 text-left" style={{ background: c.c.tint }}>
                 <span className="flex items-center justify-between">
                   <span className="text-[24px] leading-tight tracking-[-0.01em]">{c.label}</span>
@@ -151,7 +151,7 @@ export default function Webinars() {
                 <button key={c.key} type="button" aria-pressed={on} onClick={() => { setCat(c.key); setShown(12); }}
                   className="chip shrink-0 whitespace-nowrap transition-colors" style={on ? { background: c.c.solid, color: "#fff", borderColor: c.c.solid } : { borderColor: "#e6e0d8" }}>
                   {c.key !== "all" && <span className="inline-block h-2 w-2 rounded-full" style={{ background: on ? "#fff" : c.c.base }} />}
-                  {c.label}{c.key !== "all" && <span className="opacity-70">{counts[c.key]}</span>}
+                  {c.label}{c.key !== "all" && <span>{counts[c.key]}</span>}
                 </button>
               );
             })}
@@ -183,7 +183,7 @@ export default function Webinars() {
         <SectionHead kicker="Why it's free" title="Healing knowledge belongs to everyone." lede="Priest Kailash made these sessions free so that no one has to pay to learn how to care for their own body." c={C} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { t: "Rooted in tradition", b: "Two decades of Caribbean herbal practice.", c: palette("#6C8A1E"), i: "leaf" },
+            { t: "Rooted in tradition", b: "Caribbean herbal practice, explained plainly.", c: palette("#6C8A1E"), i: "leaf" },
             { t: "Taught by the founder", b: "Sessions led by Priest Kailash and the Mount Kailash team.", c: palette("#6A4BA8"), i: "book" },
             { t: "Always free", b: "No subscription and no paywall.", c: palette("#E2B52C", 0.24), i: "check" },
             { t: "Watch anywhere", b: "Replays on any device, at your own pace.", c: palette("#0F7F93"), i: "globe" },
@@ -203,13 +203,13 @@ export default function Webinars() {
       <section className="wrap grid gap-10 pb-20 lg:grid-cols-[1fr_1.1fr] lg:items-center">
         <Reveal>
           <div className="relative aspect-[4/5] overflow-hidden rounded-[32px]" style={{ background: C.tint }}>
-            <img src={liveAssets.priestKailashHost} alt="Rt. Hon. Priest Kailash K. Leonce, founder of Mount Kailash Rejuvenation Centre" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={liveAssets.priestKailashHost} alt="Rt. Hon. Priest Kailash K. Leonce, founder of Mount Kailash Rejuvenation Centre" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
           </div>
         </Reveal>
         <Reveal className="flex flex-col gap-5">
           <span className="eyebrow" style={{ color: C.ink }}>Your host</span>
           <h2 className="h-lg m-0">{site.founder}</h2>
-          <p className="lede m-0">Founder of Mount Kailash Rejuvenation Centre. For over two decades he has studied and practised herbal medicine in the mountains of Saint Lucia, and he started these webinars so that the teaching would never sit behind a paywall.</p>
+          <p className="lede m-0">Founder of Mount Kailash Rejuvenation Centre. He practises herbal medicine in the mountains of Saint Lucia and started these webinars so that the teaching would never sit behind a paywall.</p>
           <div className="flex flex-wrap gap-2">
             {["Herbal medicine", "Nutrition", "Holistic wellness"].map((t) => <span key={t} className="chip" style={{ borderColor: C.ink, color: C.ink }}>{t}</span>)}
           </div>
@@ -228,12 +228,12 @@ export default function Webinars() {
         <div className="wrap rounded-[32px] py-14 sm:py-16" style={{ background: SECTION.consult.solid }}>
           <div className="grid gap-8 text-white lg:grid-cols-[1.4fr_1fr] lg:items-center">
             <div className="flex flex-col gap-4">
-              <span className="eyebrow text-white/80">Go deeper, one to one</span>
-              <h2 className="h-lg m-0 text-white">Book a private hour with Priest Kailash.</h2>
-              <p className="lede m-0 text-white/85">The webinars are the teaching. A consultation is your own protocol, built around your history. Online, or in person in Saint Lucia.</p>
+              <span className="eyebrow text-white">Go deeper, one to one</span>
+              <h2 className="h-lg m-0 text-white">Book a private consultation with Priest Kailash.</h2>
+              <p className="lede m-0 text-white">The webinars are the teaching. A consultation is your own guidance, built around your history. Book online by video, or ask the team about an in-person visit in Saint Lucia.</p>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">
-              <Link to="/consultations" className="btn bg-white text-deep">Reserve a session <Icon name="arrow" size={18} /></Link>
+              <Link to="/consultations" className="btn bg-white text-deep">Book a consultation <Icon name="arrow" size={18} /></Link>
               <a href={site.whatsappLink("Hello, I watched a webinar and I'd like to ask about a consultation.")} target="_blank" rel="noreferrer" className="btn border border-white/60 text-white">Ask on WhatsApp</a>
             </div>
           </div>
@@ -250,7 +250,7 @@ export default function Webinars() {
         <Notify />
       </section>
 
-      {play && <VideoModal src={`https://www.youtube.com/embed/${play.youtube_video_id}?autoplay=1&rel=0`} title={tidy(play.title)} onClose={() => setPlay(null)} />}
+      {play && <VideoModal src={`https://www.youtube.com/embed/${play.youtube_video_id}?autoplay=1&rel=0`} title={tidy(play.title)} onClose={() => setPlay(null)} external={`https://www.youtube.com/watch?v=${play.youtube_video_id}`} />}
     </>
   );
 }

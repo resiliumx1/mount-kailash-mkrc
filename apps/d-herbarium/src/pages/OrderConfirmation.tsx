@@ -17,11 +17,11 @@ export default function OrderConfirmation() {
   const products = useProducts();
   const { clear, lines } = useStore();
   const [snap] = useState<Snap | null>(() => { try { return JSON.parse(sessionStorage.getItem("mk-d-last-order") || "null"); } catch { return null; } });
-  // the preview "order" empties the basket, as a real one would
+  // the preview "order" empties the cart, as a real one would
   useEffect(() => { if (snap && lines.length) clear(); }, []);
   const fmt = (n: number) => `${snap?.currency === "XCD" ? "EC$" : "US$"}${n.toFixed(2)}`;
   const preview = orderNumber.startsWith("PREVIEW");
-  const methodLabel = snap?.method === "pickup" ? "Pickup at Mount Kailash" : snap?.method === "local" ? "Local delivery, Saint Lucia" : snap?.method === "intl" ? `International shipping to ${snap.country}` : "Digital delivery";
+  const methodLabel = snap?.method === "pickup" ? "Pickup in Saint Lucia" : snap?.method === "local" ? "Local delivery, Saint Lucia" : snap?.method === "international" ? `International shipping to ${snap.country}` : "Digital delivery";
 
   return (
     <section className="wrap grid gap-14 pb-24 pt-8 lg:grid-cols-[1fr_440px]">
@@ -35,7 +35,7 @@ export default function OrderConfirmation() {
           {!snap?.email && <p className="max-w-[360px] text-[15px] text-ink-soft">Keep this order number. You can look up your order anytime from your account.</p>}
         </div>
         <div className="flex flex-wrap gap-3"><Link to="/shop" className="btn-line">Continue browsing</Link><Link to="/account" className="btn-ink">View my orders</Link></div>
-        <p className="text-[15px] text-ink-soft">Questions? Write to <a href={`mailto:${site.email}`} className="link-u">{site.email}</a> or <a href={site.whatsappLink(`Hello, a question about order ${orderNumber}.`)} target="_blank" rel="noreferrer" className="link-u">message us on WhatsApp</a>.</p>
+        <p className="text-[15px] text-ink-soft">Questions? Write to <a href={`mailto:${site.serviceEmail}`} className="link-u">{site.serviceEmail}</a> or <a href={site.whatsappLink(`Hello, a question about order ${orderNumber}.`)} target="_blank" rel="noreferrer" className="link-u">message us on WhatsApp</a>.</p>
       </div>
       <aside className="relative bg-card p-6 shadow-[0_20px_44px_rgba(29,42,34,.12)] sm:p-8">
         <span className="tape -top-2.5 left-10" aria-hidden />

@@ -32,7 +32,6 @@ button { -webkit-tap-highlight-color: transparent; }
 @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(232,163,107,.6) } 100% { box-shadow: 0 0 0 22px rgba(232,163,107,0) } }
 @keyframes bump { 0% { transform: scale(1) } 35% { transform: scale(1.35) } 100% { transform: scale(1) } }
 @keyframes spin { to { transform: rotate(360deg) } }
-@keyframes ember-btn { 0%, 100% { box-shadow: 0 0 0 0 rgba(232,163,107,0), 0 10px 30px -12px rgba(232,163,107,.55) } 50% { box-shadow: 0 0 26px 2px rgba(255,150,70,.35), 0 10px 30px -12px rgba(232,163,107,.7) } }
 @keyframes draw { to { stroke-dashoffset: 0 } }
 
 .kb { animation: kb 26s ease-in-out infinite alternate; will-change: transform; }
@@ -70,13 +69,13 @@ button { -webkit-tap-highlight-color: transparent; }
 .ph img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
 .ph:hover img { transform: scale(1.06); }
 
-/* primary actions carry an ember glow */
-.btn-ember { background: #E8A36B; color: #1a120b; transition: background-color .3s, transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s; box-shadow: 0 10px 30px -12px rgba(232,163,107,.55); }
-.btn-ember:hover { background: #F0B27E; animation: ember-btn 2.2s ease-in-out infinite; }
+/* solid buttons: one fill colour, no gradient or glow (review D2) */
+.btn-ember { background: #E8A36B; color: #1a120b; transition: background-color .3s, transform .3s cubic-bezier(.2,.7,.2,1); }
+.btn-ember:hover { background: #F0B27E; }
 .btn-ember:active { transform: translateY(1px) scale(.99); }
 .btn-ember:disabled { background: #5b4a3c; color: #cbbfb2; box-shadow: none; animation: none; cursor: not-allowed; }
 .btn-cream { background: #F4EFEA; color: #0d120e; transition: background-color .3s, box-shadow .3s; }
-.btn-cream:hover { background: #fff; box-shadow: 0 0 34px -6px rgba(255,197,143,.55); }
+.btn-cream:hover { background: #fff; }
 .btn-ghost { border: 1px solid rgba(244,239,234,.5); color: #F4EFEA; transition: border-color .3s, color .3s, background-color .3s; }
 .btn-ghost:hover { border-color: #E8A36B; color: #FFC58F; background: rgba(232,163,107,.06); }
 

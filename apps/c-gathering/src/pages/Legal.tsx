@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { Markdown, slugify } from "../components/Markdown";
 import { I } from "../components/ui";
 import { PRIVACY, TERMS } from "../lib/legal";
+import { delivery, returnsPolicy } from "@shared/lib/policy";
+import { site } from "@shared/lib/site";
 import { useTitle } from "../lib/util";
 
 export default function Legal({ kind }: { kind: "privacy" | "terms" }) {
@@ -47,13 +49,33 @@ export default function Legal({ kind }: { kind: "privacy" | "terms" }) {
         </nav>
         <article className="prose-mk max-w-[760px] text-[18px] leading-[1.75] text-ink [&_h2]:scroll-mt-[92px]">
           <div className="mb-10 font-serif text-[clamp(24px,2.2vw,30px)] leading-[1.3] text-green"><Markdown src={intro} /></div>
+          {kind === "terms" && <AtAGlance />}
           <Markdown src={rest} />
           <div className="mt-14 flex flex-wrap gap-3 border-t border-green/15 pt-8 not-prose">
             <Link to="/" className="btn btn-green ![text-decoration:none]">{I.arrowL({ size: 16 })} Back to home</Link>
-            <a href="mailto:info@mountkailashslu.com" className="btn btn-ghost-dark ![text-decoration:none]">{I.mail({ size: 16 })} info@mountkailashslu.com</a>
+            <a href={`mailto:${site.serviceEmail}`} className="btn btn-ghost-dark ![text-decoration:none]">{I.mail({ size: 16 })} {site.serviceEmail}</a>
           </div>
         </article>
       </div>
+    </div>
+  );
+}
+
+/** Plain-language shipping and returns, linked from the product page, cart, checkout and footer (review S5, L5). */
+function AtAGlance() {
+  return (
+    <div className="mb-14 grid gap-6 not-prose">
+      <section id="shipping" aria-labelledby="shipping-h" className="scroll-mt-[92px] rounded-[24px] bg-cream-card p-6 sm:p-8">
+        <h2 id="shipping-h" className="!mt-0">Shipping and delivery</h2>
+        <ul>
+          {delivery.options.map((o) => <li key={o.id}><b>{o.label}: {o.price}.</b> {o.detail}.</li>)}
+        </ul>
+        <p className="!mb-0 text-[16px] text-ink-soft">{delivery.defaultNote}</p>
+      </section>
+      <section id="returns" aria-labelledby="returns-h" className="scroll-mt-[92px] rounded-[24px] bg-cream-card p-6 sm:p-8">
+        <h2 id="returns-h" className="!mt-0">Returns and refunds</h2>
+        <ul className="!mb-0">{returnsPolicy.points.map((x) => <li key={x}>{x}</li>)}</ul>
+      </section>
     </div>
   );
 }

@@ -20,7 +20,7 @@ export function PageHero({ c, kicker, title, lede, children, img, imgAlt, imgNod
           <div className="pop relative" style={{ animationDelay: "120ms" }}>
             {imgNode ?? (
               <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] sm:aspect-[5/4] lg:aspect-[4/5]" style={{ background: c.base + "33" }}>
-                <img src={img} alt={imgAlt ?? ""} loading={eager ? "eager" : "lazy"} className="absolute inset-0 h-full w-full object-cover" />
+                <img src={img} alt={imgAlt ?? ""} loading={eager ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
               </div>
             )}
           </div>
@@ -53,7 +53,7 @@ export function Faq({ items, c, title = "Questions, answered" }: { items: { q: s
   );
 }
 
-export function VideoModal({ src, title, onClose }: { src: string; title: string; onClose: () => void }) {
+export function VideoModal({ src, title, onClose, external }: { src: string; title: string; onClose: () => void; external?: string }) {
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", k); document.body.style.overflow = "hidden";
@@ -66,6 +66,7 @@ export function VideoModal({ src, title, onClose }: { src: string; title: string
           <iframe src={src} title={title} className="h-full w-full" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
         </div>
         <button type="button" onClick={onClose} className="absolute -top-14 right-0 grid h-12 w-12 place-items-center rounded-full bg-cream text-deep" aria-label="Close video"><Icon name="close" /></button>
+        {external && <a href={external} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-[15px] text-cream underline">Watch on YouTube<Icon name="external" size={14} /></a>}
       </div>
     </div>
   );

@@ -30,7 +30,7 @@ export default function Compare() {
             <p className="lede m-0 max-w-md">Select up to three remedies to compare their use, form, size and price. Tap “Compare” on any product page, or start with a favourite below.</p>
             <Link to="/shop" className="btn-gold w-fit">Browse the apothecary</Link>
           </div>
-          <img src={sm(media.quinoaDalCallaloo)} alt="" className="aspect-[4/3] w-full rounded-photo object-cover" />
+          <img decoding="async" src={sm(media.quinoaDalCallaloo)} alt="" className="aspect-[4/3] w-full rounded-photo object-cover" />
         </section>
         <section className="wrap pb-24">
           <h2 className="h-sub m-0 mb-8">Start with</h2>
@@ -103,7 +103,7 @@ export default function Compare() {
               {items.map((p) => (
                 <td key={p.id} className="px-3 py-6">
                   <div className="flex flex-wrap gap-2">
-                    <button type="button" onClick={() => add(p.id)} className="btn-gold min-h-[44px] px-5 text-[15px]">{I.bag({ size: 16 })} Add</button>
+                    <button type="button" onClick={() => add(p.id)} className="btn-gold min-h-[44px] px-5 text-[15px]">{I.cart({ size: 16 })} Add</button>
                     <Link to={`/shop/${p.slug}`} className="btn-ghost min-h-[44px] px-5 text-[15px]">View</Link>
                   </div>
                 </td>

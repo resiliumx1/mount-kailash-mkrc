@@ -6,15 +6,16 @@ import { useRetreatGallery, useRetreatTypes, useRetreatVideos, useSoloTiers } fr
 import { Accordion, Caption, I, PulseDot, Reveal, SectionHead, cx } from "../components/ui";
 import { To } from "../components/Shell";
 import { soloPrice, useUpcomingRetreats } from "../lib/rhythm";
+import { retreatTerms } from "@shared/lib/policy";
 import { d, fmtDay, fmtDayShort, fmtRange, iso, monthName, nightsBetween, usd, useTitle } from "../lib/util";
 
 export const RETREAT_FAQS = [
-  { q: "What is included in a Mount Kailash Rejuvenation Centre retreat in Saint Lucia?", a: "Every retreat includes lodging, all plant-based herbal feasts, airport transfers, daily workshops, herbal materials and a personal wellness consultation with Rt. Hon. Priest Kailash K. Leonce. Guided excursions into the volcanic highlands around Soufrière are also part of the week." },
-  { q: "Where is the retreat centre located in Saint Lucia?", a: "Mount Kailash Rejuvenation Centre is in Saint Lucia, with retreat grounds in the mountains of Marc on the outskirts of Castries and programming in the Soufrière volcanic highlands. It is roughly a 90-minute drive from Hewanorra International Airport (UVF)." },
+  { q: "What is included in a Mount Kailash Rejuvenation Centre retreat in Saint Lucia?", a: "Each retreat lists exactly what is included on its card above (for example meals, airport transfers from Hewanorra, workshops and your formulation supply). " + retreatTerms.tailoring },
+  { q: "Where are the retreats held?", a: `Retreats are held at the rainforest retreat venue in ${retreatTerms.venue.replace(" (rainforest retreat venue)", "")}. The registered centre and office is a different place: ${retreatTerms.office}. ${retreatTerms.arrival}` },
   { q: "How long is the retreat and what does a typical day look like?", a: "The core immersion runs seven days. A typical day opens with a herbal tonic and movement, continues with a teaching session, a plant walk or steam, two herbal feasts, and closes with rest and reflection." },
-  { q: "Do I need any experience with herbal or wellness medicine to attend?", a: "No experience is required — the protocols are paced for first-timers as well as seasoned wellness travellers. Every guest receives a one-to-one consultation so the week is adjusted to their own condition." },
-  { q: "Can you accommodate dietary restrictions and allergies?", a: "Yes. All feasts are fully plant-based and prepared from produce grown in mineral rich soil gardens, and most allergies and sensitivities can be accommodated when declared at booking." },
-  { q: "What is the cancellation and refund policy for a retreat booking?", a: "Group retreats are fully refundable 30 or more days before arrival and 50% refundable 15–29 days before; private retreats are fully refundable 14 or more days before. Any cancellation can instead be taken as full credit toward a future date." },
+  { q: "Do I need any experience with herbal or wellness medicine to attend?", a: "No experience is required. Before you arrive we hold an assessment call, so the stay is paced around you." },
+  { q: "Can you accommodate dietary restrictions and allergies?", a: "All meals are plant-based. Tell us about allergies and sensitivities when you book and on the assessment call." },
+  { q: "What is the deposit and cancellation policy for a retreat booking?", a: `${retreatTerms.deposit} ${retreatTerms.cancellation}` },
 ];
 
 export default function Retreats() {
@@ -33,7 +34,7 @@ export default function Retreats() {
           <div className="flex flex-col gap-6">
             <span className="eyebrow">Retreats in Saint Lucia</span>
             <h1 className="h-hero m-0"><span className="sr-only">Wellness retreats in Saint Lucia. </span>Restore. Reset. <i className="text-gold">Reconnect.</i></h1>
-            <p className="lede m-0 max-w-[500px]">For those running on empty. Seven days of cellular restoration to repair your nervous system and reclaim your vital force.</p>
+            <p className="lede m-0 max-w-[500px]">For those running on empty. Seven days with the group, or 3 to 14 nights on your own, at the rainforest venue in Soufrière.</p>
             <div className="flex flex-wrap gap-3">
               <To to="/retreats" anchor="calendar" className="btn-gold">{I.calendar({ size: 18 })} Find your dates</To>
               <a href={site.whatsappLink("Hello, I'd like to inquire about a private retreat at Mount Kailash.")} target="_blank" rel="noreferrer" className="btn-ghost">Design a private retreat</a>
@@ -44,9 +45,9 @@ export default function Retreats() {
           </div>
           <figure className="relative m-0">
             <div className="h-[420px] overflow-hidden rounded-photo sm:h-[640px]">
-              <img src={media.gardenTourWide} alt="Priest Kailash leading a garden tour outside the wooden cabins" className="kb h-full w-full object-cover" style={{ objectPosition: "45% 50%" }} loading="eager" />
+              <img decoding="async" src={media.gardenTourWide} alt="Priest Kailash leading a garden tour outside the wooden cabins" className="kb h-full w-full object-cover" style={{ objectPosition: "45% 50%" }} loading="eager" />
             </div>
-            <figcaption className="mt-3 flex justify-between gap-4 text-[14px] text-mist-dim"><span>The garden tour, outside the cabins at Marc</span><span className="hidden sm:inline">7-day protocols · master herbalist guided · all-inclusive</span></figcaption>
+            <figcaption className="mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1 text-[14px] text-mist"><span>A garden tour with Priest Kailash</span><span>Venue: {retreatTerms.venue}</span></figcaption>
           </figure>
         </div>
       </section>
@@ -57,7 +58,7 @@ export default function Retreats() {
           <span className="eyebrow !text-green-leaf">What is a Mount Kailash healing retreat?</span>
           <Reveal>
             <p className="m-0 font-serif text-[clamp(28px,3.2vw,50px)] leading-[1.12]">
-              A seven-day immersive wellness stay in the hills of Saint Lucia. Guests follow a guided traditional wellness medicine protocol with daily herbal feasts, steams, plant walks and a one-to-one consultation with <i>Rt. Hon. Priest Kailash K. Leonce</i>, paced for first-timers and seasoned wellness travellers alike.
+              A seven-day immersive wellness stay at our rainforest venue in Soufrière, Saint Lucia. Guests follow a guided traditional wellness medicine protocol with daily herbal feasts, steams, plant walks and a one-to-one consultation with <i>Rt. Hon. Priest Kailash K. Leonce</i>, paced for first-timers and seasoned wellness travellers alike.
             </p>
           </Reveal>
         </div>
@@ -72,7 +73,8 @@ export default function Retreats() {
             text="Join a curated group of wellness seekers for guided healing, learning, and connection. Fixed dates with full programming."
             list={group?.includes?.length ? group.includes : ["Daily wellness medicine workshops", "Traditional plant-based meals", "Tropical rainforest excursions", "Personal wellness consultation", "Integration practices", "Airport transfers"]}
             price={group?.base_price_usd ? `${usd(group.base_price_usd)}` : "US$3,000"} per="per person · 7 nights"
-            badge={nextGroup ? `Next: ${fmtDay(d(nextGroup.start_date))}` : "New season dates on enquiry"} live={!!nextGroup}
+            badge={nextGroup ? `Next: ${fmtDay(d(nextGroup.start_date))}` : "Group dates coming soon"} live={!!nextGroup}
+            capacity={group?.max_capacity ? `Up to ${group.max_capacity} guests per group` : undefined}
             cta={<To to="/retreats" anchor="calendar" className="btn-gold">See group dates</To>}
           />
           <PathCard
@@ -81,6 +83,7 @@ export default function Retreats() {
             list={solo?.includes?.length ? solo.includes : ["Flexible scheduling", "One-on-one sessions with Priest Kailash", "Custom wellness protocols", "Private accommodation", "All meals included", "Dedicated guide"]}
             price={`From ${usd(solo?.base_price_usd ?? 500)}`} per={`per night · ${solo?.min_nights ?? 3} to ${solo?.max_nights ?? 14} nights`}
             badge="Year-round" live
+            capacity={solo?.max_capacity ? `Up to ${solo.max_capacity} guests per stay` : undefined}
             cta={<To to="/retreats" anchor="calendar" className="btn-green">Choose your nights</To>}
           />
         </div>
@@ -95,12 +98,12 @@ export default function Retreats() {
               [media.handsChoppingChives, "Hands chopping fresh herbs", "Learn", "Wellness medicine workshops", "Harvest herbs from mineral rich soil and learn traditional preparation methods passed down through generations."],
               [media.healerRootCalabash, "Priest Kailash with a calabash", "Heal", "Personal wellness sessions", "One-on-one time with Priest Kailash to develop your personalised wellness approach."],
               [media.quinoaDalCallaloo, "Quinoa, dal and callaloo", "Nourish", "Plant-based cuisine", "Farm-to-table Caribbean meals made with ingredients grown in our mineral rich soil gardens."],
-              [media.gardenTourAlt, "The group on a walk", "Explore", "Tropical rainforest", "Guided walks through lush trails, Sulphur Springs visits, and Piton views."],
+              [media.gardenTourAlt, "The group on a walk", "Explore", "Tropical rainforest", "Guided bush medicine walks through the rainforest around the venue."],
               [media.coconutMilkWoodfire, "Coconut milk poured over a wood fire", "Rest", "Traditional accommodations", "Comfortable lodging nestled in nature. Sleep to the sounds of the rainforest."],
-              [media.trayOfPatties, "A tray of patties", "Integrate", "Take-home practices", "Leave with protocols, formulations, and practices to continue your transformation at home."],
+              [media.trayOfPatties, "A tray of patties", "Integrate", "Take-home practices", "Leave with a formulation supply made for you and practices to continue at home."],
             ].map(([src, alt, when, title, body]) => (
               <figure key={title} className="m-0 flex flex-col gap-3">
-                <img src={sm(src)} alt={alt} loading="lazy" className="aspect-[3/4] w-full rounded-photo object-cover" />
+                <img src={sm(src)} alt={alt} loading="lazy" decoding="async" className="aspect-[3/4] w-full rounded-photo object-cover" />
                 <Caption when={when} title={title} />
                 <p className="m-0 text-[15px] leading-relaxed text-mist">{body}</p>
               </figure>
@@ -113,26 +116,27 @@ export default function Retreats() {
       <section className="wrap grid items-center gap-12 py-24 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <Reveal>
           <figure className="relative m-0">
-            <img src={liveAssets.priestKailashHost} alt="Rt Hon Priest Kailash K Leonce welcoming guests" loading="lazy" className="aspect-[4/5] w-full rounded-photo bg-green-soft object-cover" />
-            <img src={sm(media.healerRootCalabash)} alt="" aria-hidden="true" loading="lazy" className="absolute -bottom-8 -right-4 hidden w-40 rounded-photo border-4 border-green object-cover sm:block lg:-right-10" style={{ aspectRatio: "3/4" }} />
+            <img src={liveAssets.priestKailashHost} alt="Rt Hon Priest Kailash K Leonce welcoming guests" loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-photo bg-green-soft object-cover" />
+            <img decoding="async" src={sm(media.healerRootCalabash)} alt="" aria-hidden="true" loading="lazy" className="absolute -bottom-8 -right-4 hidden w-40 rounded-photo border-4 border-green object-cover sm:block lg:-right-10" style={{ aspectRatio: "3/4" }} />
           </figure>
         </Reveal>
         <div className="flex flex-col gap-6">
           <span className="eyebrow">Meet your host</span>
           <h2 className="h-sec m-0">Rt. Hon. Priest Kailash <i className="text-gold">K. Leonce</i></h2>
-          <p className="m-0 text-[18px] leading-relaxed text-mist">For over two decades, Priest Kailash has welcomed people from around the world into the rainforests of Saint Lucia. His approach weaves traditional Caribbean wellness medicine with deep reverence for nature, creating experiences that restore, educate, and inspire.</p>
+          <p className="m-0 text-[18px] leading-relaxed text-mist">Priest Kailash welcomes people from around the world into the rainforests of Saint Lucia. His approach weaves traditional Caribbean wellness medicine with deep reverence for nature, creating experiences that restore, educate, and inspire.</p>
           <p className="m-0 text-[18px] leading-relaxed text-mist">Whether guiding a group through a morning herb harvest or sitting with you one-on-one, his warmth and knowledge make every guest feel at home in the healing process.</p>
-          <blockquote className="m-0 border-l-2 border-gold pl-6 font-serif text-[clamp(26px,2.4vw,36px)] italic leading-[1.15]">“Nature has everything we need to heal. My role is simply to guide you back to that connection.”</blockquote>
         </div>
       </section>
 
+      <Stay />
       <Gallery />
       <Videos />
       <Calendar />
+      <Terms />
 
       {/* Symposium archive band */}
       <section className="relative overflow-hidden">
-        <img src={sm(media.symposiumTentStage)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-30" loading="lazy" />
+        <img decoding="async" src={sm(media.symposiumTentStage)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-30" loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-r from-green via-green/90 to-green/40" />
         <div className="wrap relative flex flex-wrap items-end justify-between gap-8 py-20">
           <div className="max-w-2xl">
@@ -153,17 +157,19 @@ export default function Retreats() {
   );
 }
 
-function PathCard({ img, alt, eyebrow, title, text, list, price, per, badge, live, cta, tone = "green" }: { img: string; alt: string; eyebrow: string; title: string; text: string; list: string[]; price: string; per: string; badge: string; live?: boolean; cta: React.ReactNode; tone?: "green" | "cream" }) {
+function PathCard({ img, alt, eyebrow, title, text, list, price, per, badge, live, cta, capacity, tone = "green" }: { img: string; alt: string; eyebrow: string; title: string; text: string; list: string[]; price: string; per: string; badge: string; live?: boolean; cta: React.ReactNode; capacity?: string; tone?: "green" | "cream" }) {
   return (
     <Reveal className={cx("flex flex-col overflow-hidden rounded-[28px]", tone === "cream" ? "on-cream bg-cream text-green" : "bg-green-deep")}>
       <div className="relative">
-        <img src={img} alt={alt} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+        <img src={img} alt={alt} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
         <span className={cx("absolute left-5 top-5 flex items-center gap-2 rounded-full px-4 py-2 text-[14px]", tone === "cream" ? "bg-cream text-green" : "bg-green text-cream")}>{live ? <PulseDot /> : <PulseDot off />}{badge}</span>
       </div>
       <div className="flex flex-1 flex-col gap-5 p-7 sm:p-9">
         <span className={cx("eyebrow", tone === "cream" && "!text-green-leaf")}>{eyebrow}</span>
         <h3 className="m-0 font-serif text-[clamp(36px,3.4vw,52px)] font-normal leading-none">{title}</h3>
         <p className={cx("m-0 text-[17px] leading-relaxed", tone === "cream" ? "text-ink-soft" : "text-mist")}>{text}</p>
+        {capacity && <p className={cx("m-0 text-[15px]", tone === "cream" ? "text-green" : "text-cream")}><b className="font-medium">{capacity}</b> · {retreatTerms.venue}</p>}
+        <span className={cx("text-[13px] uppercase tracking-[0.18em]", tone === "cream" ? "text-green-leaf" : "text-gold")}>Included</span>
         <ul className="m-0 grid list-none gap-2 p-0 text-[15px] sm:grid-cols-2">
           {list.map((x) => <li key={x} className="flex items-start gap-2"><span className={cx("mt-0.5", tone === "cream" ? "text-green-leaf" : "text-gold")}>{I.check({ size: 16 })}</span>{x}</li>)}
         </ul>
@@ -203,7 +209,7 @@ function Gallery() {
         <div className="grid grid-flow-row-dense auto-rows-[180px] grid-cols-2 gap-3 sm:auto-rows-[240px] md:grid-cols-4">
           {list.map((g, i) => (
             <button key={g.id} type="button" onClick={() => setOpen(i)} className={cx("zoom group relative overflow-hidden rounded-photo bg-green-soft", (i === 0 || i === 3) && "row-span-2")} aria-label={`Open photo: ${(g as { title?: string }).title ?? g.caption ?? "retreat"}`}>
-              <img src={g.image_url} alt={(g as { title?: string }).title ?? g.caption ?? "Retreat life"} loading="lazy" className="h-full w-full object-cover" />
+              <img src={g.image_url} alt={(g as { title?: string }).title ?? g.caption ?? "Retreat life"} loading="lazy" decoding="async" className="h-full w-full object-cover" />
               <span className="absolute bottom-3 left-3 rounded-full bg-green/80 px-3 py-1 text-[13px] opacity-0 transition-opacity group-hover:opacity-100">{(g as { title?: string }).title ?? g.caption}</span>
             </button>
           ))}
@@ -212,7 +218,7 @@ function Gallery() {
       <AnimatePresence>
         {open !== null && list[open] && (
           <motion.div role="dialog" aria-modal="true" aria-label="Photo" className="fixed inset-0 z-[70] grid place-items-center bg-black/90 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(null)}>
-            <img src={list[open].image_url} alt={(list[open] as { title?: string }).title ?? "Retreat"} className="max-h-[86vh] max-w-full rounded-2xl object-contain" />
+            <img decoding="async" src={list[open].image_url} alt={(list[open] as { title?: string }).title ?? "Retreat"} className="max-h-[86vh] max-w-full rounded-2xl object-contain" />
             <div className="absolute right-4 top-4 flex gap-2">
               <button type="button" className="grid h-11 w-11 place-items-center rounded-full bg-cream text-green" aria-label="Previous" onClick={(e) => { e.stopPropagation(); setOpen((o) => ((o ?? 0) - 1 + list.length) % list.length); }}>{I.arrowL({ size: 18 })}</button>
               <button type="button" className="grid h-11 w-11 place-items-center rounded-full bg-cream text-green" aria-label="Next" onClick={(e) => { e.stopPropagation(); setOpen((o) => ((o ?? 0) + 1) % list.length); }}>{I.arrow({ size: 18 })}</button>
@@ -242,10 +248,10 @@ function Videos() {
             const id = streamId(v.video_url);
             return (
               <button key={v.id} type="button" onClick={() => (id ? setPlay(id) : window.open(v.video_url, "_blank"))} className="group relative overflow-hidden rounded-[24px] text-left text-cream">
-                <img src={sm(i % 2 ? media.symposiumNightSpeaker : media.gardenTourAlt)} alt="" className="aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+                <img src={sm(i % 2 ? media.symposiumNightSpeaker : media.gardenTourAlt)} alt="" className="aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
                 <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
                 <span className="absolute bottom-0 left-0 flex items-center gap-4 p-6">
-                  <span className="pulse grid h-14 w-14 place-items-center rounded-full bg-gold text-ink">{I.play({ size: 20 })}</span>
+                  <span className="grid h-14 w-14 place-items-center rounded-full bg-gold text-ink">{I.play({ size: 20 })}</span>
                   <span className="font-serif text-[30px] leading-tight">{(v.title ?? "Retreat film").trim()}</span>
                 </span>
               </button>
@@ -306,7 +312,7 @@ function Calendar() {
         <div>
           <span className="eyebrow">The calendar</span>
           <h2 className="h-sec m-0 mt-3">Check <i className="text-gold">availability</i></h2>
-          <p className="m-0 mt-3 max-w-lg text-[17px] text-mist">Select your dates and see the price. A 50% deposit secures your place.</p>
+          <p className="m-0 mt-3 max-w-lg text-[17px] text-mist">Select your dates and see the price. {retreatTerms.deposit}</p>
         </div>
         <div className="flex rounded-full border border-cream/25 p-1" role="group" aria-label="Retreat type">
           {(["solo", "group"] as const).map((m) => (
@@ -366,7 +372,7 @@ function Calendar() {
               </ol>
             ) : (
               <div className="grid items-center gap-8 md:grid-cols-[1fr_1.2fr]">
-                <img src={sm(media.gardenTourAlt)} alt="" className="aspect-[4/3] w-full rounded-photo object-cover" />
+                <img src={sm(media.gardenTourAlt)} alt="" loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-photo object-cover" />
                 <div className="flex flex-col gap-4">
                   <span className="flex items-center gap-3 text-[15px] text-mist"><PulseDot off /> No published group dates</span>
                   <h3 className="m-0 font-serif text-[36px] leading-tight">Group dates <i className="text-gold">coming soon</i></h3>
@@ -396,8 +402,8 @@ function Calendar() {
                 <div className="flex justify-between text-ink-soft"><dt>50% deposit due now</dt><dd className="m-0">{usd(((mode === "solo" ? price!.total : gPrice) * guests) / 2)}</dd></div>
               </dl>
               <ul className="m-0 mt-5 grid list-none gap-1.5 p-0 text-[14px] text-ink-soft">
-                <li className="flex gap-2"><span className="text-green-leaf">{I.check({ size: 16 })}</span>30-day pre-arrival protocol included</li>
-                <li className="flex gap-2"><span className="text-green-leaf">{I.check({ size: 16 })}</span>100% refundable to {mode === "group" ? 30 : 14} days before arrival</li>
+                <li className="flex gap-2"><span className="text-green-leaf">{I.check({ size: 16 })}</span>Pre-arrival assessment call included</li>
+                <li className="flex gap-2"><span className="text-green-leaf">{I.check({ size: 16 })}</span>Fully refundable up to {mode === "group" ? 30 : 14} days before arrival</li>
               </ul>
               <Link to={mode === "solo" ? `/retreats/book/solo-detox?nights=${n}&start=${start}&guests=${guests}` : `/retreats/book/${g!.retreat_types?.slug ?? "group-immersion"}?date=${g!.id}&guests=${guests}`} className="btn-green mt-6 w-full">Book now: pay in full or 50% deposit</Link>
             </>
@@ -409,6 +415,61 @@ function Calendar() {
             </div>
           )}
         </aside>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- rooms and spaces (review R2) ---------- */
+function Stay() {
+  const types = useRetreatTypes();
+  const group = types.find((t) => t.slug === "group-immersion");
+  const solo = types.find((t) => t.slug === "solo-detox");
+  const rooms = [solo?.includes?.find((x) => /cabin|accommodation/i.test(x)), group?.includes?.find((x) => /cabin|accommodation/i.test(x))].filter(Boolean) as string[];
+  return (
+    <section id="stay" aria-labelledby="stay-h" className="wrap scroll-mt-24 py-24">
+      <SectionHead id="stay-h" title={<>Where you <i className="text-gold">stay</i></>} aside={<p className="m-0 max-w-sm text-[16px] text-mist">At the rainforest venue in Soufrière. Rooms, bathrooms, dining and the shared spaces.</p>} />
+      <div className="grid gap-4 md:grid-cols-3">
+        <figure className="m-0 flex flex-col gap-3">
+          <img src={sm(media.kitchenChefsPatties)} alt="Two chefs with patties and salad in the open-air kitchen" loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-photo object-cover" />
+          <figcaption><span className="block font-serif text-[26px]">Kitchen and meals</span><span className="text-[15px] text-mist">All meals are plant-based and cooked on site.</span></figcaption>
+        </figure>
+        <figure className="m-0 flex flex-col gap-3">
+          <img src={sm(media.gardenTourAlt)} alt="Guests with Priest Kailash outside the wooden cabin" loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-photo object-cover" />
+          <figcaption><span className="block font-serif text-[26px]">Grounds and cabins</span><span className="text-[15px] text-mist">{rooms.length ? rooms.join(" · ") : "Cabins on the grounds"}.</span></figcaption>
+        </figure>
+        <div role="img" aria-label="Photos coming soon" className="flex aspect-[4/3] flex-col justify-end gap-3 rounded-photo border border-dashed border-cream/35 p-6 md:aspect-auto">
+          <span className="text-[13px] uppercase tracking-[0.18em] text-gold">Coming soon</span>
+          <p className="m-0 font-serif text-[26px] leading-tight">Photos of bedrooms, bathrooms, dining and shared spaces coming soon.</p>
+          <p className="m-0 text-[15px] text-mist">Ask the team on WhatsApp and they will send current pictures.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- the plain facts before booking (review R1, R2) ---------- */
+function Terms() {
+  const rows: [string, string][] = [
+    ["Venue", retreatTerms.venue],
+    ["Office", retreatTerms.office],
+    ["Arrival", retreatTerms.arrival],
+    ["Deposit", retreatTerms.deposit],
+    ["Cancellation", retreatTerms.cancellation],
+    ["Tailored to you", retreatTerms.tailoring],
+  ];
+  return (
+    <section aria-labelledby="terms-h" className="on-cream bg-cream text-green">
+      <div className="wrap grid gap-10 py-20 lg:grid-cols-[1fr_1.8fr]">
+        <h2 id="terms-h" className="h-sec m-0">Before you <i>book</i></h2>
+        <dl className="m-0 grid gap-0 border-t border-green/20">
+          {rows.map(([k, v]) => (
+            <div key={k} className="grid gap-1 border-b border-green/20 py-5 sm:grid-cols-[180px_1fr] sm:gap-6">
+              <dt className="text-[13px] uppercase tracking-[0.18em] text-green-leaf">{k}</dt>
+              <dd className="m-0 text-[17px] leading-relaxed text-ink">{v}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

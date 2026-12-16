@@ -2,10 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useRetreatDates, useRetreatGallery, useRetreatTypes, useRetreatVideos, useSoloTiers } from "@shared/lib/data";
 import { media, site, sm } from "@shared/lib/site";
+import { retreatTerms } from "@shared/lib/policy";
 import { Btn, Eyebrow, Faq, FireBackdrop, PreviewDone, Reveal, Ticks, Words, fmtDate, isEmail, Field, useTitle } from "../lib/ui";
 import { retreatFaqs } from "../lib/content";
 import { discount, nightly, soloPrice, streamableId } from "../lib/retreat";
-import { IArrow, IPlay, IWhatsApp } from "../lib/icons";
+import { IArrow, ICalendar, IPin, IPlay, IShield, ISpark, ITruck, IWhatsApp } from "../lib/icons";
 
 const JOURNEY = [
   ["Learn", "Wellness medicine workshops", "Harvest herbs from organically mineral rich soil and learn traditional preparation methods passed down through generations."],
@@ -57,7 +58,7 @@ export default function Retreats() {
           overlay="linear-gradient(180deg, rgba(13,18,14,0.6) 0%, rgba(13,18,14,0.1) 30%, rgba(13,18,14,.72) 62%, #0d120e 100%), linear-gradient(90deg, rgba(13,18,14,.55), transparent 70%)" />
         <div className="px-site relative mt-auto max-w-[980px] pb-16 pt-40">
           <Words text="Come and stay on the mountain." className="m-0 mb-6 text-[clamp(54px,8vw,128px)] font-light leading-[0.92] tracking-[-0.035em]" />
-          <p className="fade m-0 max-w-[580px] text-[20px] leading-normal text-soft" style={{ animationDelay: "1.2s" }}>For those running on empty. Seven days in the cabins, fed from the kitchen and guided by Priest Kailash, to rest the nervous system and reclaim your vital force.</p>
+          <p className="fade m-0 max-w-[580px] text-[20px] leading-normal text-soft" style={{ animationDelay: "1.2s" }}>For those running on empty. Seven days in the cabins at our rainforest retreat venue in Soufrière, fed from the kitchen and guided by Priest Kailash.</p>
         </div>
       </section>
 
@@ -88,7 +89,7 @@ export default function Retreats() {
             <div className="flex flex-col justify-end gap-5 rounded-[22px] bg-night p-6 sm:p-8">
               {pick === "group" ? (
                 <>
-                  <div><span className="text-[15px] text-ash">Price per person</span><p className="m-0 text-[48px] font-light leading-tight">US${(chosenDate?.price_override_usd ?? group?.base_price_usd ?? 0).toLocaleString()}</p><span className="text-[15px] text-stone">7 days · up to {group?.max_capacity} guests</span></div>
+                  <div><span className="text-[15px] text-ash">Price per person</span><p className="m-0 text-[48px] font-light leading-tight">US${(chosenDate?.price_override_usd ?? group?.base_price_usd ?? 0).toLocaleString()}</p><span className="text-[15px] text-ash">7 days · up to {group?.max_capacity} guests per group</span></div>
                   {groupDates.length ? (
                     <div className="flex flex-col gap-2"><span className="text-[15px] text-ash">Start dates</span>
                       <div className="flex flex-wrap gap-2">{groupDates.slice(0, 6).map((d) => { const left = (d.spots_total ?? 0) - (d.spots_booked ?? 0); return (
@@ -109,19 +110,61 @@ export default function Retreats() {
                   </label>
                   <div className="grid grid-cols-3 gap-2 text-center text-[13px]">{tiers.map((t) => { const on = nights >= t.min_nights && nights <= (t.max_nights ?? 99); return <div key={t.id} className={`rounded-xl border px-2 py-2.5 ${on ? "border-ember text-cream" : "border-line text-stone"}`}>{t.min_nights}–{t.max_nights} nights<br /><span className="text-[16px]">US${nightly(t)}</span>{discount(t) ? <span className="block text-ember">{discount(t)}% off</span> : <span className="block">&nbsp;</span>}</div>; })}</div>
                   <div><span className="text-[15px] text-ash">Total for one guest</span><p className="m-0 text-[48px] font-light leading-tight">{sp ? `US$${sp.total.toLocaleString()}` : "—"}</p><span className="text-[15px] text-stone">{sp ? `US$${sp.rate} a night × ${nights}` : ""}</span></div>
+                  {solo?.max_capacity ? <p className="m-0 -mt-2 text-[15px] text-ash">Private cabin · up to {solo.max_capacity} guests</p> : null}
                   <Btn to={`/retreats/book/solo-detox?nights=${nights}`} size="lg">Request {nights} nights</Btn>
                 </>
               )}
-              <p className="m-0 text-center text-[14px] text-stone">50% deposit secures your place · Pay in full or deposit</p>
+              <p className="m-0 text-center text-[14px] text-ash">{retreatTerms.deposit}</p>
             </div>
           </div>
         )}
       </section>
 
+      {/* where, rooms and terms (review R1 / R2) */}
+      <section className="wrap pb-24" aria-labelledby="stay-h">
+        <h2 id="stay-h" className="m-0 mb-8 text-[clamp(40px,4.5vw,68px)] font-light leading-none tracking-[-0.02em]">Where you stay</h2>
+        <div className="mb-10 grid gap-4 md:grid-cols-2">
+          <div className="flex gap-4 rounded-[24px] bg-moss p-6 sm:p-7">
+            <IPin size={22} className="mt-1 shrink-0 text-ember" />
+            <div><p className="m-0 text-[15px] uppercase tracking-[0.12em] text-ash">Retreat venue</p><p className="m-0 mt-1 text-[22px] font-light leading-snug">{retreatTerms.venue}</p><p className="m-0 mt-2 text-[16px] leading-relaxed text-body">Every group and solo retreat is held here.</p></div>
+          </div>
+          <div className="flex gap-4 rounded-[24px] bg-moss p-6 sm:p-7">
+            <IPin size={22} className="mt-1 shrink-0 text-stone" />
+            <div><p className="m-0 text-[15px] uppercase tracking-[0.12em] text-ash">Office and registered address</p><p className="m-0 mt-1 text-[22px] font-light leading-snug">{retreatTerms.office}</p><p className="m-0 mt-2 text-[16px] leading-relaxed text-body">A different place from the retreat venue. Stays do not take place here.</p></div>
+          </div>
+        </div>
+        <div className="grid gap-3.5 md:grid-cols-[1.2fr_1fr]">
+          <figure className="ph m-0 overflow-hidden rounded-[24px]">
+            <img src={sm(media.gardenTourAlt)} alt="The wooden cabins at the retreat, with a teaching outside" loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+            <figcaption className="bg-moss px-5 py-3 text-[15px] text-body">The cabins, from outside</figcaption>
+          </figure>
+          <div className="flex flex-col justify-center gap-4 rounded-[24px] border border-dashed border-line2 p-7 sm:p-9" role="note">
+            <p className="m-0 text-[15px] uppercase tracking-[0.12em] text-ash">Rooms and spaces</p>
+            <p className="m-0 text-[clamp(24px,2.4vw,30px)] font-light leading-snug">Photos of {retreatTerms.photosNeeded.map((x) => x.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")} coming soon.</p>
+            <p className="m-0 text-[16px] leading-relaxed text-body">We only show real photographs of the venue. Until these are taken, ask us on WhatsApp and we will send current pictures.</p>
+            <a href={site.whatsappLink("Hello, could you send me photos of the retreat rooms, bathrooms, dining and shared spaces?")} target="_blank" rel="noreferrer" className="link-u inline-flex min-h-[44px] w-fit items-center gap-2 text-[16px]"><IWhatsApp size={18} /> Ask for photos</a>
+          </div>
+        </div>
+        <dl className="m-0 mt-10 grid gap-x-10 border-t border-line md:grid-cols-2">
+          {([
+            [ITruck, "Arrival", retreatTerms.arrival],
+            [ICalendar, "Dates", groupDates.length ? `Group retreats run on fixed dates (see above). Solo stays are booked for the dates you choose.` : "Group dates coming soon. Solo stays are booked for the dates you choose."],
+            [IShield, "Deposit", retreatTerms.deposit],
+            [IShield, "Cancellation", retreatTerms.cancellation],
+            [ISpark, "Made around you", retreatTerms.tailoring],
+          ] as const).map(([I, t, d]) => (
+            <div key={t} className="flex gap-4 border-b border-line py-6">
+              <I size={20} className="mt-1 shrink-0 text-ember" />
+              <div><dt className="text-[20px] font-light">{t}</dt><dd className="m-0 mt-1 text-[17px] leading-relaxed text-body">{d}</dd></div>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       {/* photo strip */}
       <section className="wrap grid grid-cols-2 gap-3.5 pb-24 lg:grid-cols-4">
         {[[media.chefFoldingPatties, "The kitchen with the rainforest outside"], [media.gardenTourAlt, "A teaching outside the cabins"], [media.quinoaDalCallaloo, "Quinoa, callaloo and dal"], [media.skilletWoodfire, "Cooking over the wood fire"]].map(([s, a], i) => (
-          <Reveal key={s} delay={i as 0 | 1 | 2 | 3} className="ph rounded-[20px]"><img src={sm(s)} alt={a} loading="lazy" className="block aspect-[3/4] w-full object-cover" /></Reveal>
+          <Reveal key={s} delay={i as 0 | 1 | 2 | 3} className="ph rounded-[20px]"><img src={sm(s)} alt={a} loading="lazy" decoding="async" className="block aspect-[3/4] w-full object-cover" /></Reveal>
         ))}
       </section>
 
@@ -142,7 +185,7 @@ export default function Retreats() {
       {/* host */}
       <section className="bg-moss2 py-24">
         <div className="wrap grid items-center gap-12 lg:grid-cols-[420px_1fr]">
-          <Reveal className="ph mx-auto w-full max-w-[420px] rounded-[220px_220px_24px_24px]"><img src={sm(media.healerRootCalabash)} alt="A healer scraping a root into a calabash bowl" loading="lazy" className="aspect-[4/5] w-full object-cover" /></Reveal>
+          <Reveal className="ph mx-auto w-full max-w-[420px] rounded-[220px_220px_24px_24px]"><img src={sm(media.healerRootCalabash)} alt="A healer scraping a root into a calabash bowl" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" /></Reveal>
           <div className="flex flex-col gap-5">
             <Eyebrow>Meet your host</Eyebrow>
             <h2 className="m-0 text-[clamp(38px,4.4vw,64px)] font-light leading-none">Rt Hon Priest Kailash K Leonce</h2>
@@ -160,12 +203,12 @@ export default function Retreats() {
           <div className="grid auto-rows-[200px] grid-cols-2 gap-3 md:auto-rows-[240px] md:grid-cols-4">
             {videos.map((v) => { const id = streamableId(v.video_url); return (
               <a key={v.id} href={v.video_url} target="_blank" rel="noreferrer" className="ph group relative row-span-2 overflow-hidden rounded-[20px] bg-moss no-underline">
-                {id && <img src={`https://cdn-cf-east.streamable.com/image/${id}.jpg`} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80" />}
-                <span className="absolute inset-0 bg-gradient-to-t from-night via-night/30 to-transparent" />
+                {id && <img src={`https://cdn-cf-east.streamable.com/image/${id}.jpg`} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
+                <span className="absolute inset-0 bg-gradient-to-t from-night via-night/50 to-transparent" />
                 <span className="absolute bottom-5 left-5 right-5 flex items-center gap-3"><span className="pulse grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ember text-coal"><IPlay size={18} /></span><span className="text-[20px] font-light">{(v.title ?? "Retreat film").trim()}</span></span>
               </a>); })}
             {gallery.slice(0, 7).map((g, i) => (
-              <div key={g.id} className={`ph overflow-hidden rounded-[20px] bg-moss ${i === 0 ? "col-span-2" : ""}`}><img src={g.image_url} alt={String((g as { title?: string }).title ?? "Retreat")} loading="lazy" className="h-full w-full object-cover" /></div>
+              <div key={g.id} className={`ph overflow-hidden rounded-[20px] bg-moss ${i === 0 ? "col-span-2" : ""}`}><img src={g.image_url} alt={String((g as { title?: string }).title ?? "Retreat")} loading="lazy" decoding="async" className="h-full w-full object-cover" /></div>
             ))}
           </div>
         </section>
@@ -179,7 +222,7 @@ export default function Retreats() {
           <div className="flex flex-col gap-5">
             <img src={sm(media.healerRootCalabash)} alt="" className="h-[140px] w-[140px] rounded-full object-cover object-top" />
             <h2 className="m-0 text-[clamp(40px,4.5vw,64px)] font-light leading-none">Or start with a consultation</h2>
-            <p className="m-0 text-[19px] leading-relaxed text-body2">Talk it through with Priest Kailash first: 30–45 minutes, one to one, online, from US$300. Have your health history to hand.</p>
+            <p className="m-0 text-[19px] leading-relaxed text-body2">Talk it through with Priest Kailash first: 30 to 45 minutes, one to one, by video, from US$300. In-person consultations happen during a retreat stay.</p>
             <Link to="/consultations" className="group inline-flex min-h-[44px] items-center gap-2 text-[17px] no-underline hover:text-ember">Times, fees and formats <IArrow size={18} className="transition-transform group-hover:translate-x-1" /></Link>
           </div>
           <QuickConsult />

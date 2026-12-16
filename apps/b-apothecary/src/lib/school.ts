@@ -6,10 +6,13 @@
 import { palette, type Palette } from "./colour";
 import { site } from "@shared/lib/site";
 
-export const ENROL_URL = "https://herbalphysicianschoolmountkailash.netlify.app/mount-kailash-enrollment";
+/** Where every "Apply" button goes: the application form in the prospectus (no payment is taken there). */
+export const APPLY_TO = "/school/herbal-physician#apply";
 export const BROCHURE_URL = "https://herbalphysicianschoolmountkailash.netlify.app/mount-kailash-herbal-physician-brochure.pdf";
 export const ADMISSIONS = site.whatsappLink("Hello, I'm interested in enrolling in the Herbal Physician Course Level 1. Could I speak with admissions?");
-export const COHORT = "Next cohort: dates on enquiry";
+/** One set of facts, used by both school pages. Sources disagree on dates, class size and length, so these stay "on enquiry". */
+export const COHORT = "Next intake and class size confirmed on enquiry";
+export const LENGTH = "Programme length and practical dates confirmed on enquiry";
 
 export const SCHOOL_NAME = "Herbal School of Esoteric Knowledge";
 export const CREDENTIAL = "Level 1 Herbal Physician Certification";
@@ -121,14 +124,14 @@ export const FAQ = [
   { q: "Do I need prior experience?", a: "No prior experience is required. The programme is designed for beginners, career changers, healthcare professionals expanding their toolkit, and anyone passionate about plant medicine. Part 1 starts with foundations (history, academic English, research methods) before moving into the sciences and herbal practice." },
   { q: "What's the time commitment?", a: "Part 1 is online: live Zoom sessions on Wednesdays (90 minutes), graded presentations on Sundays, and self-paced study. All classes are recorded. Part 2 is a full-time, in-person practical at Mount Kailash in Saint Lucia. Exact dates and length for each cohort are confirmed by admissions." },
   { q: "What if I can't attend the in-person part?", a: "Speak to admissions. Students who cannot attend the scheduled practical can arrange to join a later cohort." },
-  { q: "Are there payment plans?", a: "Yes, four: pay in full (US$7,400, saving US$900), 2 payments of US$4,000, 3 payments of US$2,766.67, or 4 payments of US$2,075. No credit check and no interest." },
+  { q: "Are there payment plans?", a: "Yes, four: pay in full (US$7,400, saving US$900), 2 payments of US$4,000, 3 payments of US$2,766.67, or 4 payments of US$2,075. No credit check and no interest. Fees are confirmed in writing by admissions, and no payment is taken until your application is accepted." },
   { q: "What is the refund policy?", a: "Refund and transfer terms are set out in writing when you enrol. Ask admissions before you pay if you'd like to see them first." },
-  { q: "When does the next cohort start?", a: "Admission is by application only and cohorts are limited. Ask admissions for the next start date." },
+  { q: "When does the next cohort start, and how long is the programme?", a: "Admission is by application only. The next intake date, class size, programme length and practical dates are confirmed by admissions when you enquire, so you have them in writing before you pay anything." },
 ];
 
 export const FACULTY = [
-  { name: "Rt. Hon. Priest Kailash K. Leonce", role: "Lead instructor · Grand Master Herbal Physician & founder, HSEK", quote: "Western medicine treats symptoms. Wellness medicine addresses terrain—the cellular environment where disease takes root. We don't fight the body; we restore its intelligence.", img: "https://mountkailashslu.com/assets/priest-kailash-host-CrD5Lj45.webp" },
-  { name: "Goddess Ronda Itopia Archer", role: "Co-founder & academic coordinator, HSEK", quote: "Co-founder of the Herbal School of Esoteric Knowledge and an instrumental force behind the school's curriculum development and academic coordination.", img: "https://mountkailashslu.com/assets/goddess-itopia-Bt_qLXnE.webp" },
+  { name: "Rt. Hon. Priest Kailash K. Leonce", role: "Lead instructor · Grand Master Herbal Physician & founder, HSEK", bio: "Founder of Mount Kailash Rejuvenation Centre and of the Herbal School of Esoteric Knowledge. He leads the teaching online and the practical in Saint Lucia.", img: "https://mountkailashslu.com/assets/priest-kailash-host-CrD5Lj45.webp" },
+  { name: "Goddess Ronda Itopia Archer", role: "Co-founder & academic coordinator, HSEK", bio: "Co-founder of the Herbal School of Esoteric Knowledge and an instrumental force behind the school's curriculum development and academic coordination.", img: "https://mountkailashslu.com/assets/goddess-itopia-Bt_qLXnE.webp" },
 ];
 
 /** The ascent (variant B): five stages, from the school's own "base camp" journey. No month labels: lengths differ between sources. */

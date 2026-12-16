@@ -184,9 +184,9 @@ export default function Account() {
             <Reveal className="h-full">
               <div className="flex h-full flex-col gap-4 rounded-[28px] p-6 text-white sm:p-8" style={{ background: C.solid }}>
                 <span className="text-[26px] leading-tight">See everything in one place</span>
-                <p className="m-0 text-white/85">Sign in with the email you used with us to view all your orders, payment plans and retreat bookings.</p>
+                <p className="m-0 text-white">Sign in with the email you used with us to view all your orders, payment plans and retreat bookings.</p>
                 <Link to="/login" state={{ from: "/account" }} className="btn mt-2 self-start bg-white text-deep">Sign in or create account</Link>
-                <button type="button" onClick={() => setParams({ view: "sample" })} className="mt-auto inline-flex min-h-[44px] items-center gap-2 self-start text-white/90 underline underline-offset-4">Preview a sample signed-in account <Icon name="arrow" size={16} /></button>
+                <button type="button" onClick={() => setParams({ view: "sample" })} className="mt-auto inline-flex min-h-[44px] items-center gap-2 self-start text-white underline underline-offset-4">Preview a sample signed-in account <Icon name="arrow" size={16} /></button>
               </div>
             </Reveal>
             <GuestLookup />

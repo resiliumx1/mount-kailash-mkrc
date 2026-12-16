@@ -61,7 +61,7 @@ export default function Webinars() {
           <Reveal>
             <figure className="m-0">
               <button type="button" onClick={() => featured && setPlay(featured)} className="group relative block w-full overflow-hidden rounded-photo text-left" aria-label={featured ? `Play: ${cleanTitle(featured.title)}` : "Featured replay"}>
-                <img src={liveAssets.webinarFeatured} alt="Priest Kailash teaching a Mount Kailash webinar" loading="eager" className="aspect-[4/3] w-full bg-green-soft object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                <img decoding="async" src={liveAssets.webinarFeatured} alt="The symposium stage under the white tent" loading="eager" className="aspect-[4/3] w-full bg-green-soft object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                 <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                 <span className="absolute left-5 top-5 rounded-full bg-gold px-3 py-1 text-[13px] font-medium text-green">Featured replay</span>
                 <span className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-cream">
@@ -76,7 +76,7 @@ export default function Webinars() {
       </section>
 
       {/* direct answer */}
-      <section className="bg-cream text-green">
+      <section className="on-cream bg-cream text-green">
         <div className="wrap grid gap-8 py-16 sm:py-20 lg:grid-cols-[280px_1fr]">
           <span className="eyebrow !text-green-leaf">What are the Mount Kailash webinars?</span>
           <p className="m-0 font-serif text-[clamp(26px,2.6vw,38px)] leading-[1.2]">
@@ -183,9 +183,9 @@ function Library({ all, onPlay }: { all: Webinar[]; onPlay: (v: Webinar) => void
         <div className="sticky top-[68px] z-20 -mx-5 mb-10 border-y border-cream/15 bg-green/95 px-5 py-4 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:px-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1" role="group" aria-label="Filter by topic">
-              <button type="button" className="chip whitespace-nowrap" aria-pressed={cat === "all"} onClick={() => set("topic", "all")}>All <span className="opacity-60">{all.length}</span></button>
+              <button type="button" className="chip whitespace-nowrap" aria-pressed={cat === "all"} onClick={() => set("topic", "all")}>All <span>{all.length}</span></button>
               {CATS.filter((c) => counts[c.k] > 0).map((c) => (
-                <button key={c.k} type="button" className="chip whitespace-nowrap" aria-pressed={cat === c.k} onClick={() => set("topic", c.k)}>{c.label} <span className="opacity-60">{counts[c.k]}</span></button>
+                <button key={c.k} type="button" className="chip whitespace-nowrap" aria-pressed={cat === c.k} onClick={() => set("topic", c.k)}>{c.label} <span>{counts[c.k]}</span></button>
               ))}
             </div>
             <label className="relative block lg:w-[340px]">
@@ -223,12 +223,12 @@ function Library({ all, onPlay }: { all: Webinar[]; onPlay: (v: Webinar) => void
 
 function Host() {
   return (
-    <section className="bg-cream text-green">
+    <section className="on-cream bg-cream text-green">
       <div className="wrap grid items-center gap-10 py-20 sm:py-28 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <Reveal>
           <figure className="m-0">
-            <img src={liveAssets.priestKailashHost} alt="Rt. Hon. Priest Kailash K. Leonce" loading="lazy" className="aspect-[4/5] w-full rounded-photo bg-mist object-cover" />
-            <figcaption className="mt-3 text-[14px] text-ink-mute">Your host, on the mountain in Marc, Saint Lucia.</figcaption>
+            <img src={liveAssets.priestKailashHost} alt="Rt. Hon. Priest Kailash K. Leonce" loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-photo bg-mist object-cover" />
+            <figcaption className="mt-3 text-[14px] text-ink-soft">Your host, Rt. Hon. Priest Kailash K. Leonce.</figcaption>
           </figure>
         </Reveal>
         <div className="flex flex-col gap-6">
@@ -260,7 +260,7 @@ function ConsultBand() {
         <div className="rounded-[28px] border border-cream/20 p-7 sm:p-9">
           <div className="flex items-center gap-3 text-[15px] text-gold"><PulseDot /> Next sitting</div>
           <p className="m-0 mt-2 font-serif text-[44px] leading-none">{dayName(nextConsult.getDay())} {fmtDay(nextConsult)}</p>
-          <p className="mt-3 text-[15px] text-mist">Tuesdays and Thursdays, 2 to 5 pm St Lucia time · {svc?.duration_minutes ?? 45} minutes · US${svc?.price_usd ?? 300} · Online or in Saint Lucia</p>
+          <p className="mt-3 text-[15px] text-mist">Tuesdays and Thursdays, 2 to 5 pm St Lucia time · {svc?.duration_minutes ?? 45} minutes · US${svc?.price_usd ?? 300} · Online (in person on request)</p>
           <To to="/consultations" anchor="book" className="btn btn-gold mt-6">Reserve your session {I.arrow({ size: 16 })}</To>
         </div>
       </div>

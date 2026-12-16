@@ -42,7 +42,7 @@ export default function ConsultManage() {
         </dl>
         <ul className="m-0 mt-6 flex list-none flex-wrap gap-x-7 gap-y-2 p-0 text-[15px] text-ash">
           <li className="flex items-center gap-2"><IVideo size={18} className="text-ember" />Joining link arrives by email before your session</li>
-          <li className="flex items-center gap-2"><IClock size={18} className="text-ember" />Changes up to 24 hours before</li>
+          <li className="flex items-center gap-2"><IClock size={18} className="text-ember" />Reschedule or cancel from this page</li>
         </ul>
         {mode === "view" && (
           <div className="mt-8 flex flex-wrap gap-3">
@@ -50,6 +50,20 @@ export default function ConsultManage() {
             <Btn v="ghost" onClick={() => setMode("cancel")}>Cancel this session</Btn>
           </div>
         )}
+      </section>
+
+      {/* five-session package tracking (review C2); sample numbers in the preview */}
+      <section aria-labelledby="pkg-h" className="mt-8 rounded-[28px] bg-moss2 p-7 sm:p-10">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="pkg-h" className="m-0 text-[clamp(26px,2.6vw,34px)] font-light">Your five-session package</h2>
+          <span className="text-[15px] text-ash">Sample</span>
+        </div>
+        <p className="m-0 mt-3 text-[18px] text-body"><strong className="font-normal text-cream">3 of 5 sessions remaining.</strong> 2 used, including this booking.</p>
+        <ol className="m-0 mt-5 flex list-none gap-2 p-0" aria-label="Package sessions">
+          {[1, 2, 3, 4, 5].map((n) => <li key={n} className={`grid h-11 flex-1 place-items-center rounded-full text-[15px] ${n <= 2 ? "bg-ember text-coal" : "border border-line2 text-ash"}`}><span className="sr-only">Session </span>{n}<span className="sr-only">{n <= 2 ? ", used" : ", remaining"}</span></li>)}
+        </ol>
+        <p className="m-0 mt-5 text-[16px] leading-relaxed text-body">Book each follow-up from your account or from the consultation page, choosing “Follow-on session” and using the email on your package. Each booking can be moved or cancelled from its own link.</p>
+        <div className="mt-6 flex flex-wrap gap-3"><Btn to="/consultations" v="ghost">Book a follow-on session</Btn><Btn to="/login" v="text">Sign in to see all sessions</Btn></div>
       </section>
 
       {mode === "reschedule" && (

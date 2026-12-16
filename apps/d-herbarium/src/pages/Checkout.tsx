@@ -1,14 +1,15 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useStore, USD_TO_XCD } from "@shared/lib/store";
+import { delivery, returnsPolicy } from "@shared/lib/policy";
 import { splitName } from "@/lib/catalog";
 import { useTitle } from "@/lib/hooks";
 import { MiniPlate } from "@/components/Specimen";
 import { FDA, Icon, PreviewRibbon } from "@/components/ui";
 
 const COUNTRIES = ["Saint Lucia", "United States", "Canada", "United Kingdom", "Australia", "New Zealand", "Antigua and Barbuda", "Bahamas", "Barbados", "Belize", "Bermuda", "Cayman Islands", "Dominica", "Dominican Republic", "Grenada", "Guyana", "Haiti", "Jamaica", "Saint Kitts and Nevis", "Saint Vincent and the Grenadines", "Suriname", "Trinidad and Tobago", "Turks and Caicos Islands", "U.S. Virgin Islands"];
-type Method = "" | "pickup" | "local" | "intl";
-const LOCAL_XCD = 30, INTL_USD = 30;
+type Method = "" | "pickup" | "local" | "international";
+const LOCAL_XCD = 30;
 
 function Card({ n, title, children, aside }: { n: string; title: string; children: ReactNode; aside?: ReactNode }) {
   return (
@@ -35,7 +36,7 @@ export default function Checkout() {
   const show = (k: string) => tried || touched[k];
   const blur = (k: string) => () => setTouched((t) => ({ ...t, [k]: true }));
 
-  const shipUsd = !physical || method === "pickup" || !method ? 0 : method === "local" ? LOCAL_XCD / USD_TO_XCD : INTL_USD;
+  const shipUsd = !physical || !method ? 0 : method === "local" ? LOCAL_XCD / USD_TO_XCD : delivery.options.find((o) => o.id === method)?.usd ?? 0;
   const ship = currency === "XCD" ? shipUsd * USD_TO_XCD : shipUsd;
   const total = subtotal + ship;
   const zipNeeded = ["United States", "Canada", "United Kingdom"].includes(f.country);
@@ -61,7 +62,7 @@ export default function Checkout() {
     try {
       sessionStorage.setItem("mk-d-last-order", JSON.stringify({
         lines: lines.map((l) => ({ id: l.product.id, slug: l.product.slug, name: l.product.name, qty: l.quantity, line: price(l.product) * l.quantity })),
-        subtotal, ship, total, currency, method, name: f.name, email: f.email, city: f.city, country: method === "intl" ? f.country : "Saint Lucia",
+        subtotal, ship, total, currency, method, name: f.name, email: f.email, city: f.city, country: method === "international" ? f.country : "Saint Lucia",
       }));
     } catch { /* */ }
     nav("/order-confirmation/PREVIEW-1234");
@@ -77,13 +78,13 @@ export default function Checkout() {
 
   if (!lines.length) return (
     <section className="wrap grid min-h-[60vh] place-items-center py-20 text-center">
-      <div className="flex flex-col items-center gap-5"><h1 className="h-display text-[clamp(44px,6vw,80px)]">Your basket is empty</h1><p className="lede">There is nothing to check out yet.</p><Link to="/shop" className="btn-ink">Continue browsing</Link></div>
+      <div className="flex flex-col items-center gap-5"><h1 className="h-display text-[clamp(44px,6vw,80px)]">Your cart is empty</h1><p className="lede">There is nothing to check out yet.</p><Link to="/shop" className="btn-ink">Continue browsing</Link></div>
     </section>
   );
 
   return (
     <form onSubmit={submit} noValidate className="wrap pb-28 pt-4">
-      <Link to="/cart" className="inline-flex min-h-[44px] items-center gap-2 font-mono text-[13px] underline underline-offset-4"><Icon.back className="h-4 w-4" />Back to basket</Link>
+      <Link to="/cart" className="inline-flex min-h-[44px] items-center gap-2 font-mono text-[13px] underline underline-offset-4"><Icon.back className="h-4 w-4" />Back to cart</Link>
       <div className="mb-8 mt-4 flex flex-wrap items-end justify-between gap-6">
         <h1 className="h-display text-[clamp(46px,6vw,92px)]">Checkout</h1>
         <ol className="flex flex-wrap gap-2 font-mono text-[12px]" aria-label="Progress">
@@ -124,10 +125,11 @@ export default function Checkout() {
             {codeMsg && <p className="mt-2 font-mono text-[12px] text-ink-soft">{codeMsg}</p>}
             <dl className="mt-4 font-mono text-[14px]">
               <div className="flex justify-between border-b border-dashed border-ink/40 py-2"><dt>Subtotal</dt><dd>{format(subtotal)}</dd></div>
-              {physical && <div className="flex justify-between border-b border-dashed border-ink/40 py-2"><dt>Shipping</dt><dd>{!method ? "Choose a method" : ship === 0 ? "Free" : format(ship)}</dd></div>}
+              {physical && <div className="flex justify-between gap-3 border-b border-dashed border-ink/40 py-2"><dt>Delivery</dt><dd className="text-right">{!method ? "Choose a method" : `${delivery.options.find((o) => o.id === method)?.label}: ${ship === 0 ? "Free" : format(ship)}`}</dd></div>}
               <div className="flex items-baseline justify-between pt-3"><dt className="font-sans text-[18px] font-medium">Total</dt><dd className="text-[26px]">{format(total)}</dd></div>
             </dl>
             <p className="mt-1 text-right font-mono text-[12px] text-ink-soft">Charged in USD on the live site</p>
+            <p className="mt-4 border-t border-ink/20 pt-3 text-[13px] leading-[1.55] text-ink-soft">{returnsPolicy.short} <Link to="/terms-and-conditions#returns" className="link-u">Returns policy</Link></p>
           </div>
           <FDA className="mt-4" />
         </aside>
@@ -143,22 +145,19 @@ export default function Checkout() {
 
           {physical && (
             <Card n="02" title="Delivery">
-              <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Delivery method">
-                {([
-                  ["pickup", "Pickup", "At Mount Kailash, Saint Lucia", "Free"],
-                  ["local", "Local delivery", "Within Saint Lucia", `${LOCAL_XCD} XCD`],
-                  ["intl", "International", "Shipped with tracking", `US$${INTL_USD}`],
-                ] as const).map(([k, t, d, pr]) => (
-                  <button key={k} type="button" role="radio" aria-checked={method === k} onClick={() => { setMethod(k); if (k !== "intl") up("country", "Saint Lucia"); }}
+              <p className="mb-4 rounded-tag border-l-[3px] border-seal bg-card p-4 text-[15px] leading-[1.55]"><span className="font-medium">Choose how your order reaches you.</span> {delivery.defaultNote}</p>
+              <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Delivery method" aria-required="true">
+                {delivery.options.map((o) => [o.id as Method, o.label, o.detail, o.price] as const).map(([k, t, d, pr]) => (
+                  <button key={k} type="button" role="radio" aria-checked={method === k} onClick={() => { setMethod(k); if (k !== "international") up("country", "Saint Lucia"); }}
                     className={`flex min-h-[112px] flex-col items-start gap-1 rounded-tag border p-4 text-left transition-colors ${method === k ? "border-ink bg-sulfur" : "border-ink/40 bg-card hover:border-ink"}`}>
                     <span className="font-mono text-[12px] text-ink-soft">{pr}</span>
                     <span className="font-display text-[22px] leading-tight">{t}</span>
-                    <span className="text-[14px] text-ink-soft">{d}</span>
+                    <span className="text-[14px] leading-[1.45] text-ink-soft">{d}</span>
                   </button>
                 ))}
               </div>
               {show("method") && errs.method && <p className="err mt-2">{errs.method}</p>}
-              {method === "pickup" && <p className="mt-4 rounded-tag bg-card p-4 text-[15px]">Pickup means you collect the order yourself in Saint Lucia. Nothing will be posted to you.</p>}
+              {method === "pickup" && <p className="mt-4 rounded-tag bg-card p-4 text-[15px]">Pickup means you collect the order yourself in Saint Lucia; nothing is posted to you. {delivery.options[0].detail}.</p>}
               {shipping && (
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
                   {input("a1", "Address line 1", { req: true, auto: "address-line1", className: "sm:col-span-2" })}
@@ -200,16 +199,16 @@ export default function Checkout() {
             </label>
             <div className="relative mt-6 rounded-tag border border-dashed border-ink p-5">
               <p className="tag-mono mb-4 flex items-center gap-2"><Icon.lock className="h-4 w-4" />Card · processed by Authorize.net on the live site</p>
-              <div className="grid gap-3 opacity-60 sm:grid-cols-4" aria-hidden>
-                <span className="input col-span-4 flex items-center text-ink-mute">Cardholder name</span>
-                <span className="input col-span-4 flex items-center font-mono text-ink-mute sm:col-span-2">1234 5678 9012 3456</span>
-                <span className="input flex items-center font-mono text-ink-mute">MM/YY</span>
-                <span className="input flex items-center font-mono text-ink-mute">CVV</span>
+              <div className="grid gap-3 sm:grid-cols-4" aria-hidden>
+                <span className="input flex items-center text-ink-soft sm:col-span-4">Cardholder name</span>
+                <span className="input flex items-center font-mono text-ink-soft sm:col-span-2">1234 5678 9012 3456</span>
+                <span className="input flex items-center font-mono text-ink-soft">MM/YY</span>
+                <span className="input flex items-center font-mono text-ink-soft">CVV</span>
               </div>
               <p className="mt-3 text-[14px] text-ink-soft">Card entry is switched off in this preview. On the live site you can also pay with PayPal.</p>
             </div>
             {tried && hint && <p className="err mt-4 text-[13px]" role="alert">{hint}</p>}
-            <button type="submit" className="btn-ink mt-6 w-full !min-h-[56px] text-[17px]">Place order · {format(total)} <span className="font-mono text-[12px] opacity-75">(preview)</span></button>
+            <button type="submit" className="btn-ink mt-6 w-full !min-h-[56px] text-[17px]">Place order · {format(total)} <span className="font-mono text-[12px]">(preview)</span></button>
             <p className="mt-3 text-center font-mono text-[12px] text-ink-soft">{steps.filter(Boolean).length} of {steps.length} steps complete</p>
           </Card>
         </div>

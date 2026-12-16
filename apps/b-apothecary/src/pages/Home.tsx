@@ -2,9 +2,10 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useConsultationServices, useProducts } from "@shared/lib/data";
 import { useStore } from "@shared/lib/store";
-import { liveAssets, media, sm } from "@shared/lib/site";
+import { media, sm } from "@shared/lib/site";
+import { shopLinks } from "@shared/lib/policy";
 import type { Product } from "@shared/lib/types";
-import { Dot, Marquee, Plate, Reveal } from "../components/bits";
+import { Dot, Plate, Reveal } from "../components/bits";
 import { ProductCard } from "../components/ProductCard";
 import { Icon } from "../components/Icon";
 import { NEED_SHORT, SECTION, needPalette, tintOf } from "../lib/colour";
@@ -50,9 +51,8 @@ export default function Home() {
     .map((s) => products.find((p) => p.slug === s)).filter(Boolean) as Product[];
 
   const doors = [
-    { to: "/retreats", c: SECTION.retreats, kicker: "Sacred immersions", title: "Seven days on the mountain", body: "Stress recovery retreats in the rainforest of Saint Lucia, with Priest Kailash.", img: sm(media.gardenTourWide), alt: "Priest Kailash leading a garden tour outside the cabins" },
+    { to: "/retreats", c: SECTION.retreats, kicker: "Sacred immersions", title: "Seven days on the mountain", body: "Retreats at our rainforest venue in Soufrière, Saint Lucia, with Priest Kailash.", img: sm(media.gardenTourWide), alt: "Priest Kailash leading a garden tour outside the cabins" },
     { to: "/school", c: SECTION.school, kicker: "Herbal Physician School", title: "Train as an herbal physician", body: "Level 1 certification, online and in person in Saint Lucia.", img: sm(media.healerRootCalabash), alt: "An elder healer scraping root into a calabash" },
-    { to: "/wholesale", c: SECTION.wholesale, kicker: "Professional supply", title: "For practitioners and retailers", body: "Clinical documentation, volume pricing and private labelling.", img: liveAssets.bottleLineupWholesale, alt: "Amber bottles lined up for wholesale" },
     { to: "/webinars", c: SECTION.webinars, kicker: "Free webinars", title: "Learn with Priest Kailash", body: "Talks on wellness medicine, herbs and the body, free to watch.", img: sm(media.symposiumNightSpeaker), alt: "A speaker at the Caribbean Wellness symposium at night" },
   ];
 
@@ -65,11 +65,15 @@ export default function Home() {
             <div className="flex flex-col gap-6">
               <span className="eyebrow text-muted">Mount Kailash Apothecary · Saint Lucia</span>
               <h1 className="h-xl m-0">Find what your body is asking for.</h1>
-              <p className="lede m-0 max-w-[480px]">Every Mount Kailash remedy wears a colour. Pick the colour for what you are dealing with and the shop, the bundles and the advice all follow it.</p>
+              <p className="lede m-0 max-w-[480px]">Herbal remedies made by hand in Saint Lucia. Every remedy wears a colour: pick what you are dealing with and the shop follows it.</p>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <Link to="/shop" className="btn-deep min-h-[54px] px-8 text-[17px]">Shop all remedies<Icon name="arrow" size={18} /></Link>
+                <Link to={shopLinks.bestSellers} className="btn-ghost px-0">See the best sellers</Link>
+              </div>
             </div>
             {answer && (
               <Link to="/the-answer" className="lift flex max-w-[520px] items-center gap-4 rounded-[20px] border border-line bg-white p-3.5 no-underline">
-                <Plate src={answer.image_url} alt="The Answer tincture" tint={pal(answer).tint} ratio="1" className="bob w-[88px] flex-none rounded-[14px]" imgClass="w-[92%]" round="rounded-xl" eager />
+                <Plate src={answer.image_url} alt="The Answer tincture" tint={pal(answer).tint} ratio="1" className="w-[88px] flex-none rounded-[14px]" imgClass="w-[92%]" round="rounded-xl" eager />
                 <span className="flex flex-1 flex-col gap-1"><span className="text-[18px] font-medium">The Answer</span><span className="text-[15px] text-muted">Our flagship tincture of Anamu, Vervain and Soursop</span></span>
                 <span className="text-right text-[18px] font-medium">{formatPrice(answer)}</span>
               </Link>
@@ -86,11 +90,11 @@ export default function Home() {
                   style={{ background: cp.tint, borderColor: on ? cp.solid : "transparent", color: "#1b241e", animationDelay: `${i * 60}ms` }}>
                   <span className="flex flex-col gap-1.5">
                     <span className="text-[19px] font-medium leading-[1.1] sm:text-[22px]">{c.name.replace(/&/g, "and")}</span>
-                    <span className="text-[14px] opacity-80 sm:text-[15px]">{NEED_SHORT[c.slug]}</span>
+                    <span className="text-[14px] text-[#2c3a31] sm:text-[15px]">{NEED_SHORT[c.slug]}</span>
                     <span className="mt-auto text-[13px] font-medium" style={{ color: cp.ink }}>{map.get(c.slug)?.length ?? 0} remedies</span>
                   </span>
                   <span className="tile-img hidden h-[72px] w-[72px] flex-none self-end overflow-hidden rounded-full bg-white/70 sm:block">
-                    {pick && <img src={pick.image_url!} alt="" loading="lazy" className="h-full w-full object-contain mix-blend-multiply" />}
+                    {pick && <img src={pick.image_url!} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain mix-blend-multiply" />}
                   </span>
                 </button>
               );
@@ -120,35 +124,29 @@ export default function Home() {
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <p className="m-0 text-[17px] text-moss">{cur === "all" ? "Hand-picked favourites from the apothecary." : `${map.get(cur)?.length ?? 0} remedies for ${curName?.replace(/&/g, "and").toLowerCase()}.`}</p>
-          <Link to={cur === "all" ? "/shop" : `/shop?need=${cur}`} className="btn-line">{cur === "all" ? `See all ${products.length} remedies` : `Shop ${curName?.replace(/&/g, "and")}`}<Icon name="arrow" size={18} /></Link>
+          <Link to={cur === "all" ? "/shop" : `/shop?condition=${cur}`} className="btn-line">{cur === "all" ? `See all ${products.length} remedies` : `Shop ${curName?.replace(/&/g, "and")}`}<Icon name="arrow" size={18} /></Link>
         </div>
       </section>
 
       {/* ---------- 3. Photo band ---------- */}
       <section className="mx-3 sm:mx-8 lg:mx-12">
         <div className="zoom relative mx-auto flex min-h-[520px] max-w-[1344px] items-end overflow-hidden rounded-[32px]">
-          <img src={media.handsChoppingChives} alt="Weathered hands chopping fresh chives on a wooden board" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[rgba(25,51,37,.9)] via-[rgba(25,51,37,.35)] to-transparent" />
+          <img src={media.handsChoppingChives} alt="Weathered hands chopping fresh chives on a wooden board" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[rgba(25,51,37,.92)] via-[rgba(25,51,37,.55)] to-[rgba(25,51,37,.1)]" />
           <Reveal className="relative flex max-w-[760px] flex-col gap-4 p-7 text-white sm:p-12 lg:p-14">
-            <span className="eyebrow text-white/80">The protocol</span>
+            <span className="eyebrow text-white">Made in Saint Lucia</span>
             <h2 className="h-lg m-0">Every bottle starts as a leaf on the mountain.</h2>
-            <p className="m-0 text-[19px] leading-[1.5] text-white/90">Wildcrafted and prepared by hand in Saint Lucia. Our wildcrafters harvest at dawn when concentrations peak, and each batch is processed by hand in our St. Lucia facility.</p>
+            <p className="m-0 text-[19px] leading-[1.5] text-white">Gathered and prepared by hand in Saint Lucia, the way Priest Kailash teaches it.</p>
           </Reveal>
         </div>
       </section>
 
-      <div className="py-8">
-        <Marquee className="text-[clamp(22px,2.4vw,32px)] text-deep/80" items={[
-          "Wildcrafted in St. Lucia", <Dot key="1" color="#E2B52C" />, "Non-GMO and vegan", <Dot key="2" color="#2BA6C9" />, "3-day US delivery", <Dot key="3" color="#D4607A" />, "COA documentation", <Dot key="4" color="#4E9A4F" />, "Made by hand on the mountain", <Dot key="5" color="#7E6BB0" />,
-        ]} />
-      </div>
-
       {/* ---------- 4. Bundles ---------- */}
       {bundles.length > 0 && (
-        <section className="wrap py-16 sm:py-20" aria-labelledby="bundles">
+        <section className="wrap pb-16 pt-20 sm:pb-20 sm:pt-24" aria-labelledby="bundles">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <h2 id="bundles" className="h-md m-0 max-w-[620px] sm:text-[48px]">Bundles that do the choosing for you</h2>
-            <Link to="/shop?form=Bundle" className="btn-ghost px-0">All bundles <Icon name="arrow" size={18} /></Link>
+            <Link to={shopLinks.bundles} className="btn-ghost px-0">All bundles <Icon name="arrow" size={18} /></Link>
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {bundles.map((b, i) => {
@@ -173,12 +171,12 @@ export default function Home() {
       {/* ---------- 5. Four doors, each in its own colour ---------- */}
       <section className="wrap pb-20" aria-labelledby="doors">
         <h2 id="doors" className="h-md m-0 mb-8 max-w-[680px] sm:text-[48px]">More than a shop: come to the mountain</h2>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-3">
           {doors.map((d, i) => (
-            <Reveal key={d.to} delay={(i % 2) * 0.08}>
-              <Link to={d.to} className="lift group grid h-full overflow-hidden rounded-[28px] no-underline sm:grid-cols-[1fr_1.05fr]" style={{ background: d.c.tint }}>
-                <span className="relative block aspect-[4/3] overflow-hidden sm:aspect-auto sm:min-h-[280px]" style={{ background: tintOf(d.c.base, 0.35) }}>
-                  <img src={d.img} alt={d.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-spring group-hover:scale-105" />
+            <Reveal key={d.to} delay={(i % 3) * 0.08}>
+              <Link to={d.to} className="lift group flex h-full flex-col overflow-hidden rounded-[28px] no-underline" style={{ background: d.c.tint }}>
+                <span className="relative block aspect-[4/3] overflow-hidden" style={{ background: tintOf(d.c.base, 0.35) }}>
+                  <img src={d.img} alt={d.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-spring group-hover:scale-105" />
                 </span>
                 <span className="flex flex-col gap-3 p-6 sm:p-7">
                   <span className="chip" style={{ color: d.c.ink, borderColor: d.c.ink }}>{d.kicker}</span>
@@ -194,16 +192,15 @@ export default function Home() {
 
       {/* ---------- 6. Consultation ---------- */}
       <section className="grid bg-deep text-cream md:grid-cols-2">
-        <img src={media.gardenTourAlt} alt="Priest Kailash with a group outside the cabins" loading="lazy" className="h-[360px] w-full object-cover sm:h-[460px] md:h-full md:min-h-[520px]" />
+        <img src={sm(media.gardenTourAlt)} alt="Priest Kailash with a group outside the cabins" loading="lazy" decoding="async" className="h-[360px] w-full object-cover sm:h-[460px] md:h-full md:min-h-[520px]" />
         <Reveal className="flex flex-col justify-center gap-5 px-6 py-14 sm:p-[clamp(32px,5vw,72px)]">
           <span className="chip border-[#cbbbe9] text-[#e4daf6]"><Dot color="#B9A3E8" size={8} />Consultations</span>
           <h2 className="h-lg m-0">Not sure which colour is yours?</h2>
           <p className="m-0 max-w-[520px] text-[19px] leading-[1.55] text-[#d7e2da]">
-            Book a consultation with Rt. Hon. Priest Kailash. Sessions are held one to one, online{consult ? `, ${consult.duration_display_label ?? `${consult.duration_minutes} minutes`}, from ${format(currency === "XCD" ? Number(consult.price_xcd) : Number(consult.price_usd))}` : ""}.
+            Book a consultation with Rt. Hon. Priest Kailash. Bookable sessions are one to one by video{consult ? `, ${consult.duration_display_label ?? `${consult.duration_minutes} minutes`}, from ${format(currency === "XCD" ? Number(consult.price_xcd) : Number(consult.price_usd))}` : ""}. In-person visits in Saint Lucia are arranged with the team.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link to="/consultations" className="btn-cream">Book a consultation</Link>
-            <Link to="/the-answer" className="btn border border-cream/40 text-cream hover:bg-cream/10">Start with The Answer</Link>
           </div>
         </Reveal>
       </section>

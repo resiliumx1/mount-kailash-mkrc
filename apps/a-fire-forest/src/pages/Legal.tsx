@@ -1,7 +1,8 @@
-import { Fragment, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Fragment, useEffect, type ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { delivery, returnsPolicy } from "@shared/lib/policy";
 import { legal } from "../lib/legal";
-import { Eyebrow, useTitle } from "../lib/ui";
+import { Eyebrow, useTitle, scrollBehavior } from "../lib/ui";
 
 /** Inline: **bold**, emails and the site domain become links. */
 function inline(s: string): ReactNode[] {
@@ -21,11 +22,14 @@ function render(md: string) {
     if (b.startsWith("## ")) {
       const [h, ...rest] = lines;
       const t = h.slice(3);
-      const id = `s-${toc.length + 1}`;
+      // Stable anchors for the sections other pages link to (review S5 / L5).
+      const id = /shipping/i.test(t) ? "shipping" : /returns/i.test(t) ? "returns" : `s-${toc.length + 1}`;
       toc.push({ id, t });
       return (
         <Fragment key={i}>
           <h2 id={id} className="mb-4 mt-14 scroll-mt-32 text-[clamp(24px,2.4vw,32px)] font-light leading-tight text-cream">{t}</h2>
+          {id === "shipping" && <Summary title="Delivery options at checkout" items={[...delivery.options.map((o) => `${o.label}: ${o.price}. ${o.detail}.`), delivery.defaultNote]} />}
+          {id === "returns" && <Summary title="Returns in short" items={returnsPolicy.points} />}
           {rest.length > 0 && renderLines(rest, `${i}r`)}
         </Fragment>
       );
@@ -33,6 +37,15 @@ function render(md: string) {
     return <Fragment key={i}>{renderLines(lines, String(i))}</Fragment>;
   });
   return { nodes, toc };
+}
+
+function Summary({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div className="my-6 rounded-[20px] bg-moss p-5 sm:p-6">
+      <p className="m-0 mb-2 text-[17px] text-cream">{title}</p>
+      <ul className="m-0 flex list-disc flex-col gap-1.5 pl-5 text-[16px] marker:text-ember">{items.map((x) => <li key={x}>{inline(x)}</li>)}</ul>
+    </div>
+  );
 }
 
 function renderLines(lines: string[], key: string) {
@@ -47,12 +60,19 @@ export default function Legal({ kind }: { kind: "privacy" | "terms" }) {
   const title = kind === "privacy" ? "Privacy Policy" : "Terms and Conditions";
   useTitle(`${title} | Mount Kailash Rejuvenation Centre`, kind === "privacy" ? "How Mount Kailash Rejuvenation Centre collects, uses, stores, and protects your personal information." : "The terms that apply when you use mountkailashslu.com, buy products or book services.");
   const { nodes, toc } = render(md);
+  const { hash } = useLocation();
+  // Links like /terms-and-conditions#shipping land on the section.
+  useEffect(() => {
+    if (!hash) return;
+    const t = window.setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" }), 60);
+    return () => window.clearTimeout(t);
+  }, [hash, kind]);
   return (
     <div className="wrap pb-24 pt-8 lg:pt-14">
       <div className="grid gap-12 lg:grid-cols-[260px_1fr]">
         <aside className="hidden lg:block">
           <nav aria-label="Sections" className="sticky top-[120px] flex max-h-[calc(100vh-160px)] flex-col overflow-y-auto border-l border-line">
-            {toc.map((t) => <a key={t.id} href={`#${t.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(t.id)?.scrollIntoView({ behavior: "smooth" }); }} className="py-1.5 pl-5 text-[14px] leading-snug text-ash no-underline hover:text-ember">{t.t}</a>)}
+            {toc.map((t) => <a key={t.id} href={`#${t.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(t.id)?.scrollIntoView({ behavior: scrollBehavior() }); }} className="py-1.5 pl-5 text-[14px] leading-snug text-ash no-underline hover:text-ember">{t.t}</a>)}
           </nav>
         </aside>
         <article className="max-w-[760px] text-[17px] leading-[1.75] text-body">

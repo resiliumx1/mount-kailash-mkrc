@@ -5,6 +5,7 @@ import { useTitle } from "@/lib/hooks";
 import { Markdown, parse } from "@/components/Markdown";
 import { Botanical } from "@/components/Botanical";
 import { Icon } from "@/components/ui";
+import { delivery, returnsPolicy } from "@shared/lib/policy";
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -35,7 +36,7 @@ export default function Legal({ kind }: { kind: "privacy" | "terms" }) {
       </section>
       <div className="wrap grid gap-12 pb-24 lg:grid-cols-[260px_1fr]">
         <nav aria-label="Sections" className="sticky top-24 hidden h-max max-h-[calc(100vh-120px)] overflow-auto lg:block print:hidden">
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-mute">Sections</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-soft">Sections</p>
           <ol className="mt-3 space-y-1 border-l border-ink/25">
             {sections.map((s) => (
               <li key={s}><a href={`#${slug(s)}`} onClick={(e) => { e.preventDefault(); document.getElementById(slug(s))?.scrollIntoView({ behavior: "smooth" }); }}
@@ -48,7 +49,27 @@ export default function Legal({ kind }: { kind: "privacy" | "terms" }) {
           <div className="prose-field text-[17px] leading-[1.75] text-ink-soft [&_h2]:text-ink">
             {parts.map((p, i) => {
               const h = p.match(/^## (.*)/);
-              return <div key={i} id={h ? slug(h[1]) : undefined} className="scroll-mt-24"><Markdown src={p} /></div>;
+              // stable anchors that the product page, cart and footer link to
+              const alias = !privacy && h ? (/shipping/i.test(h[1]) ? "shipping" : /returns/i.test(h[1]) ? "returns" : null) : null;
+              return (
+                <div key={i} id={h ? slug(h[1]) : undefined} className="scroll-mt-24">
+                  {alias && <span id={alias} className="block scroll-mt-24" aria-hidden />}
+                  <Markdown src={p} />
+                  {alias === "shipping" && (
+                    <div className="mb-8 border border-ink/30 bg-paper p-5 text-[16px]">
+                      <p className="tag-mono text-ink">Delivery options at checkout</p>
+                      <ul className="mt-2">{delivery.options.map((o) => <li key={o.id}><strong className="text-ink">{o.label}, {o.price}.</strong> {o.detail}.</li>)}</ul>
+                      <p className="mt-2">{delivery.defaultNote}</p>
+                    </div>
+                  )}
+                  {alias === "returns" && (
+                    <div className="mb-8 border border-ink/30 bg-paper p-5 text-[16px]">
+                      <p className="tag-mono text-ink">Returns in short</p>
+                      <ul className="mt-2">{returnsPolicy.points.map((x) => <li key={x}>{x}</li>)}</ul>
+                    </div>
+                  )}
+                </div>
+              );
             })}
           </div>
           <Link to="/" className="mt-10 inline-flex min-h-[44px] items-center gap-2 font-mono text-[13px] hover:underline"><Icon.back className="h-4 w-4" /> Back to home</Link>

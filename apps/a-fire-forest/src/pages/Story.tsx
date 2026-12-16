@@ -37,7 +37,7 @@ export default function Story() {
         <div className="no-scrollbar -mx-[var(--pad)] flex snap-x snap-mandatory scroll-px-[var(--pad)] gap-4 overflow-x-auto px-[var(--pad)] pb-3" tabIndex={0} aria-label="A day on the mountain, photo strip">
           {DAY.map(([t, c, src, alt]) => (
             <figure key={t} className="ph m-0 flex w-[clamp(260px,26vw,360px)] shrink-0 snap-start flex-col gap-3">
-              <div className="overflow-hidden rounded-[20px]"><img src={sm(src)} alt={alt} loading="lazy" className="aspect-[3/4] w-full object-cover" /></div>
+              <div className="overflow-hidden rounded-[20px]"><img src={sm(src)} alt={alt} loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" /></div>
               <figcaption><span className="text-ember">{t}</span><br /><span className="text-[24px] font-light">{c}</span></figcaption>
             </figure>
           ))}
@@ -49,13 +49,13 @@ export default function Story() {
           <Reveal as="h2" className="m-0 mb-3 text-[clamp(40px,4.5vw,68px)] font-light tracking-[-0.02em]">Caribbean Wellness Saint Lucia 2026</Reveal>
           <p className="m-0 mb-8 text-[19px] text-body">The symposium: <em className="text-flame">Love the life you live.</em> Speakers, healers and guests under the tent in Saint Lucia.</p>
           <div className="grid auto-rows-[220px] grid-cols-1 gap-3 sm:auto-rows-[260px] sm:grid-cols-2 lg:grid-cols-3">
-            <div className="ph overflow-hidden rounded-[20px] sm:row-span-2"><img src={sm(media.symposiumTentStage)} alt="Two speakers on the symposium stage under the tent" loading="lazy" className="h-full w-full object-cover" /></div>
-            <div className="ph overflow-hidden rounded-[20px]"><img src={sm(media.symposiumElderSpeaker)} alt="A speaker in an orange turban with a microphone" loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: "50% 25%" }} /></div>
+            <div className="ph overflow-hidden rounded-[20px] sm:row-span-2"><img src={sm(media.symposiumTentStage)} alt="Two speakers on the symposium stage under the tent" loading="lazy" decoding="async" className="h-full w-full object-cover" /></div>
+            <div className="ph overflow-hidden rounded-[20px]"><img src={sm(media.symposiumElderSpeaker)} alt="A speaker in an orange turban with a microphone" loading="lazy" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: "50% 25%" }} /></div>
             <Link to="/webinars" className="card flex flex-col justify-between rounded-[20px] bg-night p-7 no-underline">
               <span className="text-[28px] font-light leading-tight">Hear the teaching for yourself</span>
               <span className="flex items-center gap-3 text-[17px]"><span aria-hidden="true" className="pulse grid h-12 w-12 place-items-center rounded-full bg-ember text-coal"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="currentColor" /></svg></span>Free webinars</span>
             </Link>
-            <div className="ph overflow-hidden rounded-[20px] sm:col-span-2"><img src={sm(media.symposiumNightSpeaker)} alt="A speaker addressing the audience at the evening session" loading="lazy" className="h-full w-full object-cover" /></div>
+            <div className="ph overflow-hidden rounded-[20px] sm:col-span-2"><img src={sm(media.symposiumNightSpeaker)} alt="A speaker addressing the audience at the evening session" loading="lazy" decoding="async" className="h-full w-full object-cover" /></div>
           </div>
         </div>
       </section>

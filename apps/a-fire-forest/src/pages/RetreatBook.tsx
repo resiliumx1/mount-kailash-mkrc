@@ -4,6 +4,7 @@ import { useRetreatDates, useRetreatTypes, useSoloTiers } from "@shared/lib/data
 import { media, site, sm } from "@shared/lib/site";
 import { Btn, Eyebrow, Field, PreviewDone, PreviewRibbon, fmtDate, isEmail, useTitle } from "../lib/ui";
 import { soloPrice } from "../lib/retreat";
+import { retreatTerms } from "@shared/lib/policy";
 import { ILock } from "../lib/icons";
 
 export default function RetreatBook() {
@@ -85,14 +86,17 @@ export default function RetreatBook() {
         <aside className="h-fit rounded-[28px] bg-moss2 p-7 lg:sticky lg:top-[110px]">
           <h2 className="m-0 mb-5 text-[26px] font-light">Booking summary</h2>
           <dl className="m-0 flex flex-col gap-3 text-[16px]">
-            {[["Retreat", t.name], ["Guests", String(guests)], ...(isGroup ? [] : [["Nights", String(nights)]]), ["Check-in", start ? fmtDate(start) : "—"], ["Check-out", end ? fmtDate(end) : "—"]].map(([a, b]) => <div key={a} className="flex justify-between gap-4"><dt className="text-ash">{a}</dt><dd className="m-0 text-right">{b}</dd></div>)}
+            {[["Retreat", t.name], ["Venue", "Soufrière, St. Lucia"], ["Guests", String(guests)], ...(isGroup ? [] : [["Nights", String(nights)]]), ["Check-in", start ? fmtDate(start) : "—"], ["Check-out", end ? fmtDate(end) : "—"]].map(([a, b]) => <div key={a} className="flex justify-between gap-4"><dt className="text-ash">{a}</dt><dd className="m-0 text-right">{b}</dd></div>)}
             <div className="flex justify-between border-t border-line2 pt-4"><dt>Total</dt><dd className="m-0">{money(total)}</dd></div>
             <div className="flex items-baseline justify-between"><dt className="text-[18px]">Due now</dt><dd className="m-0 text-[34px] font-light">{money(due)}</dd></div>
             {pay === "deposit" && <div className="flex justify-between text-ash"><dt>Balance before arrival</dt><dd className="m-0">{money(total - due)}</dd></div>}
           </dl>
           <button type="submit" className="btn-ember mt-6 min-h-[56px] w-full rounded-full text-[17px] font-medium">Pay {money(due)}</button>
           {tried && !ok && <p className="m-0 mt-3 text-center text-[14px] text-[#f0a08a]">Complete your details to continue.</p>}
-          <p className="m-0 mt-3 flex items-center justify-center gap-2 text-[13px] text-stone"><ILock size={14} /> Secure card processing</p>
+          <p className="m-0 mt-3 flex items-center justify-center gap-2 text-[13px] text-ash"><ILock size={14} /> Secure card processing</p>
+          <ul className="m-0 mt-5 flex list-none flex-col gap-2 border-t border-line2 p-0 pt-4 text-[14px] leading-relaxed text-body">
+            <li>{retreatTerms.deposit}</li><li>{retreatTerms.cancellation}</li><li>{retreatTerms.arrival}</li>
+          </ul>
           <a href={site.whatsappLink(`Hello, I have a question about booking ${t.name}.`)} target="_blank" rel="noreferrer" className="link-u mt-4 block text-center text-[15px]">Questions? Coordinate on WhatsApp</a>
         </aside>
       </form>)}

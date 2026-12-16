@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useRetreatDates, useRetreatTypes, useSoloTiers } from "@shared/lib/data";
 import { site } from "@shared/lib/site";
+import { retreatTerms } from "@shared/lib/policy";
 import { Field, PreviewSent } from "../components/bits";
 import { CardForm } from "../components/CardForm";
 import { Icon } from "../components/Icon";
@@ -114,7 +115,7 @@ export default function RetreatBook() {
           <span className="flex justify-between text-[24px]"><span>Total</span><span>{usd(total)}</span></span>
           <span className="flex justify-between text-[17px]"><span>Due now</span><span>{usd(due)}</span></span>
           {opt === "deposit" && <span className="flex justify-between text-[15px] text-[#c9d6ce]"><span>Balance before arrival</span><span>{usd(total - due)}</span></span>}
-          <span className="mt-2 text-[14px] leading-relaxed text-[#c9d6ce]">All amounts in US dollars. {isGroup ? "Fully refundable 30 or more days before arrival." : "Fully refundable 14 or more days before arrival."}</span>
+          <span className="mt-2 flex flex-col gap-1.5 text-[14px] leading-relaxed text-[#d7e2da]"><span>All amounts in US dollars. {retreatTerms.deposit}</span><span>{retreatTerms.cancellation}</span><span>Venue: {retreatTerms.venue}. {retreatTerms.arrival}</span></span>
           {t.includes && t.includes.length > 0 && (
             <ul className="m-0 mt-2 flex list-none flex-col gap-1.5 border-t border-cream/20 p-0 pt-4 text-[15px]">
               {t.includes.map((x) => <li key={x} className="flex gap-2"><Icon name="check" size={16} className="mt-1 flex-none" />{x}</li>)}

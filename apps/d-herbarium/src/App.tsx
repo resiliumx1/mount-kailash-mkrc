@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import { Shell } from "@/components/Shell";
 import { UIProvider } from "@/lib/ui-state";
 import Home from "@/pages/Home";
@@ -35,16 +35,15 @@ const NotFound = lazy(() => import("@/pages/NotFound"));
 function Loading() {
   return (
     <div className="grid min-h-[70vh] place-items-center" role="status" aria-live="polite">
-      <span className="font-mono text-[13px] text-ink-soft">Opening the drawer…</span>
+      <span className="font-mono text-[13px] text-ink-soft">Loading…</span>
     </div>
   );
 }
 
 export default function App() {
-  const { pathname } = useLocation();
   return (
     <UIProvider>
-      <Shell bare={pathname === "/gate"}>
+      <Shell>
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<Home />} />

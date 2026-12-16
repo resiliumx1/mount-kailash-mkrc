@@ -41,8 +41,8 @@ export default function Learn() {
         </div>
         <Reveal>
           <figure className="m-0">
-            <img src={sm(media.handsChoppingChives)} alt="Hands preparing herbs at the Mount Kailash kitchen" loading="eager" className="aspect-[5/4] w-full rounded-photo bg-green-soft object-cover" />
-            <figcaption className="mt-3 text-[14px] text-mist">The kitchen at Marc, where most of the teaching starts.</figcaption>
+            <img decoding="async" src={sm(media.handsChoppingChives)} alt="Hands preparing herbs at the Mount Kailash kitchen" loading="eager" className="aspect-[5/4] w-full rounded-photo bg-green-soft object-cover" />
+            <figcaption className="mt-3 text-[14px] text-mist">The kitchen, where most of the teaching starts.</figcaption>
           </figure>
         </Reveal>
       </section>
@@ -60,7 +60,7 @@ export default function Learn() {
                       {a.excerpt && <span className="max-w-2xl text-[17px] leading-relaxed text-ink-soft">{a.excerpt}</span>}
                       <span className="text-[14px] text-ink-mute">{[a.author, fmtLong(a.published_date)].filter(Boolean).join(" · ")}</span>
                     </span>
-                    {a.cover_image ? <img src={a.cover_image} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-photo object-cover" /> : <span />}
+                    {a.cover_image ? <img decoding="async" src={a.cover_image} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-photo object-cover" /> : <span />}
                   </Link>
                 </li>
               ))}

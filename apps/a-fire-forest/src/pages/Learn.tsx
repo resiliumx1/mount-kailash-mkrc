@@ -23,7 +23,7 @@ export default function Learn() {
           {list.map((a) => (
             <li key={a.id} className="border-b border-line">
               <Link to={`/learn/${a.slug}`} className="row group grid gap-6 py-8 no-underline md:grid-cols-[260px_1fr]">
-                {a.cover_image ? <img src={a.cover_image} alt="" loading="lazy" className="thumb aspect-[4/3] w-full rounded-[18px] object-cover" /> : <span className="hidden md:block" />}
+                {a.cover_image ? <img src={a.cover_image} alt="" loading="lazy" decoding="async" className="thumb aspect-[4/3] w-full rounded-[18px] object-cover" /> : <span className="hidden md:block" />}
                 <span className="t flex flex-col gap-3">
                   <span className="text-[clamp(26px,2.6vw,36px)] font-light leading-tight">{a.title}</span>
                   {a.excerpt && <span className="text-[17px] leading-relaxed text-ash">{a.excerpt}</span>}
@@ -44,7 +44,7 @@ export default function Learn() {
               <ArrowLink to="/shop">Browse the remedies</ArrowLink>
             </div>
           </div>
-          <div className="ph overflow-hidden rounded-[400px_400px_24px_24px]"><img src={sm(media.handsChoppingChives)} alt="Hands chopping chives on a wooden board" loading="lazy" className="aspect-[4/5] w-full object-cover" /></div>
+          <div className="ph overflow-hidden rounded-[400px_400px_24px_24px]"><img src={sm(media.handsChoppingChives)} alt="Hands chopping chives on a wooden board" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" /></div>
         </section>
       )}
     </div>

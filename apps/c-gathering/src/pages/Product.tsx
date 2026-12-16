@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { labelFor, media, site, sm } from "@shared/lib/site";
 import { useProduct, useRelatedProducts, useReviews } from "@shared/lib/data";
+import { delivery, discount, returnsPolicy, sizeOf, stockOf } from "@shared/lib/policy";
 import { useStore } from "@shared/lib/store";
 import type { Product as P } from "@shared/lib/types";
 import { Accordion, FDA, Field, I, Jump, PreviewDone, ProductCard, Reveal, Stars, tint, cx } from "../components/ui";
@@ -34,7 +35,7 @@ function ProductInner({ slug }: { slug?: string }) {
           <p className="lede m-0">The product you're looking for doesn't exist or has been removed.</p>
           <Link to="/shop" className="btn-gold w-fit">Back to the shop</Link>
         </div>
-        <img src={sm(media.trayOfPatties)} alt="" className="aspect-[4/3] w-full rounded-photo object-cover" />
+        <img decoding="async" src={sm(media.trayOfPatties)} alt="" className="aspect-[4/3] w-full rounded-photo object-cover" />
       </section>
     );
   }
@@ -53,9 +54,11 @@ function Detail({ p }: { p: P }) {
   const [added, setAdded] = useState(false);
   const [zoom, setZoom] = useState<string | null>(null);
   const orig = currency === "XCD" ? p.original_price_xcd : p.original_price_usd;
-  const sale = !!orig && orig > price(p);
-  const out = p.stock_status && p.stock_status !== "in_stock";
-  const badge = sale ? p.promotion_badge || `${Math.round((1 - price(p) / (orig as number)) * 100)}% off` : p.badge ? BADGES[p.badge] : null;
+  const off = discount(p);
+  const sale = !!off && !!orig;
+  const stock = stockOf(p);
+  const size = sizeOf(p);
+  const badge = off ? `${off.pct} off` : p.badge ? BADGES[p.badge] : null;
   const cat = p.product_categories?.name;
   const secondary = currency === "XCD" ? `US$${(p.price_usd ?? 0).toFixed(2)}` : p.price_xcd ? `EC$${p.price_xcd.toFixed(2)}` : null;
 
@@ -65,8 +68,7 @@ function Detail({ p }: { p: P }) {
   if (p.pharmaceutical_info) facts.push({ q: "The science", a: <p className="m-0">{clean(p.pharmaceutical_info)}</p> });
   if (p.ingredients) facts.push({ q: "Ingredients", a: <p className="m-0">{clean(p.ingredients)}</p> });
   if (p.contraindications) facts.push({ q: "Before you take it", a: <p className="m-0">{clean(p.contraindications)}</p> });
-  facts.push({ q: "Sourcing and integrity", a: <ul className="m-0 grid list-none gap-2 p-0">{["100% natural", "Vegan and non-GMO", "Made in Saint Lucia", "No synthetic fillers or artificial colouring"].map((x) => <li key={x} className="flex items-center gap-2"><span className="text-gold">{I.check({ size: 16 })}</span>{x}</li>)}</ul> });
-  facts.push({ q: "Shipping and delivery", a: <div className="grid gap-3"><p className="m-0"><b className="font-medium text-cream">Saint Lucia.</b> Pick up at Mount Kailash for free, or local delivery for EC$30. Call {site.phones[1].display} for expedited delivery.</p><p className="m-0"><b className="font-medium text-cream">International.</b> Flat US$30 shipping, with tracking on every order. Most US orders arrive in about three business days from the Miami fulfilment point.</p></div> });
+  facts.push({ q: "Shipping, delivery and returns", a: <div className="grid gap-3"><ul className="m-0 grid list-none gap-2 p-0">{delivery.options.map((o) => <li key={o.id}><b className="font-medium text-cream">{o.label}: {o.price}.</b> {o.detail}.</li>)}</ul><p className="m-0">{returnsPolicy.short}</p><Link to="/terms-and-conditions#shipping" className="link-u w-fit text-gold">Full shipping and returns terms</Link></div> });
 
   return (
     <div className="overflow-x-clip">
@@ -85,13 +87,13 @@ function Detail({ p }: { p: P }) {
                   <motion.img key={images[idx]} src={images[idx]} alt={`${p.name}${idx ? `, view ${idx + 1}` : ""}`} initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}
                     className="absolute inset-0 h-full w-full object-contain p-[8%] mix-blend-multiply" loading="eager" />
                 ) : (
-                  <img src={media.logoGreen} alt="" className="absolute inset-0 m-auto w-1/3 opacity-40" />
+                  <img decoding="async" src={media.logoGreen} alt="" className="absolute inset-0 m-auto w-1/3 opacity-40" />
                 )}
               </AnimatePresence>
             </button>
             <div className="absolute left-5 top-5 flex flex-col items-start gap-2">
               {badge && <span className="rounded-full bg-green px-4 py-1.5 text-[13px] text-gold">{badge}</span>}
-              {out && <span className="rounded-full bg-[#7a2a20] px-4 py-1.5 text-[13px] text-cream">{p.stock_status === "low_stock" ? "Low stock" : p.stock_status === "pre_order" ? "Pre-order" : "Out of stock"}</span>}
+              {stock.tone === "out" && <span className="rounded-full bg-[#7a2a20] px-4 py-1.5 text-[13px] text-cream">Out of stock</span>}
             </div>
             {images.length > 1 && <span className="absolute bottom-5 right-5 rounded-full bg-green/80 px-3 py-1 text-[13px]">{idx + 1} / {images.length}</span>}
           </div>
@@ -100,7 +102,7 @@ function Detail({ p }: { p: P }) {
               {images.map((src, i) => (
                 <button key={src} type="button" onClick={() => setIdx(i)} aria-label={`Show image ${i + 1}`} aria-pressed={i === idx}
                   className={cx("h-20 w-20 flex-none overflow-hidden rounded-2xl border-2 bg-cream transition-colors", i === idx ? "border-gold" : "border-transparent opacity-70 hover:opacity-100")}>
-                  <img src={src} alt="" className="h-full w-full object-contain p-1.5 mix-blend-multiply" loading="lazy" />
+                  <img src={src} alt="" className="h-full w-full object-contain p-1.5 mix-blend-multiply" loading="lazy" decoding="async" />
                 </button>
               ))}
               {p.label_image_url && (
@@ -123,33 +125,41 @@ function Detail({ p }: { p: P }) {
               {reviews.length} review{reviews.length === 1 ? "" : "s"}
             </Jump>
           )}
-          <div className="flex flex-wrap items-end gap-x-4 gap-y-1 border-y border-cream/15 py-6">
-            <span className="font-serif text-[52px] leading-none">{format(price(p) * qty)}</span>
-            {sale && <s className="pb-1 text-[18px] text-mist-dim">{format((orig as number) * qty)}</s>}
-            {secondary && <span className="pb-1.5 text-[15px] text-mist-dim">≈ {secondary} each</span>}
-            {p.size_info && <span className="basis-full pt-2 text-[15px] text-mist">{p.size_info}</span>}
-          </div>
-          {p.promotion_text && sale && (
-            <p className="m-0 flex items-center gap-3 rounded-2xl bg-gold/15 px-5 py-3 text-[15px] text-gold-pale">{I.leaf({ size: 18 })} Special offer: save {format((orig as number) - price(p))} on this item.</p>
-          )}
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center rounded-full border border-cream/25" role="group" aria-label="Quantity">
-              <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity" className="grid h-12 w-12 place-items-center hover:text-gold">{I.minus({ size: 18 })}</button>
-              <span className="w-8 text-center text-[17px]" aria-live="polite">{qty}</span>
-              <button type="button" onClick={() => setQty((q) => q + 1)} aria-label="Increase quantity" className="grid h-12 w-12 place-items-center hover:text-gold">{I.plus({ size: 18 })}</button>
+          {/* Purchase block: size, price, stock, quantity and Add to cart together (review S3) */}
+          <div className="flex flex-col gap-5 rounded-[24px] border border-cream/15 p-5 sm:p-6">
+            <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
+              <span className="font-serif text-[52px] leading-none">{format(price(p))}</span>
+              {sale && <s className="pb-1 text-[18px] text-mist">{format(orig as number)}</s>}
+              {off && <span className="mb-1 rounded-full bg-gold px-3 py-1 text-[13px] text-ink">Save {currency === "XCD" ? format((orig as number) - price(p)) : `US$${off.saveUsd.toFixed(2)}`} ({off.pct})</span>}
+              {secondary && <span className="basis-full pt-1 text-[15px] text-mist">About {secondary} each</span>}
             </div>
-            <button type="button" disabled={!!out && p.stock_status !== "low_stock"} onClick={() => { add(p.id, qty); setAdded(true); window.setTimeout(() => setAdded(false), 2000); }} className="btn-gold min-w-[200px] flex-1 sm:flex-none">
-              {added ? <>{I.check({ size: 18 })} Added to cart</> : out && p.stock_status !== "low_stock" ? "Out of stock" : <>{I.bag({ size: 18 })} Add to cart</>}
-            </button>
-            <button type="button" onClick={() => cmp.toggle(p.id)} aria-pressed={cmp.has(p.id)} disabled={!cmp.has(p.id) && cmp.full}
-              className={cx("btn-ghost", cmp.has(p.id) && "!border-gold !text-gold")}>
-              {I.compare({ size: 18 })} {cmp.has(p.id) ? "In compare" : cmp.full ? "Compare full" : "Compare"}
-            </button>
+            <dl className="m-0 grid gap-2 text-[15px] sm:grid-cols-2">
+              <div className="flex gap-2"><dt className="text-mist">Size</dt><dd className="m-0">{size ?? "See label"}</dd></div>
+              <div className="flex items-center gap-2"><dt className="sr-only">Stock</dt><dd className={cx("m-0 flex items-center gap-2", stock.tone === "out" ? "text-[#f0a596]" : stock.tone === "low" ? "text-gold-pale" : "text-cream")}><span className={cx("h-2.5 w-2.5 rounded-full", stock.tone === "out" ? "bg-[#f0a596]" : stock.tone === "low" ? "bg-gold" : "bg-[#8fd19e]")} aria-hidden="true" />{stock.label}</dd></div>
+            </dl>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center rounded-full border border-cream/25" role="group" aria-label="Quantity">
+                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity" className="grid h-12 w-12 place-items-center hover:text-gold">{I.minus({ size: 18 })}</button>
+                <span className="w-8 text-center text-[17px]" aria-live="polite">{qty}</span>
+                <button type="button" onClick={() => setQty((q) => q + 1)} aria-label="Increase quantity" className="grid h-12 w-12 place-items-center hover:text-gold">{I.plus({ size: 18 })}</button>
+              </div>
+              <button type="button" disabled={!stock.canBuy} onClick={() => { add(p.id, qty); setAdded(true); window.setTimeout(() => setAdded(false), 2000); }} className="btn-gold min-w-0 flex-1 sm:min-w-[220px] sm:flex-none">
+                {added ? <>{I.check({ size: 18 })} Added to cart</> : !stock.canBuy ? "Out of stock" : <>{I.cart({ size: 18 })} Add to cart · {format(price(p) * qty)}</>}
+              </button>
+            </div>
+            <ul className="m-0 grid list-none gap-1.5 border-t border-cream/15 p-0 pt-4 text-[14px] text-mist">
+              <li>Free pickup in Saint Lucia, island delivery EC$30, international US$30 flat. <Link to="/terms-and-conditions#shipping" className="link-u text-cream">Shipping</Link></li>
+              <li>Opened herbal products can't be returned unless damaged or faulty. <Link to="/terms-and-conditions#returns" className="link-u text-cream">Returns</Link></li>
+            </ul>
           </div>
+          <button type="button" onClick={() => cmp.toggle(p.id)} aria-pressed={cmp.has(p.id)} disabled={!cmp.has(p.id) && cmp.full}
+            className={cx("btn-ghost w-fit", cmp.has(p.id) && "!border-gold !text-gold")}>
+            {I.compare({ size: 18 })} {cmp.has(p.id) ? "In compare" : cmp.full ? "Compare full" : "Compare"}
+          </button>
           {added && <Link to="/cart" className="link-u w-fit text-[15px] text-gold">View your cart</Link>}
           <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 text-[14px] text-mist">
-            {p.badge === "fermented" && <li className="flex items-center gap-2"><span className="text-gold">{I.leaf({ size: 16 })}</span>Fermented formulation</li>}
-            {["100% natural", "Made in Saint Lucia", "Non-GMO", "Vegan"].map((t) => <li key={t} className="flex items-center gap-2"><span className="text-gold">{I.check({ size: 16 })}</span>{t}</li>)}
+            {p.badge && BADGES[p.badge] && p.badge !== "best_seller" && <li className="flex items-center gap-2"><span className="text-gold">{I.leaf({ size: 16 })}</span>{BADGES[p.badge]}</li>}
+            <li className="flex items-center gap-2"><span className="text-gold">{I.check({ size: 16 })}</span>Made in Saint Lucia</li>
           </ul>
           {p.product_type === "raw_herb" && (
             <div className="rounded-2xl border border-gold/40 p-5">
@@ -166,7 +176,7 @@ function Detail({ p }: { p: P }) {
       {p.traditional_use && (
         <section className="on-cream bg-cream text-green">
           <div className="wrap grid items-center gap-10 py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-            <Reveal><img src={sm(media.healerRootCalabash)} alt="Root scraped into a calabash bowl, the old way" loading="lazy" className="aspect-[4/5] w-full rounded-photo object-cover" /></Reveal>
+            <Reveal><img src={sm(media.healerRootCalabash)} alt="Root scraped into a calabash bowl, the old way" loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-photo object-cover" /></Reveal>
             <div>
               <span className="eyebrow !text-green-leaf">Traditional use</span>
               <p className="mt-5 font-serif text-[clamp(28px,3vw,46px)] leading-[1.12]">{clean(p.traditional_use)}</p>
@@ -190,7 +200,7 @@ function Detail({ p }: { p: P }) {
       <AnimatePresence>
         {zoom && (
           <motion.div role="dialog" aria-modal="true" aria-label="Image" className="fixed inset-0 z-[70] grid place-items-center bg-black/85 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setZoom(null)}>
-            <img src={zoom} alt={p.name} className="max-h-[88vh] max-w-full rounded-2xl bg-cream object-contain" />
+            <img decoding="async" src={zoom} alt={p.name} className="max-h-[88vh] max-w-full rounded-2xl bg-cream object-contain" />
             <button type="button" className="absolute right-4 top-4 flex h-11 items-center gap-2 rounded-full bg-cream px-4 text-green" onClick={() => setZoom(null)}>{I.close({ size: 18 })} Close</button>
           </motion.div>
         )}

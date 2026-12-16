@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { useStore } from "@shared/lib/store";
 import { media, site, sm } from "@shared/lib/site";
+import { delivery, returnsPolicy } from "@shared/lib/policy";
 import { Btn, Eyebrow, Fda, Plate, ProductCard, useTitle } from "../lib/ui";
-import { ILock, IMinus, IPlus, ITrash, IWhatsApp } from "../lib/icons";
+import { ILock, IMinus, IPlus, IShield, ITrash, ITruck, IWhatsApp } from "../lib/icons";
 import { useProducts } from "@shared/lib/data";
 
 export default function Cart() {
@@ -29,14 +30,14 @@ export default function Cart() {
   return (
     <section className="wrap pb-24 pt-6 lg:pt-12">
       <Eyebrow>Your cart</Eyebrow>
-      <h1 className="m-0 mb-10 mt-3 text-[clamp(48px,6vw,96px)] font-light leading-none tracking-[-0.03em]">{count} {count === 1 ? "remedy" : "remedies"} by the fire</h1>
-      <div className="grid gap-10 lg:grid-cols-[1fr_400px]">
+      <h1 className="m-0 mb-10 mt-3 text-[clamp(40px,6vw,96px)] font-light leading-none tracking-[-0.03em]">{count} {count === 1 ? "remedy" : "remedies"} in your cart</h1>
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_400px]">
         <ul className="m-0 list-none border-t border-line p-0">
           {lines.map(({ product: p, quantity }) => (
-            <li key={p.id} className="grid grid-cols-[96px_1fr] gap-5 border-b border-line py-6 sm:grid-cols-[140px_1fr_auto] sm:gap-7">
+            <li key={p.id} className="grid grid-cols-[80px_minmax(0,1fr)] gap-4 border-b border-line py-6 sm:grid-cols-[140px_minmax(0,1fr)_auto] sm:gap-7">
               <Link to={`/shop/${p.slug}`} aria-label={p.name}><Plate p={p} size="thumb" /></Link>
               <div className="flex min-w-0 flex-col gap-2">
-                <Link to={`/shop/${p.slug}`} className="text-[24px] font-light leading-tight no-underline hover:text-ember">{p.name}</Link>
+                <Link to={`/shop/${p.slug}`} className="text-[clamp(20px,5vw,24px)] font-light leading-tight no-underline [overflow-wrap:anywhere] hover:text-ember">{p.name}</Link>
                 <span className="text-[15px] text-stone">{format(price(p))} each{p.size_info ? ` · ${p.size_info}` : ""}</span>
                 <div className="mt-2 flex flex-wrap items-center gap-3">
                   <div className="flex items-center rounded-full border border-line2" role="group" aria-label={`Quantity of ${p.name}`}>
@@ -44,24 +45,33 @@ export default function Cart() {
                     <span className="min-w-[24px] text-center">{quantity}</span>
                     <button type="button" aria-label={`Increase quantity of ${p.name}`} onClick={() => setQty(p.id, quantity + 1)} className="grid h-11 w-11 place-items-center hover:text-ember"><IPlus size={16} /></button>
                   </div>
-                  <button type="button" onClick={() => remove(p.id)} className="flex min-h-[44px] items-center gap-1.5 px-2 text-[15px] text-ash hover:text-[#f0a08a]"><ITrash size={17} /> Remove</button>
+                  <button type="button" onClick={() => remove(p.id)} aria-label={`Remove ${p.name} from cart`} className="flex min-h-[44px] shrink-0 items-center gap-1.5 px-1 text-[15px] text-ash hover:text-[#f0a08a]"><ITrash size={17} /> Remove</button>
                 </div>
               </div>
-              <span className="col-start-2 text-[22px] font-light sm:col-start-3 sm:text-right">{format(price(p) * quantity)}</span>
+              <span className="col-start-2 text-[22px] font-light sm:col-start-3 sm:row-start-1 sm:text-right">{format(price(p) * quantity)}</span>
             </li>
           ))}
         </ul>
-        <aside className="h-fit rounded-[28px] bg-moss p-7 lg:sticky lg:top-[110px]">
+        <aside className="h-fit min-w-0 rounded-[28px] bg-moss p-5 sm:p-7 lg:sticky lg:top-[110px]">
           <h2 className="m-0 mb-5 text-[28px] font-light">Order summary</h2>
           <dl className="m-0 flex flex-col gap-3 text-[17px]">
             <div className="flex justify-between"><dt className="text-ash">Subtotal</dt><dd className="m-0">{format(subtotal)}</dd></div>
-            <div className="flex justify-between"><dt className="text-ash">Shipping</dt><dd className="m-0 text-ash">Calculated at checkout</dd></div>
-            <div className="mt-2 flex items-baseline justify-between border-t border-line2 pt-4"><dt>Total</dt><dd className="m-0 text-right"><span className="text-[32px] font-light">{format(subtotal)}</span><br /><span className="text-[14px] text-stone">{alt}</span></dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-ash">Delivery</dt><dd className="m-0 text-right text-ash">Chosen at checkout</dd></div>
+            <div className="mt-2 flex items-baseline justify-between border-t border-line2 pt-4"><dt>Total before delivery</dt><dd className="m-0 text-right"><span className="text-[32px] font-light">{format(subtotal)}</span><br /><span className="text-[14px] text-stone">{alt}</span></dd></div>
           </dl>
+          {/* Shipping and returns, visible before payment (review S5). */}
+          <div className="mt-6 flex flex-col gap-3 rounded-[20px] bg-night p-5">
+            <p className="m-0 flex items-center gap-2 text-[16px]"><ITruck size={18} className="text-ember" /> Delivery options</p>
+            <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[15px]">
+              {delivery.options.map((o) => <li key={o.id} className="flex flex-wrap justify-between gap-x-3"><span className="text-body">{o.label}</span><span className="text-cream">{o.price}</span></li>)}
+            </ul>
+            <p className="m-0 text-[14px] leading-relaxed text-ash">{delivery.defaultNote}</p>
+            <p className="m-0 flex items-start gap-2 border-t border-line pt-3 text-[14px] leading-relaxed text-body"><IShield size={16} className="mt-0.5 shrink-0 text-ember" /><span>{returnsPolicy.short}</span></p>
+            <p className="m-0 flex flex-wrap gap-x-4 text-[14px]"><Link to="/terms-and-conditions#shipping" className="link-u inline-flex min-h-[44px] items-center">Shipping details</Link><Link to="/terms-and-conditions#returns" className="link-u inline-flex min-h-[44px] items-center">Returns policy</Link></p>
+          </div>
           <Btn to="/checkout" size="lg" className="mt-6 w-full">Proceed to checkout</Btn>
           <p className="m-0 mt-3 flex items-center justify-center gap-2 text-[14px] text-stone"><ILock size={15} /> Secure checkout</p>
           <a href={site.whatsappLink("Hi, I'm ready to checkout but have a question about my order.")} target="_blank" rel="noreferrer" className="btn-ghost mt-5 flex min-h-[50px] items-center justify-center gap-2 rounded-full text-[16px] no-underline"><IWhatsApp size={20} /> Order via WhatsApp</a>
-          <p className="m-0 mt-5 text-center text-[14px] text-stone">100% natural · Made in Saint Lucia</p>
           <Link to="/shop" className="link-u mt-3 block text-center text-[15px]">Continue shopping</Link>
         </aside>
       </div>

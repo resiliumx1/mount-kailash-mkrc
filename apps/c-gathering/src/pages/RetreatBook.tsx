@@ -4,6 +4,7 @@ import { media, site, sm } from "@shared/lib/site";
 import { useRetreatTypes, useSoloTiers } from "@shared/lib/data";
 import { Field, I, PreviewDone, PreviewNote, cx } from "../components/ui";
 import { soloPrice, useUpcomingRetreats } from "../lib/rhythm";
+import { retreatTerms } from "@shared/lib/policy";
 import { d, emailOk, fmtFull, iso, usd, useTitle } from "../lib/util";
 
 export default function RetreatBook() {
@@ -35,7 +36,7 @@ export default function RetreatBook() {
           <p className="lede m-0">{archived ? "Caribbean Wellness Saint Lucia 2026 was held on 11 October 2026. Tickets are closed; the story lives on in the archive." : "We couldn't find that retreat. Choose from the current retreats instead."}</p>
           <div className="flex flex-wrap gap-3"><Link to="/retreats" className="btn-gold">See the retreats</Link>{archived && <Link to="/" state={{ anchor: "symposium" }} className="btn-ghost">Symposium recap</Link>}</div>
         </div>
-        <img src={sm(archived ? media.symposiumTentStage : media.gardenTourWide)} alt="" className="aspect-[4/3] w-full rounded-photo object-cover" />
+        <img decoding="async" src={sm(archived ? media.symposiumTentStage : media.gardenTourWide)} alt="" className="aspect-[4/3] w-full rounded-photo object-cover" />
       </section>
     );
   }
@@ -63,7 +64,7 @@ export default function RetreatBook() {
           <span className="eyebrow">{isSolo ? "Solo retreat — choose your dates and length of stay" : "Group immersion — fixed dates"}</span>
           <h1 className="mt-4 font-serif text-[clamp(48px,6.4vw,100px)] font-normal leading-[0.92]">Book: <i className="text-gold">{t.name}</i></h1>
         </div>
-        <img src={sm(isSolo ? media.healerRootCalabash : media.gardenTourAlt)} alt="" className="hidden aspect-[16/9] w-full rounded-photo object-cover lg:block" />
+        <img decoding="async" src={sm(isSolo ? media.healerRootCalabash : media.gardenTourAlt)} alt="" className="hidden aspect-[16/9] w-full rounded-photo object-cover lg:block" />
       </div>
 
       {done ? (
@@ -121,6 +122,7 @@ export default function RetreatBook() {
             <h2 className="m-0 font-serif text-[34px]">Booking summary</h2>
             <dl className="m-0 mt-6 grid gap-3 text-[16px]">
               <div className="flex justify-between gap-4"><dt>Retreat</dt><dd className="m-0 text-right">{t.name}</dd></div>
+              <div className="flex justify-between gap-4"><dt>Venue</dt><dd className="m-0 text-right">{retreatTerms.venue}</dd></div>
               <div className="flex justify-between"><dt>Guests</dt><dd className="m-0">{guests}</dd></div>
               {isSolo && <div className="flex justify-between"><dt>Nights</dt><dd className="m-0">{nights}{sp?.discount ? ` · ${sp.discount}% off` : ""}</dd></div>}
               <div className="flex justify-between gap-4"><dt>Check-in</dt><dd className="m-0 text-right">{isSolo ? fmtFull(d(start)) : date ? fmtFull(d(date.start_date)) : "—"}</dd></div>
@@ -131,7 +133,12 @@ export default function RetreatBook() {
             </dl>
             {tried && !ok && <p className="m-0 mt-4 text-[14px] text-[#a3362a]">Complete your details to continue.</p>}
             <button type="submit" className="btn-green mt-6 w-full" disabled={total <= 0}>Pay {usd(due)} and book</button>
-            <p className="m-0 mt-3 text-center text-[13px] text-ink-mute">All amounts in US dollars</p>
+            <p className="m-0 mt-3 text-center text-[13px] text-ink-soft">All amounts in US dollars</p>
+            <ul className="m-0 mt-5 grid list-none gap-2 border-t border-green/15 p-0 pt-4 text-[14px] leading-relaxed text-ink-soft">
+              <li>{retreatTerms.deposit}</li>
+              <li>{retreatTerms.cancellation}</li>
+              <li>{retreatTerms.arrival}</li>
+            </ul>
           </aside>
         </form>
       )}

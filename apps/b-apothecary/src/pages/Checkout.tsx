@@ -1,18 +1,18 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useStore, USD_TO_XCD } from "@shared/lib/store";
+import { delivery, returnsPolicy } from "@shared/lib/policy";
 import { FDA, Field, Plate, PreviewBadge } from "../components/bits";
 import { Icon } from "../components/Icon";
 import { Steps, QtyStepper } from "./Cart";
 import { useProductMeta, useTitle } from "../lib/ui";
 
 const COUNTRIES = ["Saint Lucia", "United States", "Canada", "United Kingdom", "Australia", "New Zealand", "Antigua and Barbuda", "Bahamas", "Barbados", "Belize", "Bermuda", "Cayman Islands", "Dominica", "Dominican Republic", "Grenada", "Guyana", "Haiti", "Jamaica", "Saint Kitts and Nevis", "Saint Vincent and the Grenadines", "Suriname", "Trinidad and Tobago", "Turks and Caicos Islands", "U.S. Virgin Islands"];
-const METHODS = [
-  { id: "pickup", label: "Pickup at Mount Kailash, Saint Lucia", note: "Free", usd: 0 },
-  { id: "local", label: "Local delivery in Saint Lucia", note: "EC$30", usd: 30 / USD_TO_XCD },
-  { id: "intl", label: "International shipping", note: "US$30", usd: 30 },
-] as const;
-type Method = (typeof METHODS)[number]["id"];
+/** Delivery choices come from the shared policy (what the live checkout charges). Nothing is preselected. */
+const METHODS = delivery.options;
+type Method = string;
+/** Local delivery is a flat EC$30; show it exactly in EC$ instead of a converted figure. */
+const shipIn = (m: (typeof METHODS)[number], cur: string) => (cur === "XCD" ? (m.id === "local" ? 30 : m.usd * USD_TO_XCD) : m.usd);
 
 const luhn = (n: string) => { let s = 0, alt = false; for (let i = n.length - 1; i >= 0; i--) { let d = +n[i]; if (alt) { d *= 2; if (d > 9) d -= 9; } s += d; alt = !alt; } return n.length >= 13 && s % 10 === 0; };
 
@@ -25,7 +25,7 @@ export default function Checkout() {
   const { pal } = useProductMeta();
   const nav = useNavigate();
   const [step, setStep] = useState<1 | 2>(1);
-  const [method, setMethod] = useState<Method | "">("");
+  const [method, setMethod] = useState<Method>("");
   const [f, setF] = useState({ name: "", email: "", phone: "", a1: "", a2: "", city: "", region: "", zip: "", country: "Saint Lucia", notes: "" });
   const [card, setCard] = useState({ holder: "", number: "", exp: "", cvv: "", zip: "" });
   const [terms, setTerms] = useState(false);
@@ -45,8 +45,8 @@ export default function Checkout() {
     );
   }
 
-  const ship = !physical || !method ? 0 : METHODS.find((m) => m.id === method)!.usd;
-  const shipShown = currency === "XCD" ? ship * USD_TO_XCD : ship;
+  const chosen = METHODS.find((m) => m.id === method);
+  const shipShown = !physical || !chosen ? 0 : shipIn(chosen, currency);
   const total = subtotal + shipShown;
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
 
@@ -104,18 +104,21 @@ export default function Checkout() {
               {physical && (
                 <fieldset className="flex flex-col gap-3">
                   <legend className="mb-3 text-[20px]">Delivery</legend>
+                  <p className="m-0 mb-1 rounded-2xl border-l-4 border-[#C8571B] bg-cream p-4 text-[15px] leading-relaxed text-deep">{delivery.defaultNote}</p>
                   <div className="grid gap-3 md:grid-cols-3" role="radiogroup" aria-label="Delivery method">
                     {METHODS.map((mm) => (
                       <label key={mm.id} className={`flex cursor-pointer flex-col gap-2 rounded-[20px] border-2 bg-white p-5 transition-all ${method === mm.id ? "border-deep shadow-[0_12px_24px_rgba(25,51,37,.1)]" : "border-sand hover:border-deep/40"}`}>
-                        <input type="radio" name="method" value={mm.id} checked={method === mm.id} onChange={() => { setMethod(mm.id); if (mm.id !== "intl") setF({ ...f, country: "Saint Lucia" }); }} className="sr-only" />
+                        <input type="radio" name="method" value={mm.id} checked={method === mm.id} onChange={() => { setMethod(mm.id); if (mm.id !== "international") setF({ ...f, country: "Saint Lucia" }); else if (f.country === "Saint Lucia") setF({ ...f, country: "United States" }); }} className="sr-only" />
                         <span className="flex items-center justify-between"><Icon name={mm.id === "pickup" ? "pin" : mm.id === "local" ? "truck" : "globe"} /><span className={`grid h-5 w-5 place-items-center rounded-full border-2 ${method === mm.id ? "border-deep bg-deep text-white" : "border-deep/30"}`}>{method === mm.id && <Icon name="check" size={12} stroke={3} />}</span></span>
                         <span className="text-[17px] font-medium leading-snug">{mm.label}</span>
-                        <span className="text-[15px] text-muted">{mm.note}</span>
+                        <span className="text-[15px] font-medium">{mm.price}</span>
+                        <span className="text-[14px] leading-snug text-muted">{mm.detail}</span>
                       </label>
                     ))}
                   </div>
                   {show(e1, "method") && <span className="err">{e1.method}</span>}
                   {method === "pickup" && <p className="m-0 rounded-2xl bg-cream p-4 text-[15px] text-moss">Pickup means you collect the order yourself in Saint Lucia. Nothing will be posted to you.</p>}
+                  <p className="m-0 text-[14px] text-muted">{returnsPolicy.short} <Link to="/terms-and-conditions#shipping" className="underline">Shipping</Link> · <Link to="/terms-and-conditions#returns" className="underline">Returns</Link></p>
                   {method && method !== "pickup" && (
                     <div className="fade mt-2 grid gap-3.5 sm:grid-cols-2">
                       <Field label="Address line 1" error={show(e1, "a1")} className="sm:col-span-2"><input className="input" autoComplete="address-line1" value={f.a1} onChange={set("a1")} aria-invalid={!!show(e1, "a1")} /></Field>
@@ -177,13 +180,13 @@ export default function Checkout() {
           </ul>
           <form className="mt-1 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (code.trim()) setCodeMsg("Codes are checked on the live site. Preview only."); }}>
             <label className="sr-only" htmlFor="code">Discount or referral code</label>
-            <input id="code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="Discount code" className="min-h-[46px] min-w-0 flex-1 rounded-full border border-cream/25 bg-transparent px-4 text-[15px] text-cream outline-none placeholder:text-cream/50 focus:border-cream" />
+            <input id="code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="Discount code" className="min-h-[46px] min-w-0 flex-1 rounded-full border border-cream/25 bg-transparent px-4 text-[15px] text-cream outline-none placeholder:text-[#b6c6bc] focus:border-cream" />
             <button className="rounded-full border border-cream/40 px-4 text-[15px] hover:bg-cream/10">Apply</button>
           </form>
           {codeMsg && <span className="text-[13px] text-[#c9d6ce]">{codeMsg}</span>}
           <span className="h-px bg-cream/20" />
           <span className="flex justify-between text-[17px]"><span>Items ({count})</span><span className="tabular-nums">{format(subtotal)}</span></span>
-          {physical && <span className="flex justify-between text-[17px] text-[#c9d6ce]"><span>Shipping</span><span>{method ? (ship ? format(shipShown) : "Free") : "Choose a method"}</span></span>}
+          {physical && <span className="flex justify-between gap-3 text-[17px] text-[#c9d6ce]"><span>Delivery{chosen ? `: ${chosen.label}` : ""}</span><span className="flex-none">{chosen ? (shipShown ? format(shipShown) : "Free") : "Choose above"}</span></span>}
           <span className="h-px bg-cream/20" />
           <span className="flex justify-between text-[24px]"><span>Total</span><span className="tabular-nums">{format(total)}</span></span>
           {step === 1 && <button type="button" onClick={next} className="btn mt-1 min-h-[54px] bg-cream text-[17px] text-deep hover:bg-white">Continue to payment</button>}

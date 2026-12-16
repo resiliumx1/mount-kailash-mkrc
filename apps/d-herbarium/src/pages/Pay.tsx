@@ -36,7 +36,7 @@ export default function Pay() {
         <p className="mt-4 text-ink-soft">This link is invalid or has been removed. Please contact Mount Kailash for assistance.</p>
         <p className="mt-6 font-mono text-[12px] text-ink-mute">Preview: real plan links are private to each customer. <Link to="/pay/sample" className="link-u">Open a sample plan</Link>.</p>
       </div>
-      <p className="mt-6 text-center text-[14px] text-ink-soft">Questions? Email <a href={`mailto:${site.infoEmail}`} className="link-u">{site.infoEmail}</a></p>
+      <p className="mt-6 text-center text-[14px] text-ink-soft">Questions? Email <a href={`mailto:${site.serviceEmail}`} className="link-u">{site.serviceEmail}</a></p>
     </section>
   );
 
@@ -88,7 +88,7 @@ export default function Pay() {
           )}
         </div>
       </div>
-      <p className="mt-6 text-center text-[14px] text-ink-soft">Questions? Email <a href={`mailto:${site.infoEmail}`} className="link-u">{site.infoEmail}</a></p>
+      <p className="mt-6 text-center text-[14px] text-ink-soft">Questions? Email <a href={`mailto:${site.serviceEmail}`} className="link-u">{site.serviceEmail}</a></p>
     </section>
   );
 }

@@ -53,7 +53,7 @@ export default function AccountOrder() {
             <ul className="m-0 mt-4 list-none p-0">
               {o.items.map((x) => (
                 <li key={x.p.id} className="flex items-center gap-4 border-b border-green/10 py-3">
-                  <span className="h-16 w-16 flex-none overflow-hidden rounded-full bg-white">{x.p.image_url && <img src={x.p.image_url} alt="" className="h-full w-full object-contain p-1.5" />}</span>
+                  <span className="h-16 w-16 flex-none overflow-hidden rounded-full bg-white">{x.p.image_url && <img decoding="async" src={x.p.image_url} alt="" className="h-full w-full object-contain p-1.5" />}</span>
                   <span className="flex-1"><Link to={`/shop/${x.p.slug}`} className="font-serif text-[22px] leading-tight hover:underline">{x.p.name}</Link><span className="block text-[14px] text-ink-mute">Qty: {x.qty} · {usd(x.p.price_usd ?? 0)} each</span></span>
                   <span>{usd((x.p.price_usd ?? 0) * x.qty)}</span>
                 </li>

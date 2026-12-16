@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { deliveryZones, useProduct, useRelatedProducts, useReviews } from "@shared/lib/data";
+import { useProduct, useRelatedProducts, useReviewStats, useReviews } from "@shared/lib/data";
+import { delivery, discount, returnsPolicy, sizeOf, stockOf } from "@shared/lib/policy";
 import { useStore } from "@shared/lib/store";
 import { labelFor, media, site } from "@shared/lib/site";
-import { Btn, Fda, Field, PreviewDone, Price, ProductCard, Reveal, Stars, fmtDate, isEmail, onSale, useTitle } from "../lib/ui";
-import { IMinus, IPlus, IScale, ITruck, IWhatsApp, IStar, ICheck } from "../lib/icons";
+import { Btn, Fda, Field, PreviewDone, Price, ProductCard, Reveal, Stars, fmtDate, isEmail, useTitle } from "../lib/ui";
+import { IMinus, IPlus, IScale, ITruck, IWhatsApp, IStar, ICheck, IShield } from "../lib/icons";
 import { useCompare } from "../lib/compare";
 import { useToast } from "../lib/toast";
 
@@ -38,6 +39,7 @@ export default function Product() {
   const p = useProduct(REDIRECT[slug] ? undefined : slug);
   const related = useRelatedProducts(p, 4);
   const reviews = useReviews(p?.id);
+  const stats = useReviewStats();
   const { add, price, format } = useStore();
   const cmp = useCompare();
   const toast = useToast();
@@ -61,9 +63,14 @@ export default function Product() {
 
   const lab = labelFor(p.slug);
   const images = [p.image_url, ...(p.additional_images ?? []), p.label_image_url].filter(Boolean) as string[];
-  const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
-  const out = p.stock_status && p.stock_status !== "in_stock";
-  const zones = deliveryZones.filter((z) => z.is_active);
+  // Same source as the shop card (review T1): useReviewStats, spam already filtered out.
+  const st = stats[p.id];
+  const avg = st?.avg ?? (reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0);
+  const reviewCount = st?.count ?? reviews.length;
+  const stock = stockOf(p);
+  const out = !stock.canBuy;
+  const size = sizeOf(p);
+  const d = discount(p);
   const doAdd = () => { add(p.id, qty); setAdded((a) => a + qty); toast({ title: `Added ${qty} to cart`, body: p.name, to: "/cart", action: "View cart" }); };
 
   return (
@@ -75,13 +82,13 @@ export default function Product() {
             <span aria-hidden="true" className="absolute inset-x-[20%] bottom-[10%] h-[18%] rounded-full blur-3xl" style={{ background: `${lab.color}66` }} />
             {images[img] ? <img key={images[img]} src={images[img]} alt={img === 0 ? p.name : `${p.name}, view ${img + 1}`} className="fadein float relative aspect-square w-[60%] rounded-[24px] bg-[#e9e1d6] object-cover shadow-[0_40px_80px_-30px_rgba(0,0,0,.9)]" />
               : <span className="text-ash">No photo yet</span>}
-            {onSale(p) && <span className="absolute left-5 top-5 rounded-full bg-ember px-3 py-1 text-[14px] font-medium text-coal">{p.promotion_badge ?? "On sale"}</span>}
+            {d && <span className="absolute left-5 top-5 rounded-full bg-ember px-3 py-1 text-[14px] font-medium text-coal">Save {d.pct}</span>}
           </div>
           {images.length > 1 && (
             <div className="grid grid-cols-4 gap-3" role="group" aria-label="Product photos">
               {images.slice(0, 4).map((src, i) => (
                 <button key={src} type="button" onClick={() => setImg(i)} aria-label={`Show photo ${i + 1}`} aria-pressed={img === i} className={`overflow-hidden rounded-2xl border-2 transition-colors ${img === i ? "border-ember" : "border-transparent hover:border-line2"}`}>
-                  <img src={src} alt="" loading="lazy" className="aspect-square w-full bg-[#e9e1d6] object-cover" />
+                  <img src={src} alt="" loading="lazy" decoding="async" className="aspect-square w-full bg-[#e9e1d6] object-cover" />
                 </button>
               ))}
             </div>
@@ -90,27 +97,39 @@ export default function Product() {
 
         {/* details */}
         <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-6">
-          <nav aria-label="Breadcrumb" className="text-[15px] text-ash"><Link to="/shop" className="no-underline hover:text-ember">Remedies</Link> / <Link to={`/shop?form=${p.product_type === "raw_herb" ? "raw" : "all"}`} className="no-underline hover:text-ember">{p.product_categories?.name ?? "Apothecary"}</Link></nav>
+          <nav aria-label="Breadcrumb" className="text-[15px] text-ash"><Link to="/shop" className="no-underline hover:text-ember">Remedies</Link> / <Link to={p.product_categories?.slug ? `/shop?category=${p.product_categories.slug}` : "/shop"} className="no-underline hover:text-ember">{p.product_categories?.name ?? "Apothecary"}</Link></nav>
           <h1 className="m-0 text-[clamp(52px,6vw,96px)] font-light leading-[0.95] tracking-[-0.03em]">{p.name}</h1>
           <div className="flex flex-wrap items-center gap-3 text-[15px] text-ash">
             <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: lab.color }} />{lab.use ?? p.product_categories?.name}</span>
-            {reviews.length > 0 && <a href="#reviews" className="flex items-center gap-2 no-underline hover:text-cream"><Stars value={avg} size={15} />{avg.toFixed(1)} · {reviews.length} review{reviews.length > 1 ? "s" : ""}</a>}
+            {reviewCount > 0 && <button type="button" onClick={() => document.getElementById("reviews")?.scrollIntoView({ block: "start" })} className="flex min-h-[44px] items-center gap-2 hover:text-cream"><Stars value={avg} size={15} />{avg.toFixed(1)} · {reviewCount} review{reviewCount > 1 ? "s" : ""}</button>}
           </div>
           {p.short_description && <p className="m-0 whitespace-pre-line text-[20px] leading-[1.55] text-body">{p.short_description}</p>}
-          <Price p={p} size="lg" />
-          {p.size_info && <p className="-mt-3 m-0 text-[15px] text-stone">{p.size_info}</p>}
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center rounded-full border border-line2" role="group" aria-label="Quantity">
-              <button type="button" aria-label="One fewer" onClick={() => setQty(Math.max(1, qty - 1))} className="grid h-12 w-12 place-items-center rounded-full hover:text-ember"><IMinus size={18} /></button>
-              <span className="min-w-[28px] text-center text-[18px]" aria-live="polite">{qty}</span>
-              <button type="button" aria-label="One more" onClick={() => setQty(qty + 1)} className="grid h-12 w-12 place-items-center rounded-full hover:text-ember"><IPlus size={18} /></button>
+          {/* Purchase block (review S3): size, price, stock, quantity and Add to cart together. */}
+          <div className="flex flex-col gap-4 rounded-[24px] bg-moss p-5 sm:p-6">
+            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+              <Price p={p} size="lg" />
+              {size && <span className="text-[16px] text-body"><span className="text-stone">Size </span>{size}</span>}
             </div>
-            <button type="button" disabled={!!out} onClick={doAdd} className="btn-ember min-h-[52px] flex-1 rounded-full px-7 text-[17px] font-medium">
-              {out ? "Out of stock" : added ? `Added (${added}) · add ${qty} more` : `Add to cart · ${format(price(p) * qty)}`}
-            </button>
+            <p className={`m-0 flex items-center gap-2 text-[16px] ${stock.tone === "out" ? "text-[#f0a08a]" : stock.tone === "low" ? "text-flame" : "text-body"}`}>
+              <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${stock.tone === "out" ? "bg-[#f0a08a]" : stock.tone === "low" ? "bg-flame" : "bg-[#7fc39d]"}`} />{stock.label}
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center rounded-full border border-line2" role="group" aria-label="Quantity">
+                <button type="button" aria-label="One fewer" disabled={qty <= 1} onClick={() => setQty(Math.max(1, qty - 1))} className="grid h-12 w-12 place-items-center rounded-full hover:text-ember disabled:opacity-40"><IMinus size={18} /></button>
+                <span className="min-w-[28px] text-center text-[18px]" aria-live="polite">{qty}</span>
+                <button type="button" aria-label="One more" onClick={() => setQty(qty + 1)} className="grid h-12 w-12 place-items-center rounded-full hover:text-ember"><IPlus size={18} /></button>
+              </div>
+              <button type="button" disabled={out} onClick={doAdd} className="btn-ember min-h-[52px] min-w-0 flex-[1_1_200px] rounded-full px-6 text-[17px] font-medium">
+                {out ? "Out of stock" : added ? `Added (${added}) · add ${qty} more` : `Add to cart · ${format(price(p) * qty)}`}
+              </button>
+            </div>
+            <ul className="m-0 flex list-none flex-col gap-2 border-t border-line2 p-0 pt-4 text-[15px] leading-relaxed text-body">
+              <li className="flex items-start gap-2.5"><ITruck size={18} className="mt-0.5 shrink-0 text-ember" /><span>Delivery: {delivery.options.map((o) => `${o.label.replace(" in Saint Lucia", "")} ${o.price}`).join(" · ")}. You choose at checkout. <Link to="/terms-and-conditions#shipping" className="link-u text-cream">Shipping details</Link></span></li>
+              <li className="flex items-start gap-2.5"><IShield size={18} className="mt-0.5 shrink-0 text-ember" /><span>{returnsPolicy.short} <Link to="/terms-and-conditions#returns" className="link-u text-cream">Returns policy</Link></span></li>
+            </ul>
           </div>
-          <button type="button" onClick={() => { const r = cmp.toggle(p.id); if (r === "full") toast({ title: "Maximum 3 items", body: "Remove one to add another." }); }} className="flex min-h-[44px] w-fit items-center gap-2 text-[15px] text-ash hover:text-cream" aria-pressed={cmp.has(p.id)}>
+          <button type="button" onClick={() => { const r = cmp.toggle(p.id); if (r === "full") toast({ title: "Maximum 3 items", body: "Remove one to add another." }); }} className="-mt-2 flex min-h-[44px] w-fit items-center gap-2 text-[15px] text-ash hover:text-cream" aria-pressed={cmp.has(p.id)}>
             <IScale size={18} className="text-ember" />{cmp.has(p.id) ? "In your comparison" : "Add to compare"}
           </button>
 
@@ -132,22 +151,21 @@ export default function Product() {
             {tab === "use" && (
               <div className="grid grid-cols-1 gap-3 text-[16px] sm:grid-cols-2">
                 <div className="rounded-2xl bg-moss p-4 sm:col-span-2"><span className="text-ash">Dose</span><p className="m-0 mt-1 whitespace-pre-line text-[17px] text-cream">{p.dosage_instructions ?? "Follow the directions on the label, or ask the herbalist."}</p></div>
-                {p.size_info && <div className="rounded-2xl bg-moss p-4"><span className="text-ash">Size</span><p className="m-0 mt-1 text-cream">{p.size_info}</p></div>}
+                {size && <div className="rounded-2xl bg-moss p-4"><span className="text-ash">Size</span><p className="m-0 mt-1 text-cream">{size}</p></div>}
                 <div className="rounded-2xl bg-moss p-4"><span className="text-ash">Form</span><p className="m-0 mt-1 capitalize text-cream">{(p.product_type ?? "remedy").replace("_", " ")}</p></div>
                 {p.contraindications && <div className="rounded-2xl bg-char p-4 sm:col-span-2"><span className="text-flame">Take care</span><p className="m-0 mt-1 text-cream">{p.contraindications}</p></div>}
               </div>
             )}
-            {tab === "in" && <div className="flex flex-col gap-4"><p className="m-0">{p.ingredients ?? "Wildcrafted Saint Lucian botanicals. Ask us for the full list."}</p>{p.pharmaceutical_info && <p className="m-0 text-[16px] text-ash">{p.pharmaceutical_info}</p>}<p className="m-0 flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-ash">{["100% natural", "Vegan & non-GMO", "Made in Saint Lucia", "No synthetic fillers"].map((x) => <span key={x} className="flex items-center gap-1.5"><ICheck size={16} className="text-ember" />{x}</span>)}</p></div>}
+            {tab === "in" && <div className="flex flex-col gap-4"><p className="m-0">{p.ingredients ?? "Ask us for the full ingredient list."}</p></div>}
           </div>
 
-          <p className="m-0 flex items-start gap-2.5 text-[15px] leading-relaxed text-stone"><ITruck size={20} className="mt-0.5 shrink-0 text-ember" />Ships from Saint Lucia with tracking. Local delivery in Saint Lucia from EC${Math.min(...zones.map((z) => z.fee_xcd))} ({zones.map((z) => z.name).join(", ")} zones); international shipping is chosen at checkout.</p>
           <Fda />
         </div>
       </section>
 
       {/* help */}
       <section className="relative flex min-h-[520px] items-center overflow-hidden">
-        <img src={media.skilletWoodfire} alt="Smoke rising from a skillet over the fire" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={media.skilletWoodfire} alt="Smoke rising from a skillet over the fire" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(13,18,14,0.92) 0%, rgba(13,18,14,0.45) 70%)" }} />
         <Reveal className="px-site relative flex max-w-[680px] flex-col gap-5 py-16">
           <h2 className="m-0 text-[clamp(40px,4.5vw,68px)] font-light leading-none">Not sure it is the right one for you?</h2>
@@ -164,7 +182,7 @@ export default function Product() {
             {reviews.length ? (
               <>
                 <div className="flex items-baseline gap-3"><span className="text-[64px] font-light leading-none">{avg.toFixed(1)}</span><Stars value={avg} size={20} /></div>
-                <p className="m-0 text-[16px] text-ash">Based on {reviews.length} review{reviews.length > 1 ? "s" : ""}</p>
+                <p className="m-0 text-[16px] text-ash">Based on {reviewCount} review{reviewCount > 1 ? "s" : ""}</p>
                 <div className="flex flex-col gap-1.5">{[5, 4, 3, 2, 1].map((s) => { const n = reviews.filter((r) => r.rating === s).length; return <div key={s} className="flex items-center gap-3 text-[14px] text-ash"><span className="w-3">{s}</span><span className="h-1.5 flex-1 overflow-hidden rounded-full bg-line"><span className="block h-full rounded-full bg-ember" style={{ width: `${(n / reviews.length) * 100}%` }} /></span><span className="w-5 text-right">{n}</span></div>; })}</div>
               </>
             ) : <p className="m-0 text-[18px] text-ash">No reviews yet. Be the first to share your journey.</p>}

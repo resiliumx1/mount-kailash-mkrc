@@ -19,7 +19,7 @@ export default function NotFound() {
 
   return (
     <section className="relative min-h-[86vh] overflow-hidden">
-      <img src={sm(media.gardenTourAlt)} alt="" className="kb absolute inset-0 h-full w-full object-cover opacity-35" />
+      <img decoding="async" src={sm(media.gardenTourAlt)} alt="" className="kb absolute inset-0 h-full w-full object-cover opacity-35" />
       <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_20%_0%,rgba(25,51,37,.5)_0%,#0f2318_60%,#0b1a12_100%)]" />
       {!reduce && Array.from({ length: 9 }).map((_, i) => (
         <motion.svg key={i} aria-hidden viewBox="0 0 24 24" className="absolute h-6 w-6 text-gold/60" fill="none" stroke="currentColor" strokeWidth="1"

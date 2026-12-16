@@ -5,6 +5,10 @@ import { media, sm } from "@shared/lib/site";
 import { useConsultationServices } from "@shared/lib/data";
 import { I, PreviewDone, cx } from "../components/ui";
 import { consultDays, dayName, fmtFull, monShort, useTitle } from "../lib/util";
+import { consultTerms } from "@shared/lib/policy";
+
+/** Sample five-session package for the preview (review C2). */
+const PKG = { total: 5, used: 2 };
 
 const HOURS = [14, 15, 16];
 const label = (h: number) => `${h - 12}:00 pm`;
@@ -31,20 +35,28 @@ export default function ConsultManage() {
           <p className="lede m-0 max-w-lg">You can reschedule or cancel your consultation below. This preview shows a sample booking; the live link reads your real one from the confirmation email.</p>
           <p className="m-0 text-[15px] text-mist">{svc?.name ?? "Private consultation"} · Reference MK-{ref} · Sample guest</p>
         </div>
-        <img src={sm(media.healerRootCalabash)} alt="" className="hidden aspect-[4/3] w-full rounded-photo object-cover lg:block" />
+        <img src={sm(media.healerRootCalabash)} alt="" loading="lazy" decoding="async" className="hidden aspect-[4/3] w-full rounded-photo object-cover lg:block" />
       </div>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.2fr]">
-        <dl className="m-0 h-fit rounded-[28px] bg-cream p-7 text-green sm:p-9">
+        <dl className="on-cream m-0 h-fit rounded-[28px] bg-cream p-7 text-green sm:p-9">
           {[
-            ["Your time", `${fmtFull(slot.day)}, ${label(slot.h)}`],
-            ["His time", `${fmtFull(slot.day)}, ${label(slot.h)} Saint Lucia (AST)`],
+            ["Saint Lucia time", `${fmtFull(slot.day)}, ${label(slot.h)} (AST)`],
             ["Length", svc?.duration_display_label ?? "30–45 minutes"],
-            ["Paid", "US$300.00 USD (sample)"],
+            ["Booked from", "Five-session package (sample)"],
             ["Where", mode === "cancelled" ? "Online session" : "Online, by Zoom"],
           ].map(([k, v]) => (
             <div key={k} className="flex flex-wrap justify-between gap-3 border-b border-green/15 py-4 last:border-0"><dt className="text-ink-soft">{k}</dt><dd className="m-0 text-right font-serif text-[22px]">{v}</dd></div>
           ))}
+          <div className="mt-6 border-t border-green/15 pt-6">
+            <dt className="text-ink-soft">Package sessions</dt>
+            <dd className="m-0 mt-2">
+              <span className="font-serif text-[34px] leading-none">{PKG.total - PKG.used} of {PKG.total} remaining</span>
+              <span className="mt-3 flex gap-1.5" aria-hidden="true">{Array.from({ length: PKG.total }).map((_, i) => <span key={i} className={cx("h-2.5 flex-1 rounded-full", i < PKG.used ? "bg-green" : "bg-green/20")} />)}</span>
+              <span className="mt-2 block text-[14px] text-ink-soft">{PKG.used} used, including this booking. Book each follow-up from your account.</span>
+              <Link to="/consultations" state={{ anchor: "book" }} className="btn-green mt-4">Book your next package session</Link>
+            </dd>
+          </div>
         </dl>
 
         <div>
@@ -60,7 +72,7 @@ export default function ConsultManage() {
                     <button type="button" className="btn-gold" onClick={() => setMode("move")}>Reschedule this session</button>
                     <button type="button" className="btn-ghost" onClick={() => setMode("cancel")}>Cancel this session</button>
                   </div>
-                  <p className="m-0 text-[14px] text-mist">Changes can be made up to 24 hours before your session. Times shown in Saint Lucia time.</p>
+                  <ul className="m-0 grid list-none gap-2 p-0 text-[14px] text-mist">{consultTerms.map((t) => <li key={t} className="flex gap-2"><span className="mt-0.5 text-gold">{I.check({ size: 14 })}</span>{t}</li>)}</ul>
                 </div>
               )}
               {mode === "move" && (
@@ -70,7 +82,7 @@ export default function ConsultManage() {
                     {days.slice(0, 10).map((x) => (
                       <button key={x.toISOString()} type="button" aria-pressed={pick?.day.getTime() === x.getTime()} onClick={() => setPick({ day: x, h: pick?.h ?? 14 })}
                         className={cx("flex flex-col items-start rounded-2xl border p-3 text-left", pick?.day.getTime() === x.getTime() ? "border-gold bg-gold text-ink" : "border-cream/20 hover:border-gold")}>
-                        <span className="text-[13px] opacity-80">{dayName(x.getDay()).slice(0, 3)}</span><span className="font-serif text-[28px] leading-none">{x.getDate()}</span><span className="text-[13px] opacity-80">{monShort(x.getMonth())}</span>
+                        <span className="text-[13px]">{dayName(x.getDay()).slice(0, 3)}</span><span className="font-serif text-[28px] leading-none">{x.getDate()}</span><span className="text-[13px]">{monShort(x.getMonth())}</span>
                       </button>
                     ))}
                   </div>
