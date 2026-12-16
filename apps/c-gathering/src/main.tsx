@@ -4,6 +4,7 @@ import { BrowserRouter, HashRouter, useLocation } from "react-router-dom";
 import { StoreProvider } from "@shared/lib/store";
 import App from "./App";
 import "./index.css";
+import PreviewSwitcher from "@shared/components/PreviewSwitcher";
 
 // Static preview hosts (no server rewrites) use hash URLs; a real host uses clean URLs.
 const Router = import.meta.env.VITE_HASH_ROUTER ? HashRouter : BrowserRouter;
@@ -19,6 +20,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <Router>
       <Root />
+      <PreviewSwitcher />
     </Router>
   </React.StrictMode>,
 );

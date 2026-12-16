@@ -4,6 +4,7 @@ import { BrowserRouter, HashRouter } from "react-router-dom";
 import { StoreProvider } from "@shared/lib/store";
 import App from "./App";
 import "./index.css";
+import PreviewSwitcher from "@shared/components/PreviewSwitcher";
 
 // prefers-reduced-motion: in-page jumps scroll instantly instead of smoothly (CSS already stops animations).
 if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
@@ -22,6 +23,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
       <StoreProvider>
         <App />
       </StoreProvider>
+      <PreviewSwitcher />
     </Router>
   </React.StrictMode>,
 );
