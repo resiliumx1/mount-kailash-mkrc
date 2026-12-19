@@ -67,7 +67,7 @@ export default function ConsultManage() {
 
         <aside className="flex flex-col gap-3 self-start rounded-[26px] bg-deep p-7 text-cream">
           <span className="flex items-center justify-between text-[22px]">{svc?.name ?? "Private consultation"}<span className="rounded-full bg-cream/15 px-3 py-1 text-[12px] uppercase tracking-[0.12em]">Sample</span></span>
-          {[["Reference", "MK-SAMPLE"], ["Your time", fmt(mode === "moved" && pick !== null ? alt[pick] : d)], ["His time", fmt(mode === "moved" && pick !== null ? alt[pick] : d, "America/St_Lucia")], ["Length", svc?.duration_display_label ?? "30–45 minutes"], ["Paid", svc ? `US$${svc.price_usd}` : "—"], ["Where", "Online, private video link"]].map(([k, v]) => (
+          {[["Reference", "MK-SAMPLE"], ["Your time", fmt(mode === "moved" && pick !== null ? alt[pick] : d)], ["Saint Lucia time", fmt(mode === "moved" && pick !== null ? alt[pick] : d, "America/St_Lucia")], ["Length", svc?.duration_display_label ?? "30–45 minutes"], ["Paid", svc ? `US$${svc.price_usd}` : "—"], ["Where", "Online, private video link"]].map(([k, v]) => (
             <span key={k} className="flex flex-col gap-0.5 border-t border-cream/15 pt-3"><span className="text-[13px] uppercase tracking-[0.12em] text-[#c9d6ce]">{k}</span><span className="text-[17px]">{v}</span></span>
           ))}
           {mode !== "cancelled" && <div className="mt-2 rounded-2xl bg-cream/10 p-4 text-[15px] leading-relaxed text-[#d7e2da]"><b className="font-medium text-cream">Your video room.</b> Your join link arrives by email and also appears here. Open it a few minutes early.</div>}

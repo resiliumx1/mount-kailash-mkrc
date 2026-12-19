@@ -22,7 +22,7 @@ function useBadges() {
 function Nav({ onNavigate }: { onNavigate?: () => void }) {
   const badges = useBadges();
   return (
-    <nav aria-label="Staff sections" className="flex flex-col gap-5 px-3 pb-8 pt-2">
+    <nav aria-label="Staff sections" className="flex flex-col gap-5 px-3 pb-24 pt-2">
       {adminNav.map((g) => (
         <div key={g.group} className="flex flex-col gap-0.5">
           <p className="m-0 px-3 pb-1 text-[12px] uppercase tracking-[0.14em] text-stone">{g.group}</p>
@@ -156,8 +156,8 @@ export default function AdminLayout() {
             )}
           </div>
         </header>
-        <p className="m-0 border-b border-ember/25 bg-char/70 px-4 py-1.5 text-[13px] leading-snug text-flame sm:px-6 no-print">{SAMPLE_NOTICE}</p>
-        <main id="admin-main" tabIndex={-1} className="mx-auto w-full max-w-[1400px] px-3 py-6 focus:outline-none sm:px-6 lg:px-8 lg:py-8">
+        <p className="m-0 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-b border-ember/25 bg-char/70 px-4 py-1.5 text-[13px] leading-snug text-flame sm:px-6 no-print"><span>{SAMPLE_NOTICE}</span><span className="whitespace-nowrap text-ash">All dates and times in St Lucia time (AST)</span></p>
+        <main id="admin-main" tabIndex={-1} className="mx-auto w-full max-w-[1400px] px-3 pb-24 pt-6 focus:outline-none sm:px-6 lg:px-8 lg:pt-8">
           <Outlet />
         </main>
       </div>

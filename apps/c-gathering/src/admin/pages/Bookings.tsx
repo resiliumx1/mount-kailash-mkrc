@@ -5,13 +5,13 @@ import type { RetreatType } from "@shared/lib/types";
 import { useAdmin, patch, type WebinarRow } from "../store";
 import {
   Bar, Btn, Check, Chip, Confirm, DL, Dialog, Empty, FilterBox, Ico, Input, LocalTabs, Note, PageHead, Panel, QueryTabs, Select, Stat, Table, TextArea, Th,
-  cx, fdate, td, tr, usd, xcd, useTarget, sortBy, useSort,
+  TZ, cx, fdate, stlDay, td, tr, usd, xcd, useTarget, sortBy, useSort,
 } from "../ui";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const ymd = (d: Date) => d.toISOString().slice(0, 10);
-const time = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "America/St_Lucia" });
+const time = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: TZ });
 
 function BookingDialog({ b, onClose }: { b: Booking | null; onClose: () => void }) {
   if (!b) return null;
@@ -47,7 +47,7 @@ export function CalendarPage() {
   }, [mode, month, weekStart]);
   const evts = (d: Date) => {
     const key = ymd(d);
-    const bks = s.bookings.filter((b) => b.status !== "cancelled" && (b.kind === "Consultation" ? b.start.slice(0, 10) === key : key >= b.start.slice(0, 10) && key < b.end.slice(0, 10)));
+    const bks = s.bookings.filter((b) => b.status !== "cancelled" && (b.kind === "Consultation" ? stlDay(b.start) === key : key >= b.start.slice(0, 10) && key < b.end.slice(0, 10)));
     const dates = s.retreatDates.filter((r) => r.start_date === key);
     return { bks, dates };
   };
@@ -138,7 +138,7 @@ export function Consultations() {
             return (
               <tr key={b.id} className={tr}>
                 <td className={cx(td, "whitespace-nowrap")}>{fdate(b.start)}<span className="block text-[12.5px] text-ink-mute">{time(b.start)}</span></td>
-                <td className={td}><Link to={`/admin/customers/${c.id}`} className="font-medium text-green underline-offset-4 hover:underline">{c.name}</Link></td>
+                <td className={td}><Link to={`/admin/customers/${c.id}`} className="whitespace-nowrap font-medium text-green underline-offset-4 hover:underline">{c.name}</Link></td>
                 <td className={cx(td, "text-ink-soft")}>{b.title}</td><td className={td}>{b.mode}</td>
                 <td className={td}>{b.packageSession ?? "Single session"}</td>
                 <td className={td}>{b.paidUsd >= b.amountUsd ? <Chip tone="good">Paid {usd(b.paidUsd)}</Chip> : <Chip tone="warn">Awaiting {usd(b.amountUsd - b.paidUsd)}</Chip>}</td>
@@ -146,7 +146,7 @@ export function Consultations() {
                 {tab.value === "follow-ups" && <td className={cx(td, "whitespace-nowrap")}>{fdate(b.followUpDue)}</td>}
                 <td className={cx(td, "whitespace-nowrap text-right")}>
                   {tab.value === "follow-ups" ? <Btn small onClick={() => upd(b, `Booked follow-up for ${c.name}`, (x) => ({ ...x, followUpDue: null }))}>Mark booked</Btn> : (b.status === "confirmed" || b.status === "pending_payment") && <>
-                    <Btn small onClick={() => { setWhen(b.start.slice(0, 16)); resched.open(b); }}>Reschedule</Btn>{" "}
+                    <Btn small onClick={() => { setWhen(new Date(Date.parse(b.start) - 4 * 3600000).toISOString().slice(0, 16)); resched.open(b); }}>Reschedule</Btn>{" "}
                     <Btn small kind="danger" onClick={() => { setReason(""); cancel.open(b); }}>Cancel</Btn>
                   </>}
                 </td>
@@ -157,9 +157,9 @@ export function Consultations() {
         {rows.length === 0 && <Empty>No sessions in this view.</Empty>}
       </Panel>
       <Dialog open={resched.isOpen} onClose={resched.close} title="Reschedule session"
-        footer={<><Btn onClick={resched.close}>Keep current time</Btn><Btn kind="primary" disabled={!when} onClick={() => { const b = resched.t!; const iso = new Date(when + ":00Z").toISOString(); upd(b, `Rescheduled consultation for ${customerById(b.customerId).name} to ${fdate(iso, true)}`, (x) => ({ ...x, start: iso, end: new Date(new Date(iso).getTime() + 45 * 60000).toISOString() })); resched.close(); }}>Move session and email client</Btn></>}>
+        footer={<><Btn onClick={resched.close}>Keep current time</Btn><Btn kind="primary" disabled={!when} onClick={() => { const b = resched.t!; const iso = new Date(when + ":00-04:00").toISOString(); upd(b, `Rescheduled consultation for ${customerById(b.customerId).name} to ${fdate(iso, true)}`, (x) => ({ ...x, start: iso, end: new Date(new Date(iso).getTime() + 45 * 60000).toISOString() })); resched.close(); }}>Move session and email client</Btn></>}>
         <p className="text-[14.5px] text-ink-soft">{resched.t && `${customerById(resched.t.customerId).name}, currently ${fdate(resched.t.start)} at ${time(resched.t.start)}.`}</p>
-        <Input label="New date and time" type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} />
+        <Input label="New date and time (Saint Lucia time)" type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} />
       </Dialog>
       <Confirm open={cancel.isOpen} onClose={cancel.close} title="Cancel this session?" confirmLabel="Cancel session"
         body={cancel.t && <>Cancel the {fdate(cancel.t.start)} session with <strong>{customerById(cancel.t.customerId).name}</strong>? They will get one cancellation email with the reason below.</>}
@@ -191,7 +191,7 @@ export function Retreats() {
               <td className={td}><span className="font-medium">{r.name}</span><span className="block text-[12.5px] text-ink-mute">{(r.includes ?? []).length} inclusions</span></td>
               <td className={cx(td, "capitalize")}>{r.type}</td>
               <td className={cx(td, "whitespace-nowrap text-right")}>{usd(Number(r.base_price_usd ?? 0))}<span className="block text-[12.5px] text-ink-mute">{r.price_type === "per_night" ? "per night" : "per person"}</span></td>
-              <td className={td}>{r.min_nights ?? "—"}{r.max_nights ? `–${r.max_nights}` : ""}</td>
+              <td className={cx(td, "whitespace-nowrap")}>{r.min_nights ?? "—"}{r.max_nights && r.max_nights !== r.min_nights ? `–${r.max_nights}` : ""}</td>
               <td className={td}>{r.is_active ? <Chip tone="good">Bookable</Chip> : <Chip tone="neutral">Hidden</Chip>}</td>
               <td className={cx(td, "text-right")}><Btn small onClick={() => setEdit({ ...r, includes: [...(r.includes ?? [])] })}>Edit</Btn></td>
             </tr>
@@ -225,7 +225,7 @@ export function Retreats() {
             const c = customerById(b.customerId);
             return (
               <tr key={b.id} className={tr}>
-                <td className={td}><Link to={`/admin/customers/${c.id}`} className="font-medium text-green underline-offset-4 hover:underline">{c.name}</Link><span className="block text-[12.5px] text-ink-mute">{c.city}</span></td>
+                <td className={td}><Link to={`/admin/customers/${c.id}`} className="whitespace-nowrap font-medium text-green underline-offset-4 hover:underline">{c.name}</Link><span className="block text-[12.5px] text-ink-mute">{c.city}</span></td>
                 <td className={cx(td, "text-ink-soft")}>{b.title}</td>
                 <td className={cx(td, "whitespace-nowrap")}>{fdate(b.start)} – {fdate(b.end)}</td>
                 <td className={cx(td, "text-right")}>{b.guests}</td><td className={cx(td, "text-ink-soft")}>{b.room}</td>
@@ -284,12 +284,12 @@ export function School() {
             const n = next[x.status];
             return (
               <tr key={x.id} className={tr}>
-                <td className={td}><Link to={`/admin/customers/${c.id}`} className="font-medium text-green underline-offset-4 hover:underline">{c.name}</Link><span className="block text-[12.5px] text-ink-mute">{c.city}</span></td>
+                <td className={td}><Link to={`/admin/customers/${c.id}`} className="whitespace-nowrap font-medium text-green underline-offset-4 hover:underline">{c.name}</Link><span className="block text-[12.5px] text-ink-mute">{c.city}</span></td>
                 <td className={cx(td, "text-ink-soft")}>{x.cohort}</td><td className={td}><Chip status={x.status} /></td>
                 <td className={cx(td, "text-right")}>{usd(x.paidUsd)}</td><td className={cx(td, "text-right")}>{usd(x.feeUsd - x.paidUsd)}</td>
                 <td className={cx(td, "text-right", x.attendancePct != null && x.attendancePct < 75 && "text-[#8f2f22]")}>{x.attendancePct != null ? `${x.attendancePct}%` : "—"}</td>
                 <td className={cx(td, "w-[150px]")}><div className="flex items-center gap-2"><Bar value={x.modulesDone} max={x.modulesTotal} /><span className="whitespace-nowrap text-[12.5px]">{x.modulesDone}/{x.modulesTotal}</span></div></td>
-                <td className={td}>{x.certificate === "eligible" ? <Btn small kind="primary" onClick={() => cert.open(x)}>Issue certificate</Btn> : <Chip status={x.certificate === "issued" ? "issued" : "not yet"} />}</td>
+                <td className={td}>{x.certificate === "eligible" ? <Btn small kind="primary" className="whitespace-nowrap" onClick={() => cert.open(x)}>Issue certificate</Btn> : <Chip status={x.certificate === "issued" ? "issued" : "not yet"} />}</td>
                 <td className={cx(td, "text-right")}>{n && <Btn small onClick={() => upd(x, `Moved ${c.name} to ${n}`, (y) => ({ ...y, status: n, certificate: n === "graduated" ? "eligible" : y.certificate }))}>{n === "accepted" ? "Accept" : n === "enrolled" ? "Enrol" : "Graduate"}</Btn>}</td>
               </tr>
             );

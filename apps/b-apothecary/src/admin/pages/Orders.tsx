@@ -52,6 +52,27 @@ export function OrdersPage() {
         <Select label="Fulfilment" value={ful} onChange={(v) => { setFul(v); setPage(1); }} options={[["any", "Any fulfilment status"], ...Object.entries(fulfilmentLabel)]} />
       </Toolbar>
       <p className="mb-2 text-[14px] text-muted">{rows.length} orders in this view. Paid, net of refunds: <span className="text-deep">{usd(paidShown)}</span> ({xcd(paidShown)}). Test orders never count.</p>
+      {/* Phones: one card per order, so total and status are visible without scrolling sideways. */}
+      <ul className="m-0 flex list-none flex-col gap-2 p-0 md:hidden" aria-label="Orders">
+        {shown.map((o) => {
+          const c = customerById(o.customerId);
+          const n = o.items.reduce((s, x) => s + x.qty, 0);
+          return (
+            <li key={o.id}>
+              <Link to={`/admin/orders/${o.number}`} className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-4 no-underline hover:border-deep">
+                <span className="flex items-baseline justify-between gap-3">
+                  <span className="font-medium text-deep">{o.number}{o.isTest && <Chip tone="neutral" className="ml-2">Test</Chip>}</span>
+                  <span className="text-[15px] font-medium [font-variant-numeric:tabular-nums]">{usd(o.totalUsd)}</span>
+                </span>
+                <span className="text-[13px] text-muted">{fmtDateTime(o.createdAt)} · {c.name}, {c.city} · {n} item{n > 1 ? "s" : ""} · {SHORT[o.delivery]}</span>
+                <span className="flex flex-wrap gap-1.5"><Chip>{paymentLabel[o.payment]}</Chip><Chip>{fulfilmentLabel[o.fulfilment]}</Chip>{o.refundedUsd > 0 && <Chip tone="bad">−{usd(o.refundedUsd)} refunded</Chip>}</span>
+              </Link>
+            </li>
+          );
+        })}
+        {!shown.length && <li className="rounded-2xl border border-line bg-white px-4 py-8 text-center text-muted">No orders match. Try another view or clear the filters.</li>}
+      </ul>
+      <div className="hidden md:block">
       <TableWrap label="Orders" minWidth={940}>
         <thead><tr>
           <SortTh label="Order" k="number" sort={sort} setSort={setSort} />
@@ -83,6 +104,7 @@ export function OrdersPage() {
           {!shown.length && <EmptyRow cols={8}>No orders match. Try another view or clear the filters.</EmptyRow>}
         </tbody>
       </TableWrap>
+      </div>
       <Pager page={Math.min(page, pages)} pages={pages} setPage={setPage} total={sorted.length} label="orders" />
     </>
   );

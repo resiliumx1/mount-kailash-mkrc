@@ -165,9 +165,9 @@ export default function AdminLayout() {
             </button>
             <span className="hidden shrink-0 rounded-full bg-gold/25 px-2.5 py-1 text-[12px] font-medium text-[#7a5415] sm:inline">Preview</span>
           </div>
-          <p className="border-t border-[#e9dfcf] bg-[#efe6d6] px-4 py-1.5 text-center text-[12.5px] leading-snug text-ink-soft">{SAMPLE_NOTICE}</p>
+          <p className="border-t border-[#e9dfcf] bg-[#efe6d6] px-4 py-1.5 text-center text-[12.5px] leading-snug text-ink-soft">{SAMPLE_NOTICE} <span className="whitespace-nowrap">Dates and times are St Lucia time.</span></p>
         </header>
-        <main id="adm-main" tabIndex={-1} className="mx-auto max-w-[1400px] px-4 pb-16 pt-6 focus:outline-none sm:px-6 lg:px-8 lg:pt-8">
+        <main id="adm-main" tabIndex={-1} className="mx-auto max-w-[1400px] px-4 pb-28 pt-6 focus:outline-none sm:px-6 lg:px-8 lg:pt-8">
           <Outlet />
         </main>
       </div>

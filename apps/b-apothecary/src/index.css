@@ -96,3 +96,7 @@
   header, footer, .no-print { display: none !important; }
 }
 #main { overflow-x: clip; }
+
+/* Balanced headings and labels: no one-word orphans on narrow screens. */
+h1, h2, h3, .eyebrow { text-wrap: balance; }
+p { text-wrap: pretty; }

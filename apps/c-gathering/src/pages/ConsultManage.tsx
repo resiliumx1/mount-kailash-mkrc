@@ -54,7 +54,7 @@ export default function ConsultManage() {
               <span className="font-serif text-[34px] leading-none">{PKG.total - PKG.used} of {PKG.total} remaining</span>
               <span className="mt-3 flex gap-1.5" aria-hidden="true">{Array.from({ length: PKG.total }).map((_, i) => <span key={i} className={cx("h-2.5 flex-1 rounded-full", i < PKG.used ? "bg-green" : "bg-green/20")} />)}</span>
               <span className="mt-2 block text-[14px] text-ink-soft">{PKG.used} used, including this booking. Book each follow-up from your account.</span>
-              <Link to="/consultations" state={{ anchor: "book" }} className="btn-green mt-4">Book your next package session</Link>
+              <Link to="/consultations" state={{ anchor: "book" }} className="btn-green mt-4">Book your next session</Link>
             </dd>
           </div>
         </dl>

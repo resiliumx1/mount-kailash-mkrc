@@ -56,9 +56,9 @@ export function Orders() {
               <Td className="whitespace-nowrap"><Link to={`/admin/orders/${o.number}`} onClick={(e) => e.stopPropagation()} className="font-medium text-cream no-underline hover:text-flame">{o.number}</Link>{o.isTest && <> <Status tone="neutral">Test</Status></>}</Td>
               <Td className="whitespace-nowrap text-ash">{fmtDate(o.createdAt)}</Td>
               <Td className="whitespace-nowrap">{custName(s, o.customerId)}</Td>
-              <Td className="max-w-[260px] truncate text-ash" >{o.items.map((x) => `${x.name} ×${x.qty}`).join(", ")}</Td>
+              <Td className="max-w-[200px] truncate text-ash"><span title={o.items.map((x) => `${x.name} ×${x.qty}`).join(", ")}>{o.items.map((x) => `${x.name} ×${x.qty}`).join(", ")}</span></Td>
               <Td right className="whitespace-nowrap">{usd(o.totalUsd)}</Td>
-              <Td><Status>{paymentLabel[o.payment]}</Status></Td>
+              <Td className="whitespace-nowrap"><Status>{paymentLabel[o.payment]}</Status></Td>
               <Td><Status>{fulfilmentLabel[o.fulfilment]}</Status>{o.partial && <> <Status tone="warn">Part shipped</Status></>}</Td>
               <Td className="whitespace-nowrap text-ash">{deliveryLabel[o.delivery]}</Td>
             </tr>

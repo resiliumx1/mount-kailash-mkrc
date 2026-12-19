@@ -11,9 +11,9 @@ const UBUNTU = "goddessitopia@theubuntumovement.com";
 const WA = "https://wa.me/13059429407";
 
 const ROLES = [
-  { k: "Community", org: "The Ubuntu Movement", role: "Founder & President", line: "“I am because we are.” The African philosophy of interconnectedness.", tone: "bg-[#94461a] text-cream" },
+  { k: "Community", org: "The Ubuntu Movement", role: "Founder & President", line: "“I am because we are.” The African philosophy of interconnectedness.", tone: "bg-green-soft text-cream" },
   { k: "Commerce", org: "Mount Kailash Rejuvenation Centre", role: "Managing Director", line: "Nature's answer for optimum health and well being.", tone: "bg-green-leaf text-cream" },
-  { k: "Education", org: "Mount Kailash Herbal School of Esoteric Knowledge", role: "Academic Coordinator", line: "Bridging ancient wisdom with modern herbal medicine training.", tone: "bg-gold text-green" },
+  { k: "Education", org: "Mount Kailash Herbal School of Esoteric Knowledge", role: "Academic Coordinator", line: "Bridging ancient wisdom with modern herbal medicine training.", tone: "bg-cream text-green" },
 ];
 
 function vcard() {

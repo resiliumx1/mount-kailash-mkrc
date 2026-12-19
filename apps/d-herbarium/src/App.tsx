@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { Shell } from "@/components/Shell";
 import { UIProvider } from "@/lib/ui-state";
+import { StoreProvider } from "@shared/lib/store";
 import Home from "@/pages/Home";
 
 const Shop = lazy(() => import("@/pages/Shop"));
@@ -48,6 +49,7 @@ export default function App() {
     return <Suspense fallback={<Loading />}><AdminApp /></Suspense>;
   }
   return (
+    <StoreProvider>
     <UIProvider>
       <Shell>
         <Suspense fallback={<Loading />}>
@@ -85,5 +87,6 @@ export default function App() {
         </Suspense>
       </Shell>
     </UIProvider>
+    </StoreProvider>
   );
 }

@@ -50,7 +50,7 @@ export default function Home() {
           </nav>
         </div>
         <div className="h-[460px] max-w-full flex-[1_1_420px] overflow-hidden rounded-photo sm:h-[680px]">
-          <img decoding="async" src={media.symposiumPoster} alt="Priest Kailash in a red robe, golden sunset over the hills and sea" className="kb h-full w-full object-cover" style={{ objectPosition: "50% 30%" }} loading="eager" fetchPriority="high" />
+          <img decoding="async" src={media.symposiumPoster} alt="Priest Kailash in a red robe, golden sunset over the hills and sea" className="h-full w-full object-cover" style={{ objectPosition: "50% 0%" }} loading="eager" fetchPriority="high" />
         </div>
       </section>
 

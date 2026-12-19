@@ -1,20 +1,20 @@
 import { useState } from "react";
-import { liveAssets, site } from "@shared/lib/site";
+import { media, site, sm } from "@shared/lib/site";
 import { Btn, Checkbox, Eyebrow, Faq, Field, FireBackdrop, PreviewDone, PreviewRibbon, Reveal, Ticks, Words, isEmail, useTitle, scrollBehavior } from "../lib/ui";
 import { wholesaleFaqs } from "../lib/content";
 import { IArrow, IClock, IShield, ITruck, IWhatsApp } from "../lib/icons";
 
 const WA = site.whatsappLink("Hi, I'm interested in wholesale botanicals from St. Lucia for my business. Can you help with availability and custom pricing?");
 const PROBLEMS = [
-  { p: "Not knowing the source", s: "Single-origin Saint Lucian herbs, prepared by the Mount Kailash team. Ask for a sample before you commit.", img: liveAssets.bushMedicineBasket, I: IShield },
-  { p: "Chasing paperwork", s: "Ask for compliance documents in the enquiry form and the team tells you what is available for your products.", img: liveAssets.bottleLineupWholesale, I: IClock },
-  { p: "Unclear shipping costs", s: "Freight is quoted per shipment, by destination and volume, before you order.", img: liveAssets.miamiWarehouse, I: ITruck },
+  { p: "Not knowing the source", s: "Single-origin Saint Lucian herbs, prepared by the Mount Kailash team. Ask for a sample before you commit.", I: IShield },
+  { p: "Chasing paperwork", s: "Ask for compliance documents in the enquiry form and the team tells you what is available for your products.", I: IClock },
+  { p: "Unclear shipping costs", s: "Freight is quoted per shipment, by destination and volume, before you order.", I: ITruck },
 ];
 const CATS = [
-  { t: "Ocean botanicals", img: liveAssets.oceanBotanicals, items: ["Golden seamoss and bladderwrack", "Full spectrum sea capsules", "Handcrafted seamoss soaps"] },
-  { t: "Traditional wellness medicine", img: liveAssets.bushMedicineBasket, items: ["Soursop leaves, whole and powder", "Guinea hen weed (Anamu)", "Gully root, blue vervaine, cassia"] },
-  { t: "Clinical formulations", img: liveAssets.bottleLineupWholesale, items: ["The Answer", "Prosperity, for men's vitality", "Feminine balance, gut balance, nerve tonic"] },
-  { t: "Single herbs and teas", img: liveAssets.herbProcessing, items: ["Vervine and bitter melon", "Red raspberry leaf, patchouli", "Wellness tea blends"] },
+  { t: "Ocean botanicals", img: sm(media.coconutMilkWoodfire), items: ["Golden seamoss and bladderwrack", "Full spectrum sea capsules", "Handcrafted seamoss soaps"] },
+  { t: "Traditional wellness medicine", img: sm(media.healerRootCalabash), items: ["Soursop leaves, whole and powder", "Guinea hen weed (Anamu)", "Gully root, blue vervaine, cassia"] },
+  { t: "Clinical formulations", img: sm(media.handsChoppingChives), items: ["The Answer", "Prosperity, for men's vitality", "Feminine balance, gut balance, nerve tonic"] },
+  { t: "Single herbs and teas", img: sm(media.skilletWoodfire), items: ["Vervine and bitter melon", "Red raspberry leaf, patchouli", "Wellness tea blends"] },
 ];
 const STEPS = [
   ["Tell us your needs", "A short conversation to understand your products and volume."],
@@ -44,7 +44,7 @@ export default function Wholesale() {
   return (
     <>
       <section className="relative flex min-h-[88svh] items-end overflow-hidden pb-20 pt-36">
-        <FireBackdrop src={liveAssets.wholesaleWarehouseHero} alt="" eager heat={false} overlay="linear-gradient(180deg, rgba(13,18,14,.75) 0%, rgba(13,18,14,.55) 40%, #0d120e 100%)" />
+        <FireBackdrop src={media.gardenTourWide} alt="" eager heat={false} overlay="linear-gradient(180deg, rgba(13,18,14,.75) 0%, rgba(13,18,14,.55) 40%, #0d120e 100%)" />
         <div className="wrap relative flex w-full flex-col gap-6">
           <Eyebrow>Wholesale · Caribbean botanicals</Eyebrow>
           <h1 className="sr-only">Wholesale Caribbean botanicals and wellness medicine supplier</h1>
@@ -70,9 +70,9 @@ export default function Wholesale() {
       <section className="wrap pb-24">
         <h2 className="m-0 mb-10 text-[clamp(36px,4.5vw,68px)] font-light leading-none tracking-[-0.02em]">Your sourcing problems, <span className="text-flame">solved.</span></h2>
         <div className="grid gap-4 md:grid-cols-3">
-          {PROBLEMS.map(({ p, s, img, I }, i) => (
+          {PROBLEMS.map(({ p, s, I }, i) => (
             <Reveal key={p} delay={(i + 1) as 1 | 2 | 3} className="card ph flex flex-col overflow-hidden rounded-[28px] bg-moss">
-              <div className="overflow-hidden"><img src={img} alt="" loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" style={{ background: "#1d2a1f" }} /></div>
+              {/* Text-only (polish): the same few photos were repeated in this row and in the categories below. */}
               <div className="flex flex-col gap-3 p-7">
                 <span className="text-[14px] uppercase tracking-[0.12em] text-stone">The problem</span>
                 <span className="text-[26px] font-light leading-tight">{p}</span>
@@ -118,7 +118,7 @@ export default function Wholesale() {
       </section>
 
       <section className="wrap grid items-center gap-12 pb-24 lg:grid-cols-2">
-        <Reveal className="ph overflow-hidden rounded-[28px]"><img src={liveAssets.bottleLineupWholesale} alt="Mount Kailash tincture lineup" loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" style={{ background: "#161d17" }} /></Reveal>
+        <Reveal className="ph overflow-hidden rounded-[28px]"><img src={media.kitchenChefsPatties} alt="The Mount Kailash kitchen team at work" loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" style={{ background: "#161d17" }} /></Reveal>
         <div className="flex flex-col gap-5">
           <Eyebrow>Private label and custom blends</Eyebrow>
           <h2 className="m-0 text-[clamp(36px,4vw,60px)] font-light leading-none tracking-[-0.02em]">Your formulations, our kitchen.</h2>

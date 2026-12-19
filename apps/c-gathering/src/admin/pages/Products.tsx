@@ -292,7 +292,7 @@ export function Inventory() {
               const days = r.expiry ? (new Date(r.expiry).getTime() - TODAY.getTime()) / 86400000 : 999;
               return (
                 <tr key={r.product.id} className={tr}>
-                  <td className={td}><Link to={`/admin/products/${r.product.slug}`} className="font-medium text-green underline-offset-4 hover:underline">{r.product.name}</Link>{!r.tracked && <span className="ml-2"><Chip tone="warn">Tracking off</Chip></span>}</td>
+                  <td className={cx(td, "min-w-[220px]")}><Link to={`/admin/products/${r.product.slug}`} className="font-medium text-green underline-offset-4 hover:underline">{r.product.name}</Link>{!r.tracked && <span className="mt-1 block"><Chip tone="warn">Tracking off</Chip></span>}</td>
                   <td className={cx(td, "whitespace-nowrap text-ink-soft")}>{r.sku}</td>
                   <td className={cx(td, "text-right", low && "font-medium text-[#8f2f22]")}>{r.stLucia}{low && <span className="sr-only"> (low)</span>}</td>
                   <td className={cx(td, "text-right")}>{r.jamaica}</td>

@@ -72,7 +72,7 @@ export default function AccountOrder() {
             <dl className="mt-4 space-y-1.5 border-t border-ink pt-4 font-mono text-[14px]">
               <div className="flex justify-between"><dt>Subtotal</dt><dd>{usd(sub)}</dd></div>
               <div className="flex justify-between"><dt>Shipping</dt><dd>{usd(o.shipping)}</dd></div>
-              <div className="flex justify-between text-[17px]"><dt>Total USD</dt><dd>{usd(orderTotal(o))}</dd></div>
+              <div className="flex justify-between text-[17px]"><dt>Total</dt><dd>{usd(orderTotal(o))}</dd></div>
             </dl>
           </div>
         </div>

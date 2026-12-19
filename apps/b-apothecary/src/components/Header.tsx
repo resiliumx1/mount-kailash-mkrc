@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useStore } from "@shared/lib/store";
 import { useProducts } from "@shared/lib/data";
@@ -154,7 +155,8 @@ export function Header() {
         </div>
       </div>
       {search && <Search onClose={() => setSearch(false)} />}
-      {menu && <MobileMenu onClose={() => setMenu(false)} />}
+      {/* Portalled to <body>: the header's backdrop blur would otherwise trap this full-screen layer inside its 72px. */}
+      {menu && createPortal(<MobileMenu onClose={() => setMenu(false)} />, document.body)}
     </header>
   );
 }
@@ -162,7 +164,7 @@ export function Header() {
 function MobileMenu({ onClose }: { onClose: () => void }) {
   useEffect(() => { const k = (e: KeyboardEvent) => e.key === "Escape" && onClose(); window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [onClose]);
   return (
-    <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-paper" role="dialog" aria-modal="true" aria-label="Menu">
+    <div className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-paper pb-24" role="dialog" aria-modal="true" aria-label="Menu">
       <div className="flex h-[72px] flex-none items-center justify-between border-b border-line px-5 sm:px-8">
         <Link to="/" onClick={onClose} className="flex items-center gap-2.5 no-underline"><Logo size={36} /><span className="text-[15px] font-semibold tracking-[0.04em]">MOUNT KAILASH</span></Link>
         <button type="button" onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full hover:bg-sand" aria-label="Close menu"><Icon name="close" /></button>

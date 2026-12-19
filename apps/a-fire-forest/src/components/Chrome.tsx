@@ -15,7 +15,7 @@ export function Footer() {
   ];
   return (
     <footer className="relative border-t border-line bg-night">
-      <div className="wrap grid gap-12 py-16 lg:grid-cols-[1.3fr_2fr] lg:gap-20">
+      <div className="wrap grid gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-16">
         <div className="flex flex-col gap-6">
           <Link to="/" className="flex items-center gap-3 no-underline"><img src={media.logoCream} alt="" width={52} height={52} /><span className="text-[16px] font-medium tracking-[0.04em]">MOUNT KAILASH</span></Link>
           <p className="m-0 max-w-sm text-[22px] font-light leading-snug">{site.tagline}</p>
@@ -26,7 +26,7 @@ export function Footer() {
             <a href={site.youtube} target="_blank" rel="noreferrer" aria-label="YouTube" className="btn-ghost grid h-12 w-12 place-items-center rounded-full"><IYouTube /></a>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-[1fr_1fr_1fr_1.5fr]">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-[1fr_1fr_1fr_1.35fr]">
           {cols.map(([h, links]) => (
             <div key={h}>
               <h2 className="m-0 mb-4 text-[14px] font-normal uppercase tracking-[0.14em] text-stone">{h}</h2>
@@ -38,14 +38,14 @@ export function Footer() {
           <div className="col-span-2 sm:col-span-1">
             <h2 className="m-0 mb-4 text-[14px] font-normal uppercase tracking-[0.14em] text-stone">Reach us</h2>
             <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[15px] text-body">
-              <li><a href={`mailto:${site.serviceEmail}`} className="flex items-start gap-2 [overflow-wrap:anywhere] no-underline hover:text-ember"><IMail size={18} className="mt-0.5 shrink-0 text-ember" />{site.serviceEmail}</a></li>
-              {site.phones.map((p) => <li key={p.tel}><a href={`tel:${p.tel}`} className="flex items-center gap-2 no-underline hover:text-ember"><IPhone size={18} className="shrink-0 text-ember" /><span><span className="text-stone">{p.label} </span>{p.display}</span></a></li>)}
+              <li><a href={`mailto:${site.serviceEmail}`} className="flex items-start gap-2 no-underline [overflow-wrap:anywhere] hover:text-ember sm:[overflow-wrap:normal] sm:whitespace-nowrap"><IMail size={18} className="mt-0.5 shrink-0 text-ember" />{site.serviceEmail}</a></li>
+              {site.phones.map((p) => <li key={p.tel}><a href={`tel:${p.tel}`} className="flex items-center gap-2 no-underline hover:text-ember"><IPhone size={18} className="shrink-0 text-ember" /><span><span className="text-stone">{p.label} </span><span className="whitespace-nowrap">{p.display}</span></span></a></li>)}
               <li className="flex items-start gap-2"><IPin size={18} className="mt-0.5 shrink-0 text-ember" /><span>{site.places.registered}<span className="mt-1 block text-stone">Retreats: {site.places.retreatVenue}</span></span></li>
             </ul>
           </div>
         </div>
       </div>
-      <div className="wrap flex flex-col gap-4 border-t border-line py-7 text-[14px] text-stone lg:flex-row lg:items-center lg:justify-between">
+      <div className="wrap flex flex-col gap-4 border-t border-line pb-24 pt-7 text-[14px] text-stone lg:flex-row lg:items-center lg:justify-between">
         <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
         <span className="max-w-2xl lg:text-center">Traditional use based on St. Lucian wellness medicine practices under the guidance of {site.founder}. {site.fdaDisclaimer}</span>
         <span className="flex gap-5"><Link to="/privacy-policy" className="inline-flex min-h-[44px] items-center no-underline hover:text-ember">Privacy</Link><Link to="/terms-and-conditions" className="inline-flex min-h-[44px] items-center no-underline hover:text-ember">Terms</Link></span>
@@ -63,7 +63,7 @@ export function ChatEntry({ raised }: { raised: boolean }) {
   // Hidden where it would sit over the cart / checkout actions on a phone (review S8); those pages carry their own WhatsApp link.
   if (["/goddess", "/gate", "/cart", "/checkout"].includes(loc.pathname)) return null;
   return (
-    <div className={`no-print fixed right-4 z-[55] flex flex-col items-end gap-3 transition-[bottom] duration-500 sm:right-6 ${raised ? "bottom-[104px]" : "bottom-4 sm:bottom-6"}`}>
+    <div className={`chat-entry no-print fixed right-4 z-[55] flex flex-col items-end gap-3 transition-[bottom] duration-500 sm:right-6 ${raised ? "bottom-[150px]" : "bottom-[72px]"}`}>
       {open && (
         <div role="dialog" aria-label="Talk to the herbalist" className="fade w-[min(360px,calc(100vw-32px))] overflow-hidden rounded-[24px] border border-line2 bg-[#121913] shadow-[0_40px_80px_-30px_rgba(0,0,0,.95)]">
           <div className="relative overflow-hidden p-6 pb-5">
@@ -99,10 +99,11 @@ export function CompareBar() {
   const products = useProducts();
   const loc = useLocation();
   const items = ids.map((id) => products.find((p) => p.id === id)).filter(Boolean);
-  if (!items.length || dismissed || loc.pathname === "/compare") return null;
+  // Not on Cart / Checkout: the tray would sit over the order total and pay button on a phone (review S8).
+  if (!items.length || dismissed || ["/compare", "/cart", "/checkout"].includes(loc.pathname)) return null;
   return (
     <div className="no-print fade fixed inset-x-0 bottom-0 z-[54] border-t border-line2 bg-[#121913]/95 backdrop-blur">
-      <div className="wrap flex items-center gap-3 py-3 sm:gap-5">
+      <div className="wrap flex items-center gap-3 pb-[68px] pt-3 sm:gap-5">
         <IScale size={22} className="hidden shrink-0 text-ember sm:block" />
         <div className="flex gap-2">
           {items.map((p) => (

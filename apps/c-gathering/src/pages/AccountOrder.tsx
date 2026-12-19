@@ -38,7 +38,7 @@ export default function AccountOrder() {
         <div className="flex flex-col gap-6">
           <div className="rounded-[24px] border border-cream/15 p-6 sm:p-8">
             <h2 className="m-0 font-serif text-[28px] font-normal">Order status</h2>
-            <ol className="m-0 mt-6 grid list-none grid-cols-4 gap-2 p-0">
+            <ol className="m-0 mt-6 grid list-none grid-cols-2 gap-x-2 gap-y-4 p-0 sm:grid-cols-4">
               {STEPS.map((s, i) => (
                 <li key={s} className="flex flex-col gap-2">
                   <span className={cx("h-1.5 rounded-full", i <= at ? "bg-gold" : "bg-cream/15")} />
@@ -62,7 +62,7 @@ export default function AccountOrder() {
             <dl className="m-0 mt-4 grid gap-1 text-[15px]">
               <div className="flex justify-between"><dt>Subtotal</dt><dd className="m-0">{usd(sub)}</dd></div>
               <div className="flex justify-between"><dt>Shipping</dt><dd className="m-0">{o.shipping ? usd(o.shipping) : "Pickup"}</dd></div>
-              <div className="flex justify-between font-serif text-[24px]"><dt>Total</dt><dd className="m-0">{usd(orderTotal(o))} USD</dd></div>
+              <div className="flex justify-between font-serif text-[24px]"><dt>Total</dt><dd className="m-0">{usd(orderTotal(o))}</dd></div>
             </dl>
           </div>
         </div>

@@ -26,10 +26,10 @@ export function Footer() {
           <Link to="/" className="flex items-center gap-3 no-underline"><Logo size={56} light /><span className="text-[17px] font-semibold tracking-[0.04em]">MOUNT KAILASH<span className="block text-[12px] font-normal tracking-[0.1em] text-cream">REJUVENATION CENTRE</span></span></Link>
           <p className="m-0 max-w-[420px] text-[clamp(26px,2.6vw,34px)] font-normal leading-[1.1] tracking-[-0.01em]">{site.tagline}</p>
           <p className="m-0 max-w-[420px] text-[16px] leading-relaxed text-[#c9d6ce]">Herbal remedies made by hand in Saint Lucia.</p>
-          <div className="flex flex-wrap gap-3">
-            <a href={site.whatsappLink("Hello, I'd like to learn more about Mount Kailash products and services.")} target="_blank" rel="noreferrer" className="btn bg-cream text-deep hover:bg-white"><WhatsAppIcon />Chat on WhatsApp</a>
-            <a href={site.instagram} target="_blank" rel="noreferrer" className="btn border border-cream/30 text-cream hover:bg-cream/10">Instagram</a>
-            <a href={site.youtube} target="_blank" rel="noreferrer" className="btn border border-cream/30 text-cream hover:bg-cream/10">YouTube</a>
+          <div className="flex flex-wrap gap-2.5">
+            <a href={site.whatsappLink("Hello, I'd like to learn more about Mount Kailash products and services.")} target="_blank" rel="noreferrer" className="btn bg-cream px-5 text-deep hover:bg-white"><WhatsAppIcon />Chat on WhatsApp</a>
+            <a href={site.instagram} target="_blank" rel="noreferrer" className="btn border border-cream/30 px-5 text-cream hover:bg-cream/10">Instagram</a>
+            <a href={site.youtube} target="_blank" rel="noreferrer" className="btn border border-cream/30 px-5 text-cream hover:bg-cream/10">YouTube</a>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
@@ -58,7 +58,7 @@ export function Footer() {
           <span>Customer service, orders and bookings</span>
         </div>
       </div>
-      <div className="wrap flex flex-col gap-3 border-t border-cream/15 py-8 text-[13px] leading-relaxed text-[#b6c6bc] md:flex-row md:justify-between">
+      <div className="wrap flex flex-col gap-3 border-t border-cream/15 pb-28 pt-8 text-[13px] leading-relaxed text-[#b6c6bc] md:flex-row md:justify-between">
         <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
         <span className="max-w-[720px] md:text-right">Traditional use based on St. Lucian wellness medicine practices under the guidance of {site.founder}. {site.fdaDisclaimer}</span>
       </div>
@@ -78,12 +78,12 @@ export function ChatFab() {
   return (
     <div className="no-print">
       {chatOpen && (
-        <div className="toast-in fixed bottom-[76px] right-3 z-[55] flex w-[min(380px,calc(100vw-24px))] flex-col overflow-hidden rounded-[26px] border border-sand bg-paper shadow-[0_30px_60px_rgba(25,51,37,.22)] sm:right-6" role="dialog" aria-label="Ask an herbalist">
+        <div className="toast-in fixed bottom-[136px] right-3 z-[55] flex max-h-[calc(100dvh-160px)] w-[min(380px,calc(100vw-24px))] flex-col overflow-y-auto rounded-[26px] border border-sand bg-paper shadow-[0_30px_60px_rgba(25,51,37,.22)] sm:right-6" role="dialog" aria-label="Ask an herbalist">
           <div className="flex items-start gap-3 bg-deep p-5 text-cream">
             <Logo size={44} light />
             <div className="flex-1">
               <p className="m-0 text-[19px]">Ask an herbalist</p>
-              <p className="m-0 mt-1 text-[14px] leading-snug text-[#c9d6ce]">Tell us what your body is asking for. {site.salesManager.split(",")[0]} and the team answer on WhatsApp.</p>
+              <p className="m-0 mt-1 text-[14px] leading-snug text-[#c9d6ce]">Tell us what your body is asking for. {site.salesManager.split(",")[0].replace("Goddess R ", "Goddess R. ")} and the team answer on WhatsApp.</p>
             </div>
             <button type="button" onClick={() => setChatOpen(false)} className="grid h-11 w-11 flex-none place-items-center rounded-full hover:bg-white/10" aria-label="Close"><Icon name="close" /></button>
           </div>
@@ -101,7 +101,7 @@ export function ChatFab() {
         </div>
       )}
       <button type="button" onClick={() => setChatOpen(!chatOpen)} aria-expanded={chatOpen} aria-label={chatOpen ? "Close herbalist chat" : "Ask an herbalist"}
-        className="fixed bottom-4 right-3 z-[55] grid h-12 w-12 place-items-center rounded-full bg-deep text-cream shadow-[0_10px_24px_rgba(25,51,37,.25)] transition-colors hover:bg-leaf sm:right-6">
+        className="fixed bottom-[72px] right-3 z-[55] grid h-12 w-12 place-items-center rounded-full bg-deep text-cream shadow-[0_10px_24px_rgba(25,51,37,.25)] transition-colors hover:bg-leaf sm:right-6">
         {chatOpen ? <Icon name="close" size={22} /> : <Icon name="chat" size={22} />}
       </button>
     </div>
@@ -113,7 +113,7 @@ export function ToastHost() {
   const { toast, dismiss } = useUI();
   if (!toast) return null;
   return (
-    <div key={toast.id} role="status" aria-live="polite" className="toast-in fixed bottom-24 left-3 right-3 z-[58] flex items-center gap-3.5 rounded-[18px] bg-deep p-3.5 pr-4 text-white shadow-[0_20px_40px_rgba(0,0,0,.2)] sm:bottom-6 sm:left-auto sm:right-[100px] sm:max-w-[420px] no-print">
+    <div key={toast.id} role="status" aria-live="polite" className="toast-in fixed bottom-[132px] left-3 right-3 z-[58] flex items-center gap-3.5 rounded-[18px] bg-deep p-3.5 pr-4 text-white shadow-[0_20px_40px_rgba(0,0,0,.2)] sm:bottom-6 sm:left-auto sm:right-[100px] sm:max-w-[420px] no-print">
       {toast.img !== undefined && (
         <span className="grid h-12 w-12 flex-none place-items-center overflow-hidden rounded-[10px] bg-cream">
           {toast.img ? <img src={toast.img} alt="" className="h-full w-full object-contain mix-blend-multiply" /> : <Icon name="leaf" className="text-deep" />}
@@ -134,7 +134,7 @@ export function CompareTray() {
   if (!compare.length || loc.pathname === "/compare" || loc.pathname.startsWith("/checkout")) return null;
   const items = compare.map((id) => products.find((p) => p.id === id)).filter(Boolean) as typeof products;
   return (
-    <div className="toast-in fixed bottom-5 left-3 z-[54] flex max-w-[calc(100vw-90px)] items-center gap-3 rounded-full border border-sand bg-white p-2 pr-3 shadow-[0_18px_40px_rgba(25,51,37,.16)] sm:left-6 no-print" role="region" aria-label="Compare tray">
+    <div className="toast-in fixed bottom-[72px] left-3 z-[54] flex max-w-[calc(100vw-90px)] items-center gap-3 rounded-full border border-sand bg-white p-2 pr-3 shadow-[0_18px_40px_rgba(25,51,37,.16)] sm:left-6 no-print" role="region" aria-label="Compare tray">
       <div className="flex -space-x-2">
         {items.map((p) => (
           <button key={p.id} type="button" onClick={() => toggleCompare(p.id)} className="relative rounded-full ring-2 ring-white" title={`Remove ${p.name}`} aria-label={`Remove ${p.name} from compare`}>

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { liveAssets, site } from "@shared/lib/site";
+import { liveAssets, media, site } from "@shared/lib/site";
 import { useTitle } from "@/lib/hooks";
 import { Botanical } from "@/components/Botanical";
 import { Accordion, Icon, Img, PreviewDone, PreviewRibbon, Reveal, SectionHead, Stamp } from "@/components/ui";
@@ -10,15 +10,15 @@ type Req = (typeof REQUESTS)[number];
 const HELLO = "Hi, I'm interested in wholesale botanicals from St. Lucia for my business. Can you help with availability and custom pricing?";
 
 const PROBLEMS = [
-  { p: "Unknown origin", s: "Single-origin Saint Lucian herbs. Ask where and how your batch was gathered.", img: liveAssets.bushMedicineBasket },
-  { p: "Paperwork surprises", s: "Tell us what your country or customer needs and we confirm which documents we can supply before you order.", img: liveAssets.bottleLineupWholesale },
-  { p: "Unclear lead times", s: "Freight is quoted per shipment, so you know the route and the cost before you commit.", img: liveAssets.miamiWarehouse },
+  { p: "Unknown origin", s: "Single-origin Saint Lucian herbs. Ask where and how your batch was gathered." },
+  { p: "Paperwork surprises", s: "Tell us what your country or customer needs and we confirm which documents we can supply before you order." },
+  { p: "Unclear lead times", s: "Freight is quoted per shipment, so you know the route and the cost before you commit." },
 ];
 const DRAWERS = [
-  { t: "Ocean botanicals", code: "OB", img: liveAssets.oceanBotanicals, items: ["Golden seamoss & bladderwrack", "Full spectrum sea capsules", "Handcrafted seamoss soaps"] },
-  { t: "Traditional wellness medicine", code: "TW", img: liveAssets.bushMedicineBasket, items: ["Soursop leaves, whole & powder", "Guinea hen weed (Anamu)", "Gully root, blue vervaine, cassia"] },
-  { t: "Clinical formulations", code: "CF", img: liveAssets.bottleLineupWholesale, items: ["The Answer (immune protocol)", "Prosperity (men's vitality)", "Feminine Balance, Gut Balance, Nerve Tonic"] },
-  { t: "Single herbs & teas", code: "SH", img: liveAssets.herbProcessing, items: ["Vervine & bitter melon", "Red raspberry leaf, patchouli", "Curated wellness tea blends"] },
+  { t: "Ocean botanicals", code: "OB", kind: "leaf" as const, items: ["Golden seamoss & bladderwrack", "Full spectrum sea capsules", "Handcrafted seamoss soaps"] },
+  { t: "Traditional wellness medicine", code: "TW", kind: "root" as const, items: ["Soursop leaves, whole & powder", "Guinea hen weed (Anamu)", "Gully root, blue vervaine, cassia"] },
+  { t: "Clinical formulations", code: "CF", kind: "vervain" as const, items: ["The Answer (immune protocol)", "Prosperity (men's vitality)", "Feminine Balance, Gut Balance, Nerve Tonic"] },
+  { t: "Single herbs & teas", code: "SH", kind: "sprig" as const, items: ["Vervine & bitter melon", "Red raspberry leaf, patchouli", "Curated wellness tea blends"] },
 ];
 const STEPS = [
   ["Tell us your needs", "A brief consultation to understand your product requirements and volume."],
@@ -160,9 +160,9 @@ export default function Wholesale() {
         <SectionHead eyebrow="Why partner with us" title={<>Your sourcing challenges, <em className="text-moss">solved.</em></>} intro="We understand the pain of unreliable supply chains. Here's how we're different." />
         <div className="grid gap-6 md:grid-cols-3">
           {PROBLEMS.map((x, i) => (
-            <Reveal key={x.p} delay={i * 0.1} className="lift flex flex-col bg-card p-4 shadow-[0_12px_28px_rgba(29,42,34,.1)]">
-              <Img src={x.img} alt="" className="aspect-[4/3] w-full object-cover" />
-              <div className="relative flex flex-1 flex-col gap-3 px-2 pb-3 pt-5">
+            <Reveal key={x.p} delay={i * 0.1} className="lift flex flex-col bg-card p-5 shadow-[0_12px_28px_rgba(29,42,34,.1)]">
+              <div className="relative flex flex-1 flex-col gap-3 px-2 pb-3 pt-3">
+                <span className="font-mono text-[12px] text-ink-soft">{String(i + 1).padStart(2, "0")} / 03</span>
                 <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-mute">The problem</p>
                 <h3 className="font-display text-[28px] leading-none text-ink-mute line-through decoration-seal decoration-2">{x.p}</h3>
                 <p className="mt-3 font-mono text-[12px] uppercase tracking-[0.08em] text-moss">Our solution</p>
@@ -180,8 +180,8 @@ export default function Wholesale() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {DRAWERS.map((d, i) => (
               <Reveal key={d.t} delay={i * 0.08} className="drawer-pull group flex flex-col border border-paper/25 bg-canopy-deep">
-                <div className="flex items-center justify-between border-b border-paper/20 px-4 py-3 font-mono text-[12px] text-paper/70"><span>Drawer {d.code}</span><span>{String(i + 1).padStart(2, "0")} / 04</span></div>
-                <Img src={d.img} alt="" className="aspect-[5/4] w-full object-cover opacity-90 transition-opacity group-hover:opacity-100" />
+                <div className="flex items-center justify-between border-b border-paper/20 px-4 py-3 font-mono text-[12px] text-paper/85"><span>Drawer {d.code}</span><span>{String(i + 1).padStart(2, "0")} / 04</span></div>
+                <div className="grid aspect-[5/4] place-items-center border-b border-paper/20 p-6"><Botanical kind={d.kind} seed={11 + i * 7} className="h-full w-auto text-paper/80" label={`Line drawing for ${d.t}`} /></div>
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="font-display text-[28px] leading-[1.05]">{d.t}</h3>
                   <ul className="mt-4 flex-1 space-y-2 text-[16px] text-paper/80">{d.items.map((it) => <li key={it} className="flex gap-2"><span className="text-sulfur" aria-hidden>—</span>{it}</li>)}</ul>
@@ -229,7 +229,7 @@ export default function Wholesale() {
             </div>
           </div>
           <div id="private-label" className="relative scroll-mt-28 bg-card p-6 shadow-[0_18px_40px_rgba(29,42,34,.12)] sm:p-9">
-            <Img src={liveAssets.bottleLineupWholesale} alt="Hands chopping fresh herbs over calabash bowls" className="aspect-[16/10] w-full object-cover" />
+            <Img src={media.healerRootCalabash} alt="Priest Kailash scraping a root into a calabash bowl" className="aspect-[16/10] w-full object-cover" />
             <p className="eyebrow mt-7">Private label & custom manufacturing</p>
             <h2 className="h-display mt-3 text-[clamp(34px,3.6vw,52px)]">Your formulations, our infrastructure.</h2>
             <p className="mt-4 text-[17px] leading-[1.6] text-ink-soft">Work with the Mount Kailash team in Saint Lucia to bring your own blend to market under your brand.</p>

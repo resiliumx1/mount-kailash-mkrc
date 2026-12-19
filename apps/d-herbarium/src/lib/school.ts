@@ -64,10 +64,10 @@ export const FACULTY = [
   { name: "Goddess Ronda Itopia Archer", role: "Co-founder", title: "Co-founder & Academic Coordinator, HSEK", quote: "Co-founder of the Herbal School of Esoteric Knowledge and an instrumental force behind the school's curriculum development and academic coordination. She ensures the highest standards of education and student support throughout the program.", img: "goddessItopia" as const },
 ];
 export const PLANS = [
-  { id: "full", name: "Pay in full", per: 7400, count: 1, total: 7400, sched: "One-time payment today", note: "Save $900", flag: "Best value" },
-  { id: "two", name: "2 payments", per: 4000, count: 2, total: 8000, sched: "$4,000 today, then $4,000 in 30 days", note: "Save $300" },
-  { id: "three", name: "3 payments", per: 2766.67, count: 3, total: 8300, sched: "$2,766.67 today, then 2 monthly payments" },
-  { id: "four", name: "4 payments", per: 2075, count: 4, total: 8300, sched: "$2,075 today, then 3 monthly payments", flag: "Most flexible" },
+  { id: "full", name: "Pay in full", per: 7400, count: 1, total: 7400, sched: "One payment once you are accepted", note: "Save $900", flag: "Best value" },
+  { id: "two", name: "2 payments", per: 4000, count: 2, total: 8000, sched: "$4,000 on acceptance, then $4,000 30 days later", note: "Save $300" },
+  { id: "three", name: "3 payments", per: 2766.67, count: 3, total: 8300, sched: "$2,766.67 on acceptance, then 2 monthly payments" },
+  { id: "four", name: "4 payments", per: 2075, count: 4, total: 8300, sched: "$2,075 on acceptance, then 3 monthly payments", flag: "Most flexible" },
 ];
 export const FAQS = [
   { q: "Is this certification recognized?", a: "The Level 1 Herbal Physician Certification is issued by the Herbal School of Esoteric Knowledge (HSEK), the school of Mount Kailash. It is a school certificate, not a government licence. Rules for herbal practice differ from country to country, so please check your own country's requirements before you enrol; admissions can answer questions about the course itself." },

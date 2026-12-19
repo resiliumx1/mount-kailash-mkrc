@@ -64,7 +64,7 @@ export function CustomerRecord() {
   return (
     <>
       <p className="mb-3 text-[14px]"><Link to="/admin/customers" className="inline-flex items-center gap-1.5 underline underline-offset-4"><Icon.back className="h-4 w-4" />All customers</Link></p>
-      <PageHead code="No. 15" group="Customers" title={c.name} intro={<>{c.city}, {COUNTRY[c.country] ?? c.country} · customer since {fmtDate(c.since)} · {c.email} · {c.phone}</>}
+      <PageHead code="No. 15" group="Customers" title={c.name} intro={<>{c.city}, {COUNTRY[c.country] ?? c.country} · customer since {fmtDate(c.since)} · {c.email} · <span className="whitespace-nowrap">{c.phone}</span></>}
         actions={<>
           <Btn onClick={() => done(`Opened email to ${c.name}`, "Email draft opened", "Preview only: nothing is sent.")}><Icon.mail className="h-4 w-4" />Email</Btn>
           <Btn disabled={!c.consent.whatsapp} title={c.consent.whatsapp ? undefined : "No WhatsApp consent"} onClick={() => done(`Opened WhatsApp to ${c.name}`, "WhatsApp chat opened", "Preview only: nothing is sent.")}><Icon.whatsapp className="h-4 w-4" />WhatsApp</Btn>

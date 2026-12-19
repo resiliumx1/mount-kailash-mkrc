@@ -6,7 +6,7 @@ import { WEBINAR_CATEGORIES } from "../data";
 import { custName, useAdmin, type ABooking } from "../store";
 import {
   Bar, Button, Card, Confirm, Dialog, Dl, Empty, Filter, Input, Lock, Note, Page, Select, Status, Tabs, Td, Th, TableWrap, Textarea, Toggle,
-  fmtDate, fmtDateTime, plural, usd, useQ, useSort,
+  fmtDate, fmtDateTime, fmtShort, plural, slDay, usd, useQ, useSort,
 } from "../ui";
 
 const bookingStatus: Record<ABooking["status"], string> = { confirmed: "Confirmed", pending_payment: "Awaiting payment", cancelled: "Cancelled", completed: "Completed", no_show: "No-show" };
@@ -15,13 +15,16 @@ const KIND_CLS = { Consultation: "border-ember/60 bg-ember/15 text-flame", Retre
 /* ================= Calendar ================= */
 type Ev = { id: string; day: string; label: string; kind: keyof typeof KIND_CLS; booking?: ABooking; capacity?: { total: number; booked: number; name: string; start: string; end: string } };
 
+/** "YYYY-MM-DDTHH:mm" in Saint Lucia (UTC−4 all year), for the datetime-local reschedule field. */
+const slLocal = (iso: string) => new Date(new Date(iso).getTime() - 4 * 3600000).toISOString().slice(0, 16);
+
 export function Calendar() {
   const { s } = useAdmin();
   const [mode, setMode] = useQ("mode", "month");
   const [cursor, setCursor] = useState(() => new Date(Date.UTC(TODAY.getUTCFullYear(), TODAY.getUTCMonth(), TODAY.getUTCDate())));
   const [open, setOpen] = useState<Ev | null>(null);
   const evs: Ev[] = [
-    ...s.bookings.filter((b) => b.status !== "cancelled").map((b) => ({ id: b.id, day: b.start.slice(0, 10), label: `${b.kind === "Consultation" ? new Date(b.start).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "America/St_Lucia" }) + " " : ""}${b.kind === "Consultation" ? custName(s, b.customerId) : b.title}`, kind: b.kind as Ev["kind"], booking: b })),
+    ...s.bookings.filter((b) => b.status !== "cancelled").map((b) => ({ id: b.id, day: slDay(b.start), label: `${b.kind === "Consultation" ? new Date(b.start).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "America/St_Lucia" }) + " " : ""}${b.kind === "Consultation" ? custName(s, b.customerId) : b.title}`, kind: b.kind as Ev["kind"], booking: b })),
     ...s.retreatDates.map((d) => ({ id: d.id, day: d.start_date, label: `${s.retreatTypes.find((t) => t.id === d.retreat_type_id)?.name ?? "Retreat"} (${d.spots_booked}/${d.spots_total})`, kind: "Date" as const, capacity: { total: d.spots_total, booked: d.spots_booked, name: s.retreatTypes.find((t) => t.id === d.retreat_type_id)?.name ?? "Retreat", start: d.start_date, end: d.end_date } })),
   ];
   const y = cursor.getUTCFullYear(), m = cursor.getUTCMonth();
@@ -34,12 +37,12 @@ export function Calendar() {
     for (let i = 0; i < 7; i++) days.push(new Date(Date.UTC(y, m, cursor.getUTCDate() - off + i)));
   }
   const key = (d: Date) => d.toISOString().slice(0, 10);
-  const todayKey = TODAY.toISOString().slice(0, 10);
+  const todayKey = slDay(TODAY.toISOString());
   const move = (n: number) => setCursor(mode === "month" ? new Date(Date.UTC(y, m + n, 1)) : new Date(Date.UTC(y, m, cursor.getUTCDate() + 7 * n)));
   const title = mode === "month" ? cursor.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }) : `Week of ${days[0].toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}`;
   const b = open?.booking;
   return (
-    <Page title="Calendar" sub="Consultations, retreat stays and published retreat dates in one place. Times in Saint Lucia time.">
+    <Page title="Calendar" sub="Consultations, retreat stays and published retreat dates in one place.">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Button sm onClick={() => move(-1)} ariaLabel={mode === "month" ? "Previous month" : "Previous week"}>←</Button>
@@ -101,7 +104,7 @@ export function Consultations() {
   const b = s.bookings.find((x) => x.id === open);
   const upd = (patch: Partial<ABooking>, log: string, t?: string) => set("bookings", (xs) => xs.map((x) => (x.id === open ? { ...x, ...patch } : x)), log, t);
   return (
-    <Page title="Consultations" sub="Private sessions with Priest Kailash. Times in Saint Lucia time.">
+    <Page title="Consultations" sub="Private sessions with Priest Kailash.">
       <Lock>Consultation notes are kept separately with restricted access. Only the practitioner and consultation editors can open them; they never appear on this page or in the customer record.</Lock>
       <Tabs label="Consultation views" value={view} onChange={setView} items={[["upcoming", "Upcoming"], ["past", "Past"], ["follow-ups", "Follow-ups due"], ["cancelled", "Cancelled"], ["no-show", "No-show"]].map(([id, label]) => ({ id, label, count: all.filter(VIEWS[id]).length }))} />
       <TableWrap caption="Consultation sessions" empty={rows.length === 0 && <Empty>No sessions in this view.</Empty>}>
@@ -116,7 +119,7 @@ export function Consultations() {
               <Td className="whitespace-nowrap text-ash">{x.packageSession ?? "Single session"}</Td>
               <Td><Status>{x.paidUsd >= x.amountUsd ? "Paid" : "Awaiting payment"}</Status></Td>
               <Td>{view === "follow-ups" ? fmtDate(x.followUpDue) : x.videoLink === "ready" ? <Status tone="good">Link ready</Status> : x.videoLink === "missing" ? <Status tone="warn">No link yet</Status> : <span className="text-stone">—</span>}</Td>
-              <Td><Button sm onClick={() => { setWhen(x.start.slice(0, 16)); setOpen(x.id); }}>Manage</Button></Td>
+              <Td><Button sm onClick={() => { setWhen(slLocal(x.start)); setOpen(x.id); }}>Manage</Button></Td>
             </tr>
           ))}
         </tbody>
@@ -128,7 +131,7 @@ export function Consultations() {
           {isUpcoming(b) && <>
             <div className="flex flex-wrap items-end gap-2">
               <Input label="Move to (Saint Lucia time)" type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} className="min-w-[220px]" />
-              <Button disabled={!when || when === b.start.slice(0, 16)} onClick={() => { const st = new Date(when + ":00Z"); upd({ start: st.toISOString(), end: new Date(st.getTime() + 45 * 60000).toISOString() }, `Rescheduled consultation for ${custName(s, b.customerId)}`); }}>Reschedule</Button>
+              <Button disabled={!when || when === slLocal(b.start)} onClick={() => { const st = new Date(when + ":00-04:00"); upd({ start: st.toISOString(), end: new Date(st.getTime() + 45 * 60000).toISOString() }, `Rescheduled consultation for ${custName(s, b.customerId)}`); }}>Reschedule</Button>
             </div>
             <div className="flex flex-wrap gap-2">
               {b.videoLink === "missing" && <Button v="primary" onClick={() => upd({ videoLink: "ready" }, `Created video link for ${custName(s, b.customerId)}`)}>Create video link</Button>}
@@ -173,7 +176,7 @@ export function Retreats() {
               <tr key={b.id} className="hover:bg-hover">
                 <Td className="whitespace-nowrap"><Link to={`/admin/customers/${b.customerId}`} className="text-cream no-underline hover:text-flame">{custName(s, b.customerId)}</Link></Td>
                 <Td className="min-w-[160px] text-ash">{b.title}</Td>
-                <Td className="whitespace-nowrap text-ash">{fmtDate(b.start)} to {fmtDate(b.end)}</Td>
+                <Td className="whitespace-nowrap text-ash">{fmtShort(b.start)} – {fmtDate(b.end)}</Td>
                 <Td right>{b.guests}</Td>
                 <Td className="whitespace-nowrap text-ash">{b.room}</Td>
                 <Td right>{usd(b.depositUsd)}</Td><Td right>{usd(b.paidUsd)}</Td><Td right className="text-cream">{usd(b.amountUsd - b.paidUsd)}</Td>

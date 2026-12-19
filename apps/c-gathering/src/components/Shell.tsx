@@ -279,7 +279,7 @@ export function Footer() {
   const [sent, setSent] = useState<"idle" | "bad" | "ok">("idle");
   return (
     <footer className="relative bg-green-deep text-cream">
-      <div className="wrap pb-10 pt-20 sm:pt-28">
+      <div className="wrap pb-28 pt-20 sm:pt-28">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
           <div>
             <p className="m-0 font-serif text-[clamp(44px,6vw,96px)] leading-[0.95]">Come and sit<br /><i className="text-gold">with us.</i></p>
@@ -295,7 +295,7 @@ export function Footer() {
               <li key={r.k} className="border-t border-cream/15 last:border-b">
                 <To to={r.to} anchor={r.anchor} className="group flex min-h-[64px] items-center gap-4 py-3">
                   <PulseDot off={!r.live} />
-                  <span className="w-32 flex-none font-serif text-[24px]">{r.k}</span>
+                  <span className="w-[7.5rem] flex-none font-serif text-[21px] sm:w-32 sm:text-[24px]">{r.k}</span>
                   <span className="text-[15px] text-mist group-hover:text-gold">{r.v}</span>
                   <span className="ml-auto text-gold opacity-0 transition-opacity group-hover:opacity-100">{I.arrow({ size: 18 })}</span>
                 </To>
@@ -354,7 +354,7 @@ export function Footer() {
 function FooterCol({ title, links }: { title: string; links: [string, string][] }) {
   return (
     <div className="flex flex-col gap-2.5 text-[15px]">
-      <span className="eyebrow mb-2">{title}</span>
+      <span className="eyebrow mb-2 whitespace-nowrap tracking-[0.14em] sm:tracking-[0.22em]">{title}</span>
       {links.map(([to, l]) => <Link key={l} to={to} className="w-fit text-mist hover:text-gold">{l}</Link>)}
     </div>
   );
@@ -368,7 +368,7 @@ export function ChatFab() {
   const { ids } = useCompare();
   const loc = useLocation();
   useEffect(() => setOpen(false), [loc.pathname]);
-  const lift = ids.length > 0 ? "bottom-[104px]" : "bottom-5";
+  const lift = ids.length > 0 ? "bottom-[168px] sm:bottom-[164px]" : "bottom-[76px] sm:bottom-5";
   // One small floating button only, and never over the cart or checkout buttons on mobile (S8).
   if (/^\/(cart|checkout|pay)/.test(loc.pathname)) return null;
   return (
@@ -413,7 +413,8 @@ export function CompareBar() {
   if (!items.length || loc.pathname === "/compare") return null;
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-green/10 bg-cream text-green shadow-[0_-10px_40px_rgba(0,0,0,.25)]">
-      <div className="wrap flex flex-wrap items-center gap-3 py-3 sm:gap-5">
+      {/* pb leaves room for the preview switcher pinned bottom-centre */}
+      <div className="wrap flex flex-wrap items-center gap-3 pb-[68px] pt-3 sm:gap-5">
         <span className="font-serif text-[22px]">Compare</span>
         <ul className="m-0 flex list-none gap-2 p-0">
           {items.map((p) => (

@@ -103,8 +103,8 @@ export default function Shop() {
   const formDrawers = FORMS.map((f) => ({ f, n: formCount(f.key) })).filter((d) => d.n > 0 || d.f.key === form);
 
   const grid = (list: Product[]) => (
-    <div className="grid gap-5 [grid-template-columns:repeat(auto-fill,minmax(260px,1fr))]">
-      {list.map((p, i) => <Reveal key={p.id} delay={(i % 4) * 0.06}><SpecimenCard p={p} no={no(p)} needs={needs(p)} /></Reveal>)}
+    <div className="grid grid-cols-2 gap-3 sm:gap-5 sm:[grid-template-columns:repeat(auto-fill,minmax(260px,1fr))]">
+      {list.map((p, i) => <Reveal key={p.id} delay={(i % 4) * 0.06} className="h-full"><SpecimenCard p={p} no={no(p)} needs={needs(p)} /></Reveal>)}
     </div>
   );
 

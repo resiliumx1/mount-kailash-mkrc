@@ -79,7 +79,7 @@ export function CustomerRecord() {
         <Card title="Orders" pad={false}>
           {r.orders.length === 0 ? <p className="m-0 p-4 text-[14px] text-ash">No orders.</p> : <TableWrap caption="Orders">
             <thead><tr><Th>Order</Th><Th>Date</Th><Th right>Total</Th><Th>Payment</Th><Th>Fulfilment</Th></tr></thead>
-            <tbody>{r.orders.map((o) => <tr key={o.id}><Td><Link to={`/admin/orders/${o.number}`} className="link-u">{o.number}</Link></Td><Td className="whitespace-nowrap text-ash">{fmtDate(o.createdAt)}</Td><Td right>{usd(o.totalUsd)}</Td><Td><Status>{paymentLabel[o.payment]}</Status></Td><Td><Status>{fulfilmentLabel[o.fulfilment]}</Status></Td></tr>)}</tbody>
+            <tbody>{r.orders.map((o) => <tr key={o.id}><Td className="whitespace-nowrap"><Link to={`/admin/orders/${o.number}`} className="link-u">{o.number}</Link></Td><Td className="whitespace-nowrap text-ash">{fmtDate(o.createdAt)}</Td><Td right>{usd(o.totalUsd)}</Td><Td><Status>{paymentLabel[o.payment]}</Status></Td><Td><Status>{fulfilmentLabel[o.fulfilment]}</Status></Td></tr>)}</tbody>
           </TableWrap>}
         </Card>
         <Card title="Payment plans and balances" pad={false}>

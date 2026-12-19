@@ -11,10 +11,15 @@ import { useAdmin } from "./store";
 
 export { usd, xcd };
 export const both = (n: number) => `${usd(n)} · ${xcd(n)}`;
-export const fmtDate = (d: string | null | undefined, o: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" }) =>
-  d ? new Date(d.length === 10 ? d + "T12:00:00" : d).toLocaleDateString("en-GB", o) : "–";
-/** Staff work in Saint Lucia, so times are shown in Saint Lucia time whatever the browser's zone. */
+/** Staff work in Saint Lucia, so every date and time is shown in St Lucia time whatever the browser's zone. */
 export const TZ = "America/St_Lucia";
+/** A date (or timestamp) as a St Lucia calendar date. Date-only strings are read as midday UTC so they never slip a day. */
+export const fmtDate = (d: string | null | undefined, o: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" }) =>
+  d ? new Date(d.length === 10 ? d + "T12:00:00Z" : d).toLocaleDateString("en-GB", { ...o, timeZone: TZ }) : "–";
+/** YYYY-MM-DD of a timestamp in St Lucia, for grouping events by day. */
+export const stDayKey = (d: string | Date) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(d));
+/** A calendar cell (a local Date built from year/month/day) formatted as that same day. */
+export const fmtCalDay = (d: Date, o: Intl.DateTimeFormatOptions) => d.toLocaleDateString("en-GB", o);
 export const fmtDateTime = (d: string) => new Date(d).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: TZ });
 export const fmtTime = (d: string) => new Date(d).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: TZ });
 export const cx = (...xs: (string | false | null | undefined)[]) => xs.filter(Boolean).join(" ");
@@ -104,7 +109,7 @@ export function Field({ label, hint, children, className = "" }: { label: string
 export function Select({ label, value, onChange, options, className = "", hideLabel }: { label: string; value: string; onChange: (v: string) => void; options: (string | [string, string])[]; className?: string; hideLabel?: boolean }) {
   const id = useId();
   return (
-    <div className={cx("flex flex-col gap-1", className)}>
+    <div className={cx("flex min-w-[140px] flex-1 flex-col gap-1 sm:flex-none", className)}>
       <label htmlFor={id} className={hideLabel ? "sr-only" : "text-[13px] font-medium text-muted"}>{label}</label>
       <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className={cx(inputCls, "min-w-[140px] pr-8")}>
         {options.map((o) => { const [v, l] = Array.isArray(o) ? o : [o, o]; return <option key={v} value={v}>{l}</option>; })}

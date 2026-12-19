@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { customerById, TODAY, usd } from "@shared/admin/sample";
 import type { Booking } from "@shared/admin/sample";
 import { useAdmin } from "../store";
-import { Btn, Chip, Dialog, Dl, PageHead, btn, fmtDate, fmtTime, useDialog, useParam } from "../ui";
+import { Btn, Chip, Dialog, Dl, PageHead, btn, fmtDate, fmtTime, lcDay, TZ, useDialog, useParam } from "../ui";
 
 type Ev = { id: string; day: string; kind: "Consultation" | "Retreat" | "Retreat date"; title: string; sub: string; booking?: Booking; cap?: { total: number; booked: number } };
 const COLOR = { Consultation: "border-moss bg-moss/10", Retreat: "border-[#9a8a12] bg-sulfur-soft/70", "Retreat date": "border-canopy bg-canopy text-paper" } as const;
@@ -20,15 +20,15 @@ export default function Calendar() {
   s.bookings.filter((b) => b.status !== "cancelled").forEach((b) => {
     if (b.kind === "Retreat") {
       for (let d = new Date(b.start); d < new Date(b.end); d.setUTCDate(d.getUTCDate() + 1)) evs.push({ id: `${b.id}-${iso(d)}`, day: iso(d), kind: "Retreat", title: b.title, sub: customerById(b.customerId).name, booking: b });
-    } else evs.push({ id: b.id, day: iso(new Date(b.start)), kind: "Consultation", title: `${fmtTime(b.start)} ${customerById(b.customerId).name}`, sub: b.title, booking: b });
+    } else evs.push({ id: b.id, day: lcDay(b.start), kind: "Consultation", title: `${fmtTime(b.start)} ${customerById(b.customerId).name}`, sub: b.title, booking: b });
   });
   s.retreatDates.filter((r) => r.is_published).forEach((r) => {
     const t = s.retreatTypes.find((x) => x.id === r.retreat_type_id);
     evs.push({ id: r.id, day: r.start_date, kind: "Retreat date", title: `${t?.name ?? "Retreat"} starts`, sub: `${r.spots_booked}/${r.spots_total} places`, cap: { total: r.spots_total, booked: r.spots_booked } });
   });
   const shift = (n: number) => { const d = new Date(Date.UTC(y, m - 1 + n, 1)); setMonth(iso(d).slice(0, 7)); };
-  const label = first.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
-  const inMonth = evs.filter((e) => e.day.startsWith(month)).sort((a, b) => a.day.localeCompare(b.day));
+  const label = new Date(Date.UTC(y, m - 1, 15, 12)).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: TZ });
+  const inMonth = evs.filter((e) => e.day.startsWith(month) && !(e.kind === "Retreat" && e.booking && iso(new Date(e.booking.start)) !== e.day && e.day !== `${month}-01`)).sort((a, b) => a.day.localeCompare(b.day));
   return (
     <>
       <PageHead code="No. 10" group="Bookings & Education" title="Calendar" intro="Consultations and retreats together. Retreat start dates show how many places are taken. Select any entry to open it." />
@@ -48,12 +48,12 @@ export default function Calendar() {
         <div className="grid grid-cols-7 border-b border-ink/25 bg-paper" aria-hidden>{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => <div key={d} className="px-2 py-1.5 font-mono text-[11px] uppercase tracking-[.07em] text-ink-soft">{d}</div>)}</div>
         <ol className="grid grid-cols-7">
           {cells.map((d) => {
-            const k = iso(d); const xs = evs.filter((e) => e.day === k); const out = d.getUTCMonth() !== m - 1; const today = k === iso(TODAY);
+            const k = iso(d); const xs = evs.filter((e) => e.day === k); const out = d.getUTCMonth() !== m - 1; const today = k === lcDay(TODAY);
             return (
               <li key={k} className={`min-h-[112px] border-b border-r border-ink/10 p-1.5 [&:nth-child(7n)]:border-r-0 ${out ? "bg-ash/60" : ""}`}>
                 <p className={`mb-1 font-mono text-[11.5px] ${today ? "inline-block rounded-full bg-seal px-1.5 text-paper" : out ? "text-ink-mute" : "text-ink-soft"}`}><span className="sr-only">{fmtDate(k)}</span><span aria-hidden>{d.getUTCDate()}</span></p>
                 <ul className="flex flex-col gap-1">
-                  {xs.slice(0, 3).map((e) => <li key={e.id}><button type="button" onClick={() => open.open(e)} className={`block w-full truncate rounded-[3px] border-l-[3px] px-1.5 py-0.5 text-left text-[12px] leading-snug hover:brightness-95 ${COLOR[e.kind]}`} title={`${e.title} · ${e.sub}`}>{e.title}</button></li>)}
+                  {xs.slice(0, 3).map((e) => <li key={e.id}><button type="button" onClick={() => open.open(e)} className={`block w-full truncate rounded-[3px] border-l-[3px] px-1.5 py-0.5 text-left text-[12px] leading-snug hover:brightness-95 ${COLOR[e.kind]}`} title={`${e.title} · ${e.sub}`}>{e.kind === "Retreat" && e.booking && iso(new Date(e.booking.start)) !== k && d.getUTCDay() !== 1 ? <span className="text-ink-soft"><span aria-hidden>→ </span>{e.sub}<span className="sr-only">, {e.title} continues</span></span> : e.title}</button></li>)}
                   {xs.length > 3 && <li className="px-1 font-mono text-[11px] text-ink-soft">+{xs.length - 3} more</li>}
                 </ul>
               </li>

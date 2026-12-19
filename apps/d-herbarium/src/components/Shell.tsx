@@ -17,14 +17,14 @@ export const NAV = [
   { to: "/consultations", label: "Consultations", note: "One to one with Priest Kailash" },
   { to: "/school", label: "School", note: "Herbal Physician programme" },
   { to: "/webinars", label: "Webinars", note: "Free teachings on film" },
+  { to: "/learn", label: "Articles", note: "Reading on herbs and the body" },
   { to: "/wholesale", label: "Wholesale", note: "For practitioners and retailers" },
 ];
-/** The desktop header carries only the five main destinations; Webinars and Wholesale live in the menu and footer. */
+/** The desktop header carries only the five main destinations; Webinars, Articles and Wholesale live in the menu and footer. */
 const HEADER_NAV = NAV.slice(0, 5);
 
 const PAGES = [
   ...NAV,
-  { to: "/learn", label: "Learn", note: "Articles" },
   { to: "/compare", label: "Compare", note: "Specimens side by side" },
   { to: "/account", label: "Account", note: "Orders and details" },
   { to: "/goddess", label: "Goddess Itopia", note: "Global sales manager" },
@@ -116,9 +116,9 @@ function Header() {
       <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }} className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-tag focus:bg-sulfur focus:px-4 focus:py-3">Skip to content</a>
       <header className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-300 ${scrolled || menu ? "bg-ash/90 shadow-[0_1px_0_#c9c4b9] backdrop-blur-md" : "bg-transparent"}`}>
         <div className="wrap flex min-h-[72px] items-center justify-between gap-4 py-2.5">
-          <Link to="/" className="flex items-center gap-2.5" aria-label="Mount Kailash, home">
+          <Link to="/" className="flex min-w-0 items-center gap-2.5" aria-label="Mount Kailash, home">
             <img src={media.logoGreen} alt="" className="h-10 w-10" width={40} height={40} />
-            <span className="font-display text-[21px] leading-none sm:text-[22px]">Mount Kailash</span>
+            <span className="whitespace-nowrap font-display text-[20px] leading-none sm:text-[22px]">Mount Kailash</span>
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-6 text-[15.5px] xl:flex">
             {HEADER_NAV.map((n) => (
@@ -141,8 +141,8 @@ function Header() {
         </div>
       </header>
       {menu && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-ash xl:hidden">
-          <nav aria-label="Main" className="wrap pb-10 pt-4">
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[72px] z-[65] overflow-y-auto bg-ash xl:hidden">
+          <nav aria-label="Main" className="wrap pb-28 pt-4">
             <p className="tag-mono mb-2 text-ink-soft">Index of the herbarium</p>
             <ol>
               {NAV.map((n, i) => (
@@ -227,7 +227,7 @@ function Footer() {
           <Link to="/terms-and-conditions" className="hover:text-sulfur">Terms and conditions</Link>
         </span>
       </div>
-      <p className="wrap pb-8 font-mono text-[12px] leading-[1.6] text-paper/85">Traditional use based on St. Lucian wellness medicine practices under the guidance of Rt Hon Priest Kailash K Leonce. {site.fdaDisclaimer}</p>
+      <p className="wrap pb-24 font-mono text-[12px] leading-[1.6] text-paper/85">Traditional use based on St. Lucian wellness medicine practices under the guidance of Rt Hon Priest Kailash K Leonce. {site.fdaDisclaimer}</p>
     </footer>
   );
 }
@@ -241,7 +241,7 @@ function Chat() {
   // the only floating element; kept off Cart and Checkout so it never sits over the order buttons
   if (pathname === "/cart" || pathname === "/checkout") return null;
   return (
-    <div className={`fixed right-4 z-[60] flex flex-col items-end gap-3 sm:right-6 ${raise ? "bottom-[104px]" : "bottom-4 sm:bottom-6"}`}>
+    <div className={`fixed right-4 z-[60] flex flex-col items-end gap-3 sm:right-6 ${raise ? "bottom-[168px]" : "bottom-[72px] lg:bottom-6"}`}>
       {open && (
         <div role="dialog" aria-label="Ask the herbalist" className="flip w-[min(360px,calc(100vw-32px))] overflow-hidden rounded-tag bg-card text-ink shadow-[0_24px_60px_rgba(29,42,34,.28)]">
           <div className="on-dark flex items-start justify-between gap-3 bg-canopy p-5 text-paper">
@@ -278,7 +278,8 @@ function CompareTray() {
   const items = compare.map((id) => products.find((p) => p.id === id)).filter(Boolean) as ReturnType<typeof useProducts>;
   if (!items.length || loc.pathname === "/compare") return null;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[55] border-t border-ink bg-paper/95 backdrop-blur" role="region" aria-label="Comparison tray">
+    <div className="fixed inset-x-0 bottom-0 z-[55] border-t border-ink bg-paper/95 pb-[60px] backdrop-blur" role="region" aria-label="Comparison tray">
+      {/* pb-[60px]: room for the fixed preview switcher (preview builds only) so it never covers the Compare button */}
       <div className="wrap flex min-h-[88px] items-center gap-3 py-3">
         <span className="hidden font-mono text-[12px] uppercase tracking-[.06em] text-ink-soft sm:block">Tray<br />{items.length}/3</span>
         <ul className="flex flex-1 gap-2 overflow-x-auto no-bar">

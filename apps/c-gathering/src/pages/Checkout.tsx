@@ -87,8 +87,10 @@ export default function Checkout() {
   if (!lines.length) {
     return (
       <section className="wrap flex min-h-[60vh] flex-col items-start justify-center gap-6 py-20">
+        <span className="eyebrow">Checkout</span>
         <h1 className="h-hero m-0">Your cart is <i className="text-gold">empty</i></h1>
-        <Link to="/shop" className="btn-gold">Continue shopping</Link>
+        <p className="lede m-0 max-w-xl">There is nothing to pay for yet. Add a remedy from the apothecary and checkout will pick up from here.</p>
+        <Link to="/shop" className="btn-gold">Visit the apothecary</Link>
       </section>
     );
   }
@@ -97,9 +99,9 @@ export default function Checkout() {
     <div className="wrap pb-28 pt-8">
       <Link to="/cart" className="inline-flex min-h-[44px] items-center gap-2 text-[15px] text-mist hover:text-gold">{I.arrowL({ size: 16 })} Back to cart</Link>
       <h1 className="mt-3 font-serif text-[clamp(52px,7vw,104px)] font-normal leading-[0.92]">Checkout</h1>
-      <ol className="no-scrollbar m-0 mt-6 flex list-none gap-2 overflow-x-auto p-0" aria-label="Progress">
+      <ol className="m-0 mt-6 flex list-none flex-wrap gap-2 p-0" aria-label="Progress">
         {steps.map((s, i) => (
-          <li key={s.k} className={cx("flex min-h-[40px] flex-none items-center gap-2 rounded-full border px-4 text-[14px]", s.done ? "border-gold bg-gold text-ink" : "border-cream/25 text-mist")}>
+          <li key={s.k} className={cx("flex min-h-[36px] flex-none items-center gap-1.5 rounded-full border px-3 text-[14px] sm:min-h-[40px] sm:gap-2 sm:px-4", s.done ? "border-gold bg-gold text-ink" : "border-cream/25 text-mist")}>
             {s.done ? I.check({ size: 14 }) : <span className="text-[12px]">{i + 1}</span>}{s.k}
           </li>
         ))}
@@ -212,7 +214,7 @@ export default function Checkout() {
             </ul>
             <div className="mt-6 flex min-w-0 gap-2">
               <label className="sr-only" htmlFor="code">Discount or referral code</label>
-              <input id="code" className="input min-h-[44px] min-w-0 uppercase" placeholder="Discount or referral code" value={code} onChange={(e) => { setCode(e.target.value.toUpperCase()); setCodeMsg(""); }} />
+              <input id="code" className="input min-h-[44px] min-w-0 uppercase placeholder:normal-case" placeholder="Discount or referral code" value={code} onChange={(e) => { setCode(e.target.value.toUpperCase()); setCodeMsg(""); }} />
               <button type="button" className="btn-ghost-dark min-h-[44px] px-4" onClick={() => setCodeMsg(code.trim() ? "Preview: codes are checked on the live site." : "Enter a code first.")}>Apply</button>
             </div>
             {codeMsg && <p className="m-0 mt-2 text-[13px] text-ink-soft">{codeMsg}</p>}

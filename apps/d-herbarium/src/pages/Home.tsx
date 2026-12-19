@@ -10,7 +10,7 @@ import { Icon, Reveal } from "@/components/ui";
 import { shopLinks } from "@shared/lib/policy";
 
 // The Answer has its own section below, so it is not repeated in the collection grid.
-const PICKS = ["blue-vervaine", "gut-balance", "restful-tea", "bulk-gully-root-anamu-leaves", "queenly-tea-bundle", "pure-green", "tranquility"];
+const PICKS = ["blue-vervaine", "gut-balance", "restful-tea", "bulk-gully-root-anamu-leaves", "queenly-tea-bundle", "pure-green", "tranquility", "colax"];
 
 export default function Home() {
   useTitle("Mount Kailash Rejuvenation Centre — Clinical Wellness Medicine, Retreats & Herbal School, Saint Lucia");
@@ -45,7 +45,7 @@ export default function Home() {
           <div className="relative flex flex-[1_1_420px] justify-center">
             <img src={media.chefFoldingPatties} srcSet={`${sm(media.chefFoldingPatties)} 900w, ${media.chefFoldingPatties} 1800w`} sizes="(min-width: 1024px) 460px, 90vw"
               alt="The centre's cook folding patties, rainforest through the window" loading="eager" fetchPriority="high"
-              decoding="async" className="aspect-[4/5] w-[min(100%,460px)] border-[12px] border-card object-cover shadow-[0_20px_40px_rgba(29,42,34,0.18)]" />
+              decoding="async" className="aspect-[5/4] w-[min(100%,460px)] border-[10px] sm:aspect-[4/5] sm:border-[12px] border-card object-cover shadow-[0_20px_40px_rgba(29,42,34,0.18)]" />
           </div>
         </div>
         <Ridge className="mt-12 h-[90px] sm:h-[120px]" />
@@ -62,9 +62,9 @@ export default function Home() {
               <Link to="/shop" className="font-medium text-sulfur underline underline-offset-4">All {products.length} products</Link>
             </span>
           </div>
-          <div className="grid gap-5 [grid-template-columns:repeat(auto-fill,minmax(260px,1fr))]">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 sm:[grid-template-columns:repeat(auto-fill,minmax(260px,1fr))]">
             {picks.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 4) * 0.08}><SpecimenCard p={p} no={no(p)} needs={needs(p)} dark /></Reveal>
+              <Reveal key={p.id} delay={(i % 4) * 0.08} className="h-full"><SpecimenCard p={p} no={no(p)} needs={needs(p)} dark /></Reveal>
             ))}
           </div>
           <p className="mt-8 max-w-[640px] font-mono text-[13px] leading-[1.6] text-paper/90">Turn any label over for its field note: the plant, the form, how it is traditionally taken. Catalogue numbers follow the order of the cabinet.</p>
@@ -126,7 +126,7 @@ export default function Home() {
             <div className="flex flex-col gap-6">
               <span className="eyebrow">Specimen No. {no(answer)} · the flagship</span>
               <h2 id="answer-title" className="h-display text-[clamp(44px,5.6vw,88px)]">The Answer</h2>
-              <p className="lede max-w-[540px]">{answer.description ?? "Anamu and Soursop leaf, wildcrafted in Saint Lucia."}</p>
+              <p className="lede max-w-[540px]">Anamu and soursop leaf, wildcrafted in Saint Lucia’s rainforest. A tincture traditionally taken to support the body’s natural defences.</p>
               <div className="flex flex-wrap items-center gap-3">
                 <Link to="/the-answer" className="btn-ink">Read its story</Link>
                 <Link to={`/shop/${answer.slug}`} className="btn-line">{formatPrice(answer)} · buy</Link>

@@ -49,8 +49,7 @@ export default function SchoolProspectus() {
               ["Format", "Online + in person"],
               ["Location", "Online, then Saint Lucia"],
               ["Admission", "By application"],
-              ["Next intake", "On enquiry"],
-              ["Class size and fees", "On enquiry"],
+              ["Intake, class size, fees", "On enquiry"],
             ].map(([k, v]) => (
               <div key={k} className="bg-cream-card p-4">
                 <dt className="text-[12px] uppercase tracking-[0.16em] text-green-leaf">{k}</dt>

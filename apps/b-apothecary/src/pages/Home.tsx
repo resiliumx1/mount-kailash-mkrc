@@ -51,7 +51,7 @@ export default function Home() {
     .map((s) => products.find((p) => p.slug === s)).filter(Boolean) as Product[];
 
   const doors = [
-    { to: "/retreats", c: SECTION.retreats, kicker: "Sacred immersions", title: "Seven days on the mountain", body: "Retreats at our rainforest venue in Soufrière, Saint Lucia, with Priest Kailash.", img: sm(media.gardenTourWide), alt: "Priest Kailash leading a garden tour outside the cabins" },
+    { to: "/retreats", c: SECTION.retreats, kicker: "Sacred immersions", title: "Seven days on the mountain", body: "Retreats at our rainforest venue in Soufrière, Saint Lucia, with Priest Kailash.", img: sm(media.coconutMilkWoodfire), alt: "Coconut milk poured into a pot over the wood fire in the retreat kitchen" },
     { to: "/school", c: SECTION.school, kicker: "Herbal Physician School", title: "Train as an herbal physician", body: "Level 1 certification, online and in person in Saint Lucia.", img: sm(media.healerRootCalabash), alt: "An elder healer scraping root into a calabash" },
     { to: "/webinars", c: SECTION.webinars, kicker: "Free webinars", title: "Learn with Priest Kailash", body: "Talks on wellness medicine, herbs and the body, free to watch.", img: sm(media.symposiumNightSpeaker), alt: "A speaker at the Caribbean Wellness symposium at night" },
   ];

@@ -5,9 +5,15 @@ import { toneFor, type Tone } from "@shared/admin/model";
 import { IClose, IChevron, ILock } from "../lib/icons";
 
 export { usd, xcd } from "@shared/admin/sample";
-export const fmtDate = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—");
-export const fmtShort = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-export const fmtDateTime = (iso: string) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "America/St_Lucia" });
+/** Every staff date and time is shown in Saint Lucia time (AST, UTC−4, no daylight saving). The header says so once. */
+export const TZ = "America/St_Lucia";
+/** A bare calendar date ("2027-01-04") is a day, not an instant: show it as written, whatever the zone. */
+const zoneFor = (iso: string) => (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? "UTC" : TZ);
+export const fmtDate = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: zoneFor(iso) }) : "—");
+export const fmtShort = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: zoneFor(iso) });
+export const fmtDateTime = (iso: string) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: TZ });
+/** YYYY-MM-DD of an instant in Saint Lucia, for putting bookings on the right calendar day. */
+export const slDay = (iso: string) => new Date(iso).toLocaleDateString("en-CA", { timeZone: TZ });
 export const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 
 /* ---------- page frame: the ONE h1 per page ---------- */

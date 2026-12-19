@@ -5,7 +5,7 @@ import type { RetreatType } from "@shared/lib/types";
 import { useAdmin, patch, type RetreatDateX } from "../store";
 import {
   Bar, Btn, Chip, Confirm, DL, Dialog, EmptyRow, Field, Note, PageHeader, Panel, Select, Tabs, TableWrap, Toggle, Toolbar,
-  cx, fmtDate, fmtTime, inputCls, td, th, usd, xcd,
+  cx, fmtCalDay, fmtDate, fmtTime, inputCls, stDayKey, td, th, usd, xcd,
 } from "../ui";
 
 export const KIND_COLOUR: Record<string, string> = { Consultation: "#6A4BA8", Retreat: "#0F7F93", "Retreat date": "#0F7F93", School: "#C8571B" };
@@ -27,7 +27,7 @@ export function CalendarPage() {
       if (b.status === "cancelled" || !show[b.kind as "Consultation" | "Retreat"]) continue;
       const s = new Date(b.start), e = new Date(b.end);
       for (let d = new Date(s); d <= e; d = new Date(d.getTime() + 86400000)) {
-        out.push({ id: `${b.id}-${dayKey(d)}`, kind: b.kind, label: b.kind === "Consultation" ? `${time(b.start)} ${customerById(b.customerId).name.split(" ")[0]}` : b.title, day: dayKey(d), sub: b.kind === "Consultation" ? b.title : `${customerById(b.customerId).name}, ${b.guests} guest${b.guests > 1 ? "s" : ""}`, booking: b });
+        out.push({ id: `${b.id}-${stDayKey(d)}`, kind: b.kind, label: b.kind === "Consultation" ? `${time(b.start)} ${customerById(b.customerId).name.split(" ")[0]}` : b.title, day: stDayKey(d), sub: b.kind === "Consultation" ? b.title : `${customerById(b.customerId).name}, ${b.guests} guest${b.guests > 1 ? "s" : ""}`, booking: b });
         if (b.kind === "Consultation") break;
       }
     }
@@ -40,7 +40,8 @@ export function CalendarPage() {
   }, [data.bookings, data.retreatDates, data.retreatTypes, show]);
   const byDay = useMemo(() => { const m = new Map<string, Ev[]>(); for (const e of events) m.set(e.day, [...(m.get(e.day) ?? []), e]); return m; }, [events]);
 
-  const base = new Date(TODAY);
+  const [bY, bM, bD] = stDayKey(TODAY).split("-").map(Number);
+  const base = new Date(bY, bM - 1, bD);
   let days: Date[] = [], title = "";
   if (mode === "month") {
     const first = new Date(base.getFullYear(), base.getMonth() + offset, 1);
@@ -51,11 +52,14 @@ export function CalendarPage() {
   } else {
     const mon = new Date(base.getFullYear(), base.getMonth(), base.getDate() - ((base.getDay() + 6) % 7) + offset * 7);
     days = Array.from({ length: 7 }, (_, i) => new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i));
-    title = `Week of ${fmtDate(days[0].toISOString(), { day: "numeric", month: "long", year: "numeric" })}`;
+    title = `Week of ${fmtCalDay(days[0], { day: "numeric", month: "long", year: "numeric" })}`;
   }
   const month = mode === "month" ? new Date(base.getFullYear(), base.getMonth() + offset, 1).getMonth() : -1;
-  const today = dayKey(TODAY);
-  const inRange = days.flatMap((d) => (byDay.get(dayKey(d)) ?? []).map((e) => ({ d, e })));
+  const today = stDayKey(TODAY);
+  // One agenda line per booking: a seven-night retreat is one entry with its end date, not seven.
+  const seen = new Set<string>();
+  const inRange = days.flatMap((d) => (byDay.get(dayKey(d)) ?? []).map((e) => ({ d, e })))
+    .filter(({ e }) => { const k = e.booking?.id ?? e.id; if (seen.has(k)) return false; seen.add(k); return true; });
   return (
     <>
       <PageHeader title="Calendar" desc="Consultations and retreats together. Retreat start dates show how many places are booked." />
@@ -102,14 +106,14 @@ export function CalendarPage() {
           </ol>
         </div>
       </div>
-      <Panel title={`Agenda: ${inRange.length} entries in this ${mode}`} className="mt-6" pad={false} id="agenda">
+      <Panel title={`Agenda: ${inRange.length} ${inRange.length === 1 ? "entry" : "entries"} in this ${mode} (St Lucia time)`} className="mt-6" pad={false} id="agenda">
         <ul className="m-0 list-none p-0">
           {inRange.slice(0, 40).map(({ d, e }) => (
             <li key={e.id} className="border-b border-line last:border-0">
               <button type="button" onClick={() => setOpen(e)} className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-[#fbf9f6] sm:px-5">
-                <span className="w-[86px] shrink-0 text-[13px] text-muted">{fmtDate(d.toISOString(), { weekday: "short", day: "numeric", month: "short" })}</span>
+                <span className="w-[86px] shrink-0 text-[13px] text-muted">{fmtCalDay(d, { weekday: "short", day: "numeric", month: "short" })}</span>
                 <span aria-hidden className="h-7 w-1 shrink-0 rounded-full" style={{ background: KIND_COLOUR[e.kind] }} />
-                <span className="min-w-0"><span className="block truncate text-[15px]">{e.label}</span><span className="block truncate text-[12px] text-muted">{e.kind} · {e.sub}</span></span>
+                <span className="min-w-0"><span className="block truncate text-[15px]">{e.label}</span><span className="block truncate text-[12px] text-muted">{e.kind} · {e.sub}{e.booking && e.booking.kind !== "Consultation" ? ` · until ${fmtDate(e.booking.end, { weekday: "short", day: "numeric", month: "short" })}` : ""}</span></span>
               </button>
             </li>
           ))}
@@ -155,20 +159,19 @@ export function ConsultationsPage() {
       <div className="mb-4"><Note>Consultation notes are kept separately with restricted access. They are not shown here or on the customer record.</Note></div>
       <Tabs label="Consultation views" value={view} onChange={(k) => setSp(k === "upcoming" ? {} : { view: k })}
         tabs={(["upcoming", "past", "follow-ups", "cancelled", "no-show"] as CView[]).map((k) => ({ key: k, label: k === "follow-ups" ? "Follow-ups due" : k === "no-show" ? "No-show" : k[0].toUpperCase() + k.slice(1), count: all.filter(test[k]).length }))} />
-      <TableWrap label="Consultations" minWidth={1060}>
-        <thead><tr>{["Client", "Service", "When", "Mode", "Package", "Payment", "Video link", view === "follow-ups" ? "Follow-up due" : "Status"].map((h) => <th key={h} scope="col" className={th}>{h}</th>)}<th scope="col" className={th}><span className="sr-only">Actions</span></th></tr></thead>
+      <TableWrap label="Consultations" minWidth={1000}>
+        <thead><tr>{["Client", "Service", "When", "Session", "Payment", "Video link", view === "follow-ups" ? "Follow-up due" : "Status"].map((h) => <th key={h} scope="col" className={th}>{h}</th>)}<th scope="col" className={th}><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>
           {rows.map((b) => {
             const c = customerById(b.customerId);
             const future = new Date(b.start) >= TODAY;
             return (
               <tr key={b.id}>
-                <td className={td}><Link to={`/admin/customers/${c.id}`} className="text-deep no-underline hover:underline">{c.name}</Link><span className="block text-[12px] text-muted">{c.city}</span></td>
-                <td className={cx(td, "max-w-[200px]")}>{b.title}</td>
-                <td className={cx(td, "whitespace-nowrap")}>{fmtDate(b.start, { weekday: "short", day: "numeric", month: "short" })}<span className="block text-[12px] text-muted">{time(b.start)} (Saint Lucia time)</span></td>
-                <td className={td}>{b.mode}</td>
-                <td className={td}>{b.packageSession ?? <span className="text-muted">Single</span>}</td>
-                <td className={td}>{b.paidUsd >= b.amountUsd ? <Chip tone="good">Paid {usd(b.paidUsd)}</Chip> : <Chip tone="warn">Awaiting {usd(b.amountUsd - b.paidUsd)}</Chip>}</td>
+                <td className={cx(td, "whitespace-nowrap")}><Link to={`/admin/customers/${c.id}`} className="text-deep no-underline hover:underline">{c.name}</Link><span className="block text-[12px] text-muted">{c.city}</span></td>
+                <td className={cx(td, "whitespace-nowrap")} title={b.title}>{b.title.replace(/\s*\(.*\)\s*$/, "")}{/\(.*\)/.test(b.title) && <span className="block text-[12px] text-muted">{b.title.match(/\((.*)\)/)?.[1]}</span>}</td>
+                <td className={cx(td, "whitespace-nowrap")}>{fmtDate(b.start, { weekday: "short", day: "numeric", month: "short" })}<span className="block text-[12px] text-muted">{time(b.start)} · {b.mode}</span></td>
+                <td className={cx(td, "whitespace-nowrap")}>{b.packageSession ? b.packageSession.replace(/^Session /, "") : <span className="text-muted">Single</span>}</td>
+                <td className={cx(td, "whitespace-nowrap")}>{b.paidUsd >= b.amountUsd ? <Chip tone="good">Paid</Chip> : <Chip tone="warn">Awaiting</Chip>}<span className="block text-[12px] text-muted">{b.paidUsd >= b.amountUsd ? usd(b.paidUsd) : `${usd(b.amountUsd - b.paidUsd)} due`}</span></td>
                 <td className={td}>{!future ? <span className="text-muted">–</span> : video[b.id] ? <Chip tone="good">Link ready</Chip> : <Btn small onClick={() => { setVideo({ ...video, [b.id]: true }); act("bookings", (x) => x, { log: `Created video link for ${c.name}'s consultation`, area: "Bookings" }); }}>Create link</Btn>}</td>
                 <td className={td}>{view === "follow-ups" ? fmtDate(b.followUpDue) : <Chip>{statusLabel(b.status)}</Chip>}</td>
                 <td className={cx(td, "whitespace-nowrap")}>
@@ -179,14 +182,14 @@ export function ConsultationsPage() {
               </tr>
             );
           })}
-          {!rows.length && <EmptyRow cols={9}>Nothing here.</EmptyRow>}
+          {!rows.length && <EmptyRow cols={8}>No consultations in this view.</EmptyRow>}
         </tbody>
       </TableWrap>
       <Dialog open={!!resched} onClose={() => setResched(null)} title={`Reschedule ${resched ? customerById(resched.customerId).name : ""}`} footer={<><Btn onClick={() => setResched(null)}>Cancel</Btn><Btn kind="primary" disabled={!when} onClick={() => {
         if (!resched) return; const s = new Date(when);
         up(resched, { start: s.toISOString(), end: new Date(s.getTime() + 45 * 60000).toISOString() }, `Rescheduled consultation for ${customerById(resched.customerId).name} to ${fmtDate(s.toISOString())}`); setResched(null);
       }}>Save new time</Btn></>}>
-        <Field label="New date and time (Saint Lucia time)" hint="The client gets one email with the new time and the same video link.">{(id) => <input id={id} type="datetime-local" className={inputCls} value={when} onChange={(e) => setWhen(e.target.value)} data-autofocus />}</Field>
+        <Field label="New date and time (St Lucia time)" hint="The client gets one email with the new time and the same video link.">{(id) => <input id={id} type="datetime-local" className={inputCls} value={when} onChange={(e) => setWhen(e.target.value)} data-autofocus />}</Field>
       </Dialog>
       <Confirm open={!!cancel} onClose={() => setCancel(null)} title={`Cancel ${cancel ? customerById(cancel.customerId).name : ""}'s consultation?`} confirmLabel="Cancel consultation"
         onConfirm={() => cancel && up(cancel, { status: "cancelled" }, `Cancelled consultation for ${customerById(cancel.customerId).name}`)}>
@@ -212,7 +215,7 @@ export function RetreatsPage() {
   const [deposit, setDeposit] = useState<Booking | null>(null);
   const [arrival, setArrival] = useState("Fly into Hewanorra (UVF). Our driver meets you at arrivals with a Mount Kailash sign; the transfer to Marc takes about 90 minutes. Bring light clothes, walking shoes, a reusable bottle and any medicines you take. Check-in from 2pm on the first day.");
   const guests = data.bookings.filter((b) => b.kind === "Retreat" && (!unpaid || b.paidUsd < b.amountUsd));
-  const dates = data.retreatDates.filter((r) => (past ? true : r.end_date >= dayKey(TODAY))).sort((a, b) => a.start_date.localeCompare(b.start_date));
+  const dates = data.retreatDates.filter((r) => (past ? true : r.end_date >= stDayKey(TODAY))).sort((a, b) => a.start_date.localeCompare(b.start_date));
   const tname = (id: string) => data.retreatTypes.find((t) => t.id === id)?.name ?? "Retreat";
   return (
     <>
@@ -237,7 +240,7 @@ export function RetreatsPage() {
         <thead><tr>{["Retreat", "Dates", "Places", "Promo label", "Published"].map((h) => <th key={h} scope="col" className={th}>{h}</th>)}</tr></thead>
         <tbody>
           {dates.map((r) => (
-            <tr key={r.id} className={r.end_date < dayKey(TODAY) ? "text-muted" : ""}>
+            <tr key={r.id} className={r.end_date < stDayKey(TODAY) ? "text-muted" : ""}>
               <td className={td}>{tname(r.retreat_type_id)}</td>
               <td className={cx(td, "whitespace-nowrap")}>{fmtDate(r.start_date)} – {fmtDate(r.end_date)}</td>
               <td className={td}><span className="flex items-center gap-2"><Bar value={r.spots_booked} max={r.spots_total} color={KIND_COLOUR.Retreat} label={`Places booked for ${tname(r.retreat_type_id)}`} />{r.spots_booked} of {r.spots_total}{r.spots_booked >= r.spots_total && <Chip tone="warn">Full</Chip>}</span></td>
@@ -253,18 +256,18 @@ export function RetreatsPage() {
         <h2 className="m-0 text-[18px] font-medium">Guests, rooms and deposits</h2>
         <Select label="Show" value={unpaid ? "unpaid" : "all"} onChange={(v) => setSp(v === "all" ? {} : { view: v })} options={[["all", "All guests"], ["unpaid", "Deposit or balance unpaid"]]} />
       </div>
-      <TableWrap label="Retreat guests" minWidth={1000}>
+      <TableWrap label="Retreat guests" minWidth={1120}>
         <thead><tr>{["Guest", "Retreat", "Dates", "Guests", "Room", "Deposit", "Paid", "Balance", "Status"].map((h) => <th key={h} scope="col" className={th}>{h}</th>)}<th scope="col" className={th}><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>
           {guests.map((b) => {
             const c = customerById(b.customerId);
             return (
               <tr key={b.id}>
-                <td className={td}><Link to={`/admin/customers/${c.id}`} className="text-deep no-underline hover:underline">{c.name}</Link></td>
-                <td className={cx(td, "max-w-[180px]")}>{b.title}</td>
+                <td className={cx(td, "whitespace-nowrap")}><Link to={`/admin/customers/${c.id}`} className="text-deep no-underline hover:underline">{c.name}</Link></td>
+                <td className={cx(td, "min-w-[150px]")}>{b.title}</td>
                 <td className={cx(td, "whitespace-nowrap")}>{fmtDate(b.start, { day: "numeric", month: "short" })} – {fmtDate(b.end)}</td>
                 <td className={td}>{b.guests}</td>
-                <td className={td}><select aria-label={`Room for ${c.name}`} className={cx(inputCls, "min-w-[180px] py-1")} value={b.room ?? ""} onChange={(e) => act("bookings", patch<Booking>(b.id, { room: e.target.value }), { log: `Assigned ${c.name} to ${e.target.value}`, area: "Bookings" })}>{["Rainforest cabin (sample)", "Shared lodge room (sample)", "Garden suite (sample)"].map((r) => <option key={r}>{r}</option>)}</select></td>
+                <td className={td}><select aria-label={`Room for ${c.name}`} className={cx(inputCls, "min-w-[210px] py-1")} value={b.room ?? ""} onChange={(e) => act("bookings", patch<Booking>(b.id, { room: e.target.value }), { log: `Assigned ${c.name} to ${e.target.value}`, area: "Bookings" })}>{["Rainforest cabin (sample)", "Shared lodge room (sample)", "Garden suite (sample)"].map((r) => <option key={r}>{r}</option>)}</select></td>
                 <td className={td}>{usd(b.depositUsd)}</td>
                 <td className={td}>{usd(b.paidUsd)}</td>
                 <td className={cx(td, "font-medium")}>{usd(b.amountUsd - b.paidUsd)}</td>
@@ -273,7 +276,7 @@ export function RetreatsPage() {
               </tr>
             );
           })}
-          {!guests.length && <EmptyRow cols={10}>Every guest has paid.</EmptyRow>}
+          {!guests.length && <EmptyRow cols={10}>{unpaid ? "Every guest has paid in full." : "No retreat guests booked yet."}</EmptyRow>}
         </tbody>
       </TableWrap>
 

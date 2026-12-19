@@ -53,7 +53,7 @@ export default function Wholesale() {
       <section className="wrap py-20">
         <Reveal className="grid gap-6 lg:grid-cols-[1fr_2fr]">
           <p className="eyebrow m-0 pt-3" style={{ color: C.ink }}>What does Mount Kailash wholesale offer?</p>
-          <p className="m-0 text-[clamp(22px,2.4vw,32px)] leading-[1.3] tracking-[-0.01em]">Caribbean botanicals from Saint Lucia (herbal tinctures, sea moss, syrups, capsules, teas and selected raw herbs) for clinics, practitioners and wellness retailers. Pricing is tiered by volume and quoted in writing; freight is quoted per shipment.</p>
+          <p className="m-0 text-[clamp(20px,2.4vw,32px)] leading-[1.35] tracking-[-0.01em]">Caribbean botanicals from Saint Lucia (herbal tinctures, sea moss, syrups, capsules, teas and selected raw herbs) for clinics, practitioners and wellness retailers. Pricing is tiered by volume and quoted in writing; freight is quoted per shipment.</p>
         </Reveal>
         <div className="mt-10 flex flex-wrap gap-3" role="group" aria-label="Wholesale requests">
           <button type="button" onClick={() => ask("Compliance documents")} className="btn-line">Compliance documents</button>

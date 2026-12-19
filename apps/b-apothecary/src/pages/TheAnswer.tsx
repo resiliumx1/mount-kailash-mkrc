@@ -73,7 +73,7 @@ export default function TheAnswer() {
       <section className="wrap py-20">
         <Reveal className="grid gap-6 lg:grid-cols-[1fr_2fr]">
           <p className="eyebrow m-0 pt-3" style={{ color: C.ink }}>What is The Answer?</p>
-          <p className="m-0 text-[clamp(22px,2.4vw,32px)] leading-[1.3] tracking-[-0.01em]">Mount Kailash’s flagship Caribbean botanical tincture: Anamu, Vervain and Soursop leaves, hand-extracted in Saint Lucia and oak-aged for twenty-one days. Adults take a small dropper measure once or twice a day as part of a steady traditional wellness ritual. It supports the body's own defences; it is not a treatment for any disease.</p>
+          <p className="m-0 text-[clamp(20px,2.4vw,32px)] leading-[1.35] tracking-[-0.01em]">Mount Kailash’s flagship Caribbean botanical tincture: Anamu, Vervain and Soursop leaves, hand-extracted in Saint Lucia and oak-aged for twenty-one days. Adults take a small dropper measure once or twice a day as part of a steady traditional wellness ritual. It supports the body's own defences; it is not a treatment for any disease.</p>
         </Reveal>
       </section>
 

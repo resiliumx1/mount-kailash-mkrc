@@ -94,7 +94,7 @@ export default function Checkout() {
         <div className="min-w-0 flex-1">
           {step === 1 ? (
             <div className="fade flex flex-col gap-8">
-              <h1 className="m-0 text-[clamp(40px,5vw,64px)] font-normal tracking-[-0.02em]">Where should it go?</h1>
+              <h1 className="m-0 text-[clamp(40px,5vw,64px)] font-normal leading-[1.02] tracking-[-0.02em]">Where should it go?</h1>
               <fieldset className="grid gap-3.5 sm:grid-cols-2">
                 <legend className="mb-3 text-[20px]">Contact</legend>
                 <Field label="Full name" error={show(e1, "name")}><input className="input" autoComplete="name" value={f.name} onChange={set("name")} aria-invalid={!!show(e1, "name")} /></Field>
@@ -138,7 +138,7 @@ export default function Checkout() {
             </div>
           ) : (
             <div className="fade flex flex-col gap-6">
-              <h1 className="m-0 text-[clamp(40px,5vw,64px)] font-normal tracking-[-0.02em]">Payment</h1>
+              <h1 className="m-0 text-[clamp(40px,5vw,64px)] font-normal leading-[1.02] tracking-[-0.02em]">Payment</h1>
               <PreviewBadge />
               <div className="grid gap-3.5 rounded-[24px] border border-sand bg-white p-6 sm:grid-cols-2 sm:p-7">
                 <span className="flex items-center justify-between text-[20px] sm:col-span-2">Card<span className="inline-flex items-center gap-1.5 text-[13px] text-muted"><Icon name="lock" size={14} />Secure card processing on the live site</span></span>

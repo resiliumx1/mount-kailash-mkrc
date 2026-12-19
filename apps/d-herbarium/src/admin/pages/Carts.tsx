@@ -17,11 +17,11 @@ export default function Carts() {
   const cols: Col<AbandonedCart>[] = [
     { key: "cust", label: "Customer", sort: (c) => customerById(c.customerId).name, cell: (c) => { const p = customerById(c.customerId); return <RowLink to={`/admin/customers/${p.id}`} sub={p.email}>{p.name}</RowLink>; } },
     { key: "at", label: "Left", sort: (c) => c.at, cell: (c) => <span className="font-mono text-[12.5px]">{fmtDate(c.at)}</span> },
-    { key: "items", label: "Items", cell: (c) => <span className="block max-w-[220px] truncate text-[13.5px]" title={c.items.map((i) => i.name).join(", ")}>{c.items.map((i) => i.name).join(", ")}</span> },
+    { key: "items", label: "Items", cell: (c) => <span className="block max-w-[180px] truncate text-[13.5px]" title={c.items.map((i) => i.name).join(", ")}>{c.items.map((i) => i.name).join(", ")}</span> },
     { key: "val", label: "Value", right: true, sort: (c) => c.valueUsd, cell: (c) => <span className="font-mono">{usd(c.valueUsd)}</span> },
     { key: "st", label: "Status", sort: (c) => c.status, cell: (c) => <Chip status={c.status}>{c.status}</Chip> },
     { key: "rem", label: "Reminders", right: true, sort: (c) => c.remindersSent, cell: (c) => <span className="font-mono">{c.remindersSent}</span> },
-    { key: "consent", label: "Consent", cell: (c) => { const k = customerById(c.customerId).consent; return <span className="flex gap-1"><Chip tone={k.email ? "good" : "neutral"}>Email {k.email ? "yes" : "no"}</Chip><Chip tone={k.whatsapp ? "good" : "neutral"}>WhatsApp {k.whatsapp ? "yes" : "no"}</Chip></span>; } },
+    { key: "consent", label: "Consent", cell: (c) => { const k = customerById(c.customerId).consent; return <span className="flex flex-col items-start gap-1"><Chip tone={k.email ? "good" : "neutral"}>Email {k.email ? "yes" : "no"}</Chip><Chip tone={k.whatsapp ? "good" : "neutral"}>WhatsApp {k.whatsapp ? "yes" : "no"}</Chip></span>; } },
     { key: "match", label: "Matched to payment", cell: (c) => c.status === "recovered" ? (c.matchedToPayment ? <span className="text-[13px]">Yes · <RowLink to={`/admin/orders/${c.recoveredOrder}`}>{c.recoveredOrder}</RowLink></span> : <Chip tone="warn">Order, no payment match</Chip>) : <span className="text-[13px] text-ink-mute">–</span> },
     { key: "act", label: "Actions", srLabel: "Actions", cell: (c) => {
       const k = customerById(c.customerId).consent;

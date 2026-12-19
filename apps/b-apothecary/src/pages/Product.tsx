@@ -114,10 +114,10 @@ function ProductView({ p }: { p: P }) {
                 <div className="absolute left-[6%] top-[6%] flex flex-col gap-2"><SaleFlag p={p} /></div>
               </div>
               {images.length > 1 && (
-                <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Photos">
+                <div className="no-scrollbar flex max-w-full gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:justify-center" role="group" aria-label="Photos">
                   {images.map((src, i) => (
                     <button key={src} type="button" onClick={() => setImg(i)} aria-pressed={img === i} aria-label={`Photo ${i + 1}`}
-                      className="overflow-hidden rounded-2xl border-2 transition-colors" style={{ borderColor: img === i ? c.solid : "transparent" }}>
+                      className="flex-none overflow-hidden rounded-2xl border-2 transition-colors" style={{ borderColor: img === i ? c.solid : "transparent" }}>
                       <Plate src={src} alt="" tint="#fff" ratio="1" className="w-16" imgClass="w-[90%]" round="rounded-lg" />
                     </button>
                   ))}
@@ -153,7 +153,7 @@ function ProductView({ p }: { p: P }) {
                 <button type="button" disabled={out} onClick={() => { addToCart(p, qty); setQty(1); }}
                   className="min-h-[52px] flex-1 rounded-full px-7 text-[17px] font-medium text-white transition-colors duration-300 hover:brightness-110 disabled:opacity-50"
                   style={{ background: inCart ? c.solid : "#193325" }}>
-                  {out ? "Out of stock" : inCart ? `In cart (${inCart}) · add ${qty} more` : `Add to cart · ${format(price(p) * qty)}`}
+                  {out ? "Out of stock" : inCart ? `In cart (${inCart}) · add ${qty} more` : <>Add to cart<span className="hidden min-[420px]:inline"> · {format(price(p) * qty)}</span></>}
                 </button>
               </div>
                 <ul className="m-0 flex list-none flex-col gap-1 border-t border-sand p-0 pt-3 text-[14px] leading-relaxed text-moss">
@@ -174,7 +174,7 @@ function ProductView({ p }: { p: P }) {
                   <a href={site.whatsappLink(`Hi, I'd like to inquire about bulk pricing for ${p.name} (4-10 lbs).`)} target="_blank" rel="noreferrer" className="font-medium underline">WhatsApp for bulk pricing</a>
                 </div>
               )}
-              <Accordion items={sections} initial={sections[0]?.key} mono />
+              <Accordion items={sections} initial={sections[0]?.key} />
               <FDA />
             </div>
           </div>

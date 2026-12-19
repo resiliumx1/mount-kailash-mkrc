@@ -147,9 +147,9 @@ function Portal() {
         <div className="fade flex flex-col gap-8">
           <div className="grid gap-3 sm:grid-cols-3">
             {stats.map((s) => (
-              <button key={s.label} type="button" onClick={() => setTab(s.to)} className="tile flex min-h-[130px] flex-col justify-between gap-3 rounded-[22px] p-5 text-left" style={{ background: s.c.tint }}>
-                <span className="tile-img grid h-10 w-10 place-items-center rounded-full text-white" style={{ background: s.c.solid }}><Icon name={s.icon} size={18} /></span>
-                <span className="flex flex-col"><span className="font-mono text-[24px]">{s.value}</span><span className="text-[15px] text-moss">{s.label}</span></span>
+              <button key={s.label} type="button" onClick={() => setTab(s.to)} className="tile flex items-center gap-4 rounded-[22px] p-4 text-left sm:min-h-[130px] sm:flex-col sm:items-start sm:justify-between sm:gap-3 sm:p-5" style={{ background: s.c.tint }}>
+                <span className="tile-img grid h-10 w-10 flex-none place-items-center rounded-full text-white" style={{ background: s.c.solid }}><Icon name={s.icon} size={18} /></span>
+                <span className="flex flex-col"><span className="font-mono text-[22px] sm:text-[24px]">{s.value}</span><span className="text-[15px] text-moss">{s.label}</span></span>
               </button>
             ))}
           </div>

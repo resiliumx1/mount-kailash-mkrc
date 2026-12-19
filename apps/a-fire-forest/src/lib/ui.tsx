@@ -101,8 +101,8 @@ export function SectionHead({ title, link, to, sub, className = "" }: { title: R
 /* ---------------- actions ---------------- */
 type BtnV = "ember" | "cream" | "ghost" | "text";
 const btnCls = (v: BtnV, size: "md" | "lg" = "md") => {
-  const base = "inline-flex items-center justify-center gap-2 rounded-full text-[17px] font-medium no-underline select-none disabled:cursor-not-allowed";
-  const pad = size === "lg" ? "min-h-[56px] px-8" : "min-h-[50px] px-6";
+  const base = "inline-flex items-center justify-center gap-2 rounded-full text-center text-[16px] leading-tight sm:text-[17px] font-medium no-underline select-none disabled:cursor-not-allowed";
+  const pad = size === "lg" ? "min-h-[56px] px-6 sm:px-8" : "min-h-[50px] px-5 sm:px-6";
   if (v === "text") return "inline-flex min-h-[44px] items-center gap-2 px-2 text-[17px] link-u";
   return `${base} ${pad} ${v === "ember" ? "btn-ember" : v === "cream" ? "btn-cream" : "btn-ghost font-normal"}`;
 };
@@ -174,12 +174,13 @@ export function ProductCard({ p, compact = false }: { p: Product; compact?: bool
   const stats = useReviewStats()[p.id];
   const d = discount(p);
   return (
-    <Link to={`/shop/${p.slug}`} className="card group flex flex-col gap-3 rounded-[20px] bg-moss p-3 pb-4 no-underline sm:gap-3.5 sm:rounded-[24px] sm:p-4 sm:pb-5">
+    <Link to={`/shop/${p.slug}`} className="card group flex h-full flex-col gap-3 rounded-[20px] bg-moss p-3 pb-4 no-underline sm:gap-3.5 sm:rounded-[24px] sm:p-4 sm:pb-5">
       <Plate p={p} />
       <div className="flex flex-col gap-1.5 px-1">
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
-          <span className={`${compact ? "text-[16px] sm:text-[17px]" : "text-[17px] sm:text-[19px]"} leading-snug`}>{p.name}</span>
-          <span className="shrink-0 text-[16px] text-ember sm:text-[17px]">{formatPrice(p)}</span>
+        {/* Name above price (polish): side by side, long botanical names wrapped to four lines in a narrow column. */}
+        <div className="flex flex-col gap-1">
+          <span className={`${compact ? "text-[16px] sm:text-[17px]" : "text-[17px] sm:text-[19px]"} leading-snug [text-wrap:pretty]`}>{p.name}</span>
+          <span className="text-[16px] text-ember sm:text-[17px]">{formatPrice(p)}</span>
         </div>
         {!compact && (
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-stone">
@@ -191,7 +192,7 @@ export function ProductCard({ p, compact = false }: { p: Product; compact?: bool
         {!compact && (stats || isBestSeller(p)) && (
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-ash">
             {stats && <><Stars value={stats.avg} size={13} /><span>{stats.count} review{stats.count === 1 ? "" : "s"}</span></>}
-            {isBestSeller(p) && <span className="text-flame">{stats ? "· " : ""}Best seller</span>}
+            {isBestSeller(p) && <span className="whitespace-nowrap rounded-full bg-char px-2.5 py-0.5 text-[13px] text-flame">Best seller</span>}
           </span>
         )}
       </div>

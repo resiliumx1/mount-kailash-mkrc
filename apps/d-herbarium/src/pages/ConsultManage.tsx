@@ -36,7 +36,7 @@ export default function ConsultManage() {
         <div>
           <p className="mb-4 font-mono text-[13px] text-ink-soft">MKRC Consultation · Reference MK-SAMPLE · Sample client</p>
           <dl className="border-t border-ink font-mono text-[14px]">
-            {[["Your time", fmtSlot(time)], ["His time", fmtLC(time)], ["Length", "30–45 minutes"], ["Paid", "US$300.00 USD"], ["Where", cancelled ? "Online session" : "Online, private video link"]].map(([k, v]) => (
+            {[["Your time", fmtSlot(time)], ["Saint Lucia time", fmtLC(time)], ["Length", "30–45 minutes"], ["Paid", "US$300.00"], ["Where", cancelled ? "Online session" : "Online, private video link"]].map(([k, v]) => (
               <div key={k} className="grid grid-cols-[130px_1fr] border-b border-ink/30 py-3"><dt className="text-ink-soft">{k}</dt><dd className={cancelled && k === "Your time" ? "line-through" : ""}>{v}</dd></div>
             ))}
           </dl>

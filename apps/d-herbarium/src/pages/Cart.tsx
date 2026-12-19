@@ -45,8 +45,7 @@ export default function Cart() {
               <div className="flex min-w-0 flex-col gap-1.5">
                 <span className="font-mono text-[12px] text-ink-soft">No. {no(p)}</span>
                 <Link to={`/shop/${p.slug}`} className="break-words font-display text-[22px] leading-tight hover:text-moss sm:text-[24px]">{splitName(p.name).common}</Link>
-                <span className="break-words font-mono text-[13px] text-ink-soft">{format(price(p))} each{p.size_info ? ` · ${p.size_info}` : ""}</span>
-                {p.short_description && <p className="line-clamp-2 max-w-[520px] text-[15px] text-ink-soft">{p.short_description}</p>}
+                <span className="break-words font-mono text-[13px] text-ink-soft">{format(price(p))} each{p.size_info ? ` · ${p.size_info.replace(/\s*Amber Glass Bottle( with Dropper)?/i, "")}` : ""}</span>
                 <div className="mt-2 flex flex-wrap items-center gap-4">
                   <Qty value={quantity} onChange={(n) => setQty(p.id, n)} label={p.name} />
                   <button type="button" onClick={() => remove(p.id)} aria-label={`Remove ${p.name} from your cart`} className="min-h-[44px] shrink-0 px-1 text-[15px] text-seal underline underline-offset-4">Remove</button>

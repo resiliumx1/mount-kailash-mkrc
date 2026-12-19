@@ -46,7 +46,7 @@ export default function Orders() {
       <QueryTabs param="view" label="Order views" tabs={VIEWS.map((v) => ({ value: v.value, label: v.label, count: base.filter(v.test).length }))} />
       <Panel pad={false}>
         <div className="flex flex-wrap items-end gap-3 border-b border-[#ebe3d6] p-4">
-          <FilterBox value={q} onChange={setQ} placeholder="Order number, customer or product" />
+          <FilterBox value={q} onChange={setQ} placeholder="Order, customer or product" />
           <Select label="Payment" value={pay} onChange={(e) => setPay(e.target.value)} options={[["any", "Any payment status"], ...Object.entries(paymentLabel)]} className="w-[200px]" />
           <Select label="Fulfilment" value={ful} onChange={(e) => setFul(e.target.value)} options={[["any", "Any fulfilment status"], ...Object.entries(fulfilmentLabel)]} className="w-[200px]" />
           <div className="ml-auto flex items-center gap-3"><TestToggle /></div>
@@ -63,7 +63,7 @@ export default function Orders() {
                 <tr key={o.id} className={cx(tr, "cursor-pointer")} onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) nav(`/admin/orders/${o.number}`); }}>
                   <td className={cx(td, "whitespace-nowrap")}><Link to={`/admin/orders/${o.number}`} className="font-medium text-green underline-offset-4 hover:underline">{o.number}</Link>{o.isTest && <span className="ml-2"><Chip tone="neutral">Test</Chip></span>}</td>
                   <td className={cx(td, "whitespace-nowrap text-ink-soft")}>{fdate(o.createdAt)}</td>
-                  <td className={td}>{c.name}<span className="block text-[12.5px] text-ink-mute">{c.city}</span></td>
+                  <td className={td}><span className="whitespace-nowrap">{c.name}</span><span className="block text-[12.5px] text-ink-mute">{c.city}</span></td>
                   <td className={cx(td, "max-w-[230px] text-[13.5px] text-ink-soft")}><span className="line-clamp-2">{o.items.map((i) => `${i.qty} × ${i.name}`).join(", ")}</span></td>
                   <td className={cx(td, "whitespace-nowrap text-right")}>{usd(o.totalUsd)}{o.refundedUsd > 0 && <span className="block text-[12.5px] text-[#8f2f22]">−{usd(o.refundedUsd)} refunded</span>}</td>
                   <td className={td}><Chip status={paymentLabel[o.payment]} /></td>

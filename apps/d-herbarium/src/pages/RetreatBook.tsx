@@ -84,7 +84,7 @@ export default function RetreatBook() {
             <fieldset className="border-t border-ink pt-6">
               <legend className="mb-5 flex items-baseline gap-3 font-display text-[30px]"><span className="font-mono text-[13px] text-ink-soft">03</span>Payment</legend>
               <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Payment option">
-                {([["full", "Pay in full", `Pay ${usd(total)} USD now and you're fully booked.`], ["deposit", "50% deposit", `Pay ${usd(total / 2)} USD now. Balance of ${usd(total / 2)} USD due before arrival.`]] as const).map(([k, l, d]) => (
+                {([["full", "Pay in full", `Pay ${usd(total)} now and you're fully booked.`], ["deposit", "50% deposit", `Pay ${usd(total / 2)} now. Balance of ${usd(total / 2)} due before arrival.`]] as const).map(([k, l, d]) => (
                   <button key={k} type="button" role="radio" aria-checked={pay === k} onClick={() => setPay(k)} className={`flex min-h-[110px] flex-col items-start gap-1.5 rounded-tag border p-5 text-left ${pay === k ? "border-ink bg-sulfur" : "border-ink/40 bg-card"}`}>
                     <span className="font-display text-[24px]">{l}</span><span className="text-[15px]">{d}</span>
                   </button>
@@ -99,7 +99,7 @@ export default function RetreatBook() {
               {[["Retreat", t.name], ["Guests", String(guests)], ...(!isGroup ? [["Nights", String(nights)]] : []), ["Check-in", isGroup ? (date ? fmtDate(date.start_date) : "—") : fmtDate(start)], ["Check-out", end ? fmtDate(end) : "—"]].map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4 border-b border-dashed border-ink/40 py-2.5"><dt className="text-ink-soft">{k}</dt><dd className="text-right">{v}</dd></div>
               ))}
-              <div className="flex justify-between py-2.5"><dt>Total</dt><dd>{usd(total)} USD</dd></div>
+              <div className="flex justify-between py-2.5"><dt>Total</dt><dd>{usd(total)}</dd></div>
               <div className="flex justify-between border-t border-ink pt-3 text-[20px]"><dt>Due now</dt><dd>{usd(due)}</dd></div>
               {pay === "deposit" && <div className="flex justify-between pt-1 text-[13px] text-ink-soft"><dt>Balance before arrival</dt><dd>{usd(total - due)}</dd></div>}
             </dl>

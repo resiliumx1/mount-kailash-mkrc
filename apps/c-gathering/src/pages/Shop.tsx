@@ -117,7 +117,7 @@ export default function Shop() {
       {/* Filter bar */}
       <div ref={barRef} id="filter-nav" className="sticky top-[68px] z-30 scroll-mt-[68px] border-y border-cream/15 bg-green/95 backdrop-blur-md">
         <div className="wrap flex flex-col gap-3 py-3 lg:flex-row lg:items-center">
-          <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:flex-1 lg:px-0" role="group" aria-label="Shop by condition">
+          <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto pl-5 pr-12 [mask-image:linear-gradient(to_right,#000_calc(100%-56px),transparent)] lg:mx-0 lg:min-w-0 lg:flex-1 lg:pl-0 lg:pr-12" role="group" aria-label="Shop by condition (scroll for more)">
             <button type="button" className="chip" aria-pressed={!need} onClick={() => chooseNeed(null)}>All conditions</button>
             {needs.map((c) => (
               <button key={c.id} type="button" className="chip" aria-pressed={need === c.slug} onClick={() => chooseNeed(need === c.slug ? null : c.slug)}>{c.name}</button>

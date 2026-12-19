@@ -19,7 +19,10 @@ const CATS: { key: Cat; label: string; note: string }[] = [
 ];
 const catLabel = (c: string) => CATS.find((x) => x.key === c)?.label ?? c;
 const clean = (t: string | null) => {
-  const s = (t ?? "").replace(/^copy of\s+/i, "").replace(/\s+/g, " ").replace(/[.\s]+$/, "").trim();
+  let s = (t ?? "").replace(/^copy of\s+/i, "").replace(/\s+/g, " ").replace(/[.\s]+$/, "").trim()
+    .replace(/\bHononorable\b/gi, "Honourable");
+  // Shouty all-caps titles from YouTube ("BALANCED", "BALANCE Your food…") read as sentence case on the cards.
+  if (/^[A-Z]{4,}\b/.test(s)) s = s.replace(/^[A-Z]{4,}\b/, (w) => w[0] + w.slice(1).toLowerCase());
   if (/^priest kailash student testi/i.test(s)) return "Student testimony";
   return s || "Herbal medicine webinar";
 };
@@ -86,7 +89,7 @@ export default function Webinars() {
             </button>
             <div>
               <p className="eyebrow text-sulfur">Featured session</p>
-              <h2 className="h-display mt-3 text-[clamp(34px,3.8vw,56px)]">Reproductive wellness: nature's approach to fertility, hormonal balance & vitality.</h2>
+              <h2 className="h-display mt-3 text-[clamp(32px,3.2vw,46px)]">Reproductive wellness: nature's approach to fertility, hormonal balance & vitality.</h2>
               <p className="mt-5 text-[18px] leading-[1.6] text-paper/80">Caribbean herbal protocols for hormonal balance and reproductive wellness, taught by Priest Kailash. This replay covers the female reproductive system and fibroids.</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <button type="button" onClick={() => setPlay({ id: featured.youtube_video_id, title: featured.t })} className="btn-sulfur"><Icon.play className="h-4 w-4" /> Watch the recording</button>
@@ -217,7 +220,7 @@ export default function Webinars() {
           {[
             { t: "Browse replays", d: "Hours of healing wisdom, organised by topic.", to: "#archive" },
             { t: "Start your journey", d: "Ready to move from education to action? Try The Answer.", to: "/the-answer" },
-            { t: "Study formally", d: "The Herbal Physician School: a certification for people who want to practise.", to: "/school" },
+            { t: "Study formally", d: "The Herbal Physician School: a structured programme for people who want to practise.", to: "/school" },
           ].map((c, i) => {
             const inner = <><p className="font-mono text-[12px] text-moss">{String(i + 1).padStart(2, "0")}</p><h3 className="mt-3 font-display text-[30px] leading-none">{c.t}</h3><p className="mt-3 text-ink-soft">{c.d}</p><Icon.arrow className="mt-6 h-5 w-5" /></>;
             const cls = "lift block border border-ink/25 bg-card p-7 transition-colors hover:border-ink";

@@ -69,7 +69,7 @@ export default function TheAnswer() {
         <div className="grid grid-cols-[1fr_0.7fr] gap-3">
           {p ? <ProductPlate p={p} shape="arch" size="hero" eager className="aspect-[3/4] w-full" /> : <div className="arch aspect-[3/4] bg-gold/20" />}
           <div className="flex flex-col gap-3 pt-20">
-            <img src={liveAssets.answerChronixxBottle} alt="The Answer tincture bottle" loading="lazy" decoding="async" className="aspect-[3/4] w-full rounded-photo bg-green-soft object-cover" />
+            <img src={liveAssets.answerChronixxBottle} alt="The Answer tincture bottle" loading="eager" decoding="async" className="aspect-[3/4] w-full rounded-photo bg-green-soft object-cover" />
             <span className="text-[14px] text-mist-dim">The bottle, on tour</span>
           </div>
         </div>

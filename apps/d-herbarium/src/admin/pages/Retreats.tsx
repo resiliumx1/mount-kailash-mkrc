@@ -17,13 +17,12 @@ export default function Retreats() {
   const tname = (id: string) => s.retreatTypes.find((t) => t.id === id)?.name ?? "Retreat";
   const pcols: Col<Booking>[] = [
     { key: "g", label: "Guest", sort: (b) => customerById(b.customerId).name, cell: (b) => <RowLink to={`/admin/customers/${b.customerId}`} sub={`${b.guests} guest${b.guests > 1 ? "s" : ""}`}>{customerById(b.customerId).name}</RowLink> },
-    { key: "r", label: "Retreat", sort: (b) => b.title, cell: (b) => <span className="text-[13.5px]">{b.title}</span> },
-    { key: "d", label: "Dates", sort: (b) => b.start, cell: (b) => <span className="font-mono text-[12.5px]">{fmtDate(b.start)} → {fmtDate(b.end)}</span> },
-    { key: "room", label: "Room", cell: (b) => <span className="text-[13.5px]">{b.room ?? "–"}</span> },
+    { key: "r", label: "Retreat and room", sort: (b) => b.title, cell: (b) => <span className="block text-[13.5px] leading-snug">{b.title}<span className="block text-[12px] text-ink-soft">{b.room ?? "Room not set"}</span></span> },
+    { key: "d", label: "Dates", sort: (b) => b.start, cell: (b) => <span className="block font-mono text-[12.5px] leading-snug">{fmtDate(b.start)}<span className="block text-ink-soft">to {fmtDate(b.end)}</span></span> },
     { key: "dep", label: "Deposit", right: true, cell: (b) => <span className="font-mono text-[13px]">{usd(b.depositUsd)}{b.paidUsd >= b.depositUsd ? <span className="block text-[11px] text-moss">paid</span> : <span className="block text-[11px] text-seal">not paid</span>}</span> },
     { key: "paid", label: "Paid", right: true, sort: (b) => b.paidUsd, cell: (b) => <span className="font-mono">{usd(b.paidUsd)}</span> },
     { key: "bal", label: "Balance", right: true, sort: (b) => b.amountUsd - b.paidUsd, cell: (b) => <span className="font-mono font-semibold">{usd(b.amountUsd - b.paidUsd)}</span> },
-    { key: "arr", label: "Arrival", cell: (b) => <span className="text-[13px] text-ink-soft">{b.status === "confirmed" ? "Hewanorra (UVF), transfer booked" : "Not given yet"}</span> },
+    { key: "arr", label: "Arrival", cell: (b) => <span className="text-[13px] text-ink-soft">{b.status === "confirmed" ? "UVF, transfer booked" : "Not given yet"}</span> },
     { key: "st", label: "Status", cell: (b) => <Chip status={b.status}>{b.status.replace(/_/g, " ")}</Chip> },
     { key: "a", label: "Actions", srLabel: "Actions", cell: (b) => b.paidUsd < b.depositUsd ? <Btn small onClick={() => done(`Sent deposit reminder to ${customerById(b.customerId).name} (retreat)`)}>Send deposit reminder</Btn> : null },
   ];

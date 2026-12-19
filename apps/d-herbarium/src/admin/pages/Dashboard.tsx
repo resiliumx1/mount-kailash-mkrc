@@ -94,11 +94,11 @@ export default function Dashboard() {
           <Card>
             <ul className="divide-y divide-ink/10">
               {upcoming.map((b) => (
-                <li key={b.id} className="flex items-center gap-3 px-4 py-2.5">
+                <li key={b.id} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-2.5 sm:flex-nowrap">
                   <span className={`w-[64px] shrink-0 font-mono text-[11.5px] leading-tight ${isToday(b.start) ? "text-seal" : "text-ink-soft"}`}>{isToday(b.start) ? "Today" : fmtDate(b.start).replace(/ \d{4}$/, "")}<br />{b.kind === "Consultation" ? fmtTime(b.start) : "arrive"}</span>
                   <span className={`h-8 w-1 shrink-0 rounded-full ${b.kind === "Retreat" ? "bg-sulfur" : "bg-moss"}`} aria-hidden />
-                  <span className="min-w-0 flex-1"><span className="block truncate text-[14.5px]">{b.title}</span><span className="block truncate text-[12.5px] text-ink-soft">{customerById(b.customerId).name} · {b.kind} · {b.mode}</span></span>
-                  <Chip status={b.status}>{b.status.replace(/_/g, " ")}</Chip>
+                  <span className="min-w-0 flex-1"><span className="block text-[14.5px] leading-snug sm:truncate">{b.title}</span><span className="block text-[12.5px] text-ink-soft sm:truncate">{customerById(b.customerId).name} · {b.kind} · {b.mode}</span></span>
+                  <span className="w-full pl-[calc(64px+1.75rem)] sm:w-auto sm:pl-0"><Chip status={b.status}>{b.status.replace(/_/g, " ")}</Chip></span>
                 </li>
               ))}
             </ul>

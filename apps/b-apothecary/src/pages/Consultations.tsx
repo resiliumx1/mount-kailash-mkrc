@@ -151,7 +151,7 @@ export default function Consultations() {
         <img src={sm(media.healerRootCalabash)} alt="Preparing root medicine in a calabash" loading="lazy" decoding="async" className="h-[340px] w-full object-cover md:h-full md:min-h-[480px]" />
         <Reveal className="flex flex-col justify-center gap-5 px-6 py-14 sm:p-14">
           <span className="eyebrow text-[#cbbbe9]">Before you book</span>
-          <p className="m-0 text-[clamp(24px,2.6vw,34px)] leading-[1.25]">Consultations are traditional herbal guidance and are not a substitute for diagnosis or treatment by a licensed medical practitioner.</p>
+          <p className="m-0 text-[clamp(21px,2.6vw,34px)] leading-[1.3]">Consultations are traditional herbal guidance and are not a substitute for diagnosis or treatment by a licensed medical practitioner.</p>
           <p className="m-0 text-[17px] text-[#c9d6ce]">If you are pregnant, nursing, or taking prescribed medication, please say so during your session.</p>
         </Reveal>
       </section>

@@ -71,7 +71,7 @@ export default function RetreatBook() {
         ) : (
           <div className="flex flex-col gap-8">
             <fieldset className="grid gap-3.5 rounded-[24px] border border-sand bg-white p-6 sm:grid-cols-3">
-              <legend className="px-1 text-[20px]">Your stay</legend>
+              <legend className="float-left mb-1 w-full text-[20px] sm:col-span-3">Your stay</legend>
               {isGroup ? (
                 <p className="m-0 text-[18px] sm:col-span-2">{date ? <><b className="font-medium">{fmtDate(date.start_date)}</b> to <b className="font-medium">{fmtDate(date.end_date)}</b></> : <>Dates to be confirmed. <Link to="/retreats#calendar" className="underline">Choose dates on the calendar</Link> or ask the team.</>}</p>
               ) : (

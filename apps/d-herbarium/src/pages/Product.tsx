@@ -240,7 +240,7 @@ export default function Product() {
       {related.length > 0 && (
         <section className="wrap py-20" aria-labelledby="rel-title">
           <div className="mb-9 flex items-baseline justify-between gap-4"><h2 id="rel-title" className="h-display text-[clamp(34px,3.6vw,52px)]">Filed alongside</h2><Link to="/shop" className="link-u">The whole collection</Link></div>
-          <div className="grid gap-5 [grid-template-columns:repeat(auto-fill,minmax(260px,1fr))]">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 sm:[grid-template-columns:repeat(auto-fill,minmax(260px,1fr))]">
             {related.map((r) => <SpecimenCard key={r.id} p={r} no={no(r)} needs={needs(r)} compact />)}
           </div>
         </section>

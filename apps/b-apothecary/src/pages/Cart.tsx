@@ -65,9 +65,9 @@ export default function Cart() {
   return (
     <div className="mx-auto max-w-[1240px] px-5 pb-24 pt-10 sm:px-8 lg:px-12">
       <Steps at={0} />
-      <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
-        <div className="min-w-0 flex-1">
-          <h1 className="m-0 mb-5 text-[clamp(40px,5vw,64px)] font-normal tracking-[-0.02em]">Your cart</h1>
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+        <div className="min-w-0">
+          <h1 className="m-0 mb-5 text-[clamp(40px,5vw,64px)] font-normal leading-[1.02] tracking-[-0.02em]">Your cart</h1>
           <ul className="m-0 flex list-none flex-col p-0">
             {lines.map((l) => {
               const c = pal(l.product);
@@ -92,7 +92,21 @@ export default function Cart() {
           </ul>
           <Link to="/shop" className="btn-ghost mt-6 px-0"><Icon name="back" size={18} />Keep shopping</Link>
 
-          <section aria-labelledby="ship-h" className="mt-10 rounded-[24px] bg-cream p-6 sm:p-7">
+        </div>
+
+        <aside className="flex flex-col gap-3.5 rounded-[28px] bg-deep p-7 text-cream lg:sticky lg:top-[96px] lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <span className="text-[22px]">Order summary</span>
+          <span className="flex justify-between text-[17px]"><span>Items ({count})</span><span className="tabular-nums">{format(subtotal)}</span></span>
+          <span className="flex justify-between text-[17px] text-[#c9d6ce]"><span>Delivery</span><span>You choose next</span></span>
+          <span className="h-px bg-cream/20" />
+          <span className="flex items-baseline justify-between text-[24px]"><span>Total</span><span className="tabular-nums">{format(subtotal)}</span></span>
+          <span className="-mt-2 text-right text-[14px] text-[#c9d6ce]">{other}</span>
+          <Link to="/checkout" className="btn mt-1 min-h-[54px] bg-cream text-[17px] text-deep hover:bg-white">Continue to details<Icon name="arrow" size={18} /></Link>
+          <a href={site.whatsappLink("Hi, I'm ready to checkout but have a question about my order.")} target="_blank" rel="noreferrer" className="btn min-h-[48px] border border-cream/30 text-cream hover:bg-cream/10"><WhatsAppIcon size={18} />Order via WhatsApp</a>
+          <span className="text-[14px] leading-relaxed text-[#c9d6ce]">Made in Saint Lucia. Not sure what you need? <Link to="/consultations" className="text-cream underline">Book a consultation</Link></span>
+        </aside>
+
+          <section aria-labelledby="ship-h" className="rounded-[24px] bg-cream p-6 sm:p-7 lg:col-start-1 lg:-mt-4">
             <h2 id="ship-h" className="m-0 mb-4 text-[22px] font-normal">Delivery and returns, before you pay</h2>
             <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-3">
               {delivery.options.map((o) => (
@@ -107,19 +121,6 @@ export default function Cart() {
             <p className="m-0 mt-2 text-[15px] leading-relaxed text-moss">{returnsPolicy.short}</p>
             <p className="m-0 mt-3 flex flex-wrap gap-x-5 text-[15px]"><Link to="/terms-and-conditions#shipping" className="underline">Shipping and delivery</Link><Link to="/terms-and-conditions#returns" className="underline">Returns policy</Link></p>
           </section>
-        </div>
-
-        <aside className="flex flex-col gap-3.5 rounded-[28px] bg-deep p-7 text-cream lg:sticky lg:top-[96px] lg:w-[380px]">
-          <span className="text-[22px]">Order summary</span>
-          <span className="flex justify-between text-[17px]"><span>Items ({count})</span><span className="tabular-nums">{format(subtotal)}</span></span>
-          <span className="flex justify-between text-[17px] text-[#c9d6ce]"><span>Delivery</span><span>You choose next</span></span>
-          <span className="h-px bg-cream/20" />
-          <span className="flex items-baseline justify-between text-[24px]"><span>Total</span><span className="tabular-nums">{format(subtotal)}</span></span>
-          <span className="-mt-2 text-right text-[14px] text-[#c9d6ce]">{other}</span>
-          <Link to="/checkout" className="btn mt-1 min-h-[54px] bg-cream text-[17px] text-deep hover:bg-white">Continue to details<Icon name="arrow" size={18} /></Link>
-          <a href={site.whatsappLink("Hi, I'm ready to checkout but have a question about my order.")} target="_blank" rel="noreferrer" className="btn min-h-[48px] border border-cream/30 text-cream hover:bg-cream/10"><WhatsAppIcon size={18} />Order via WhatsApp</a>
-          <span className="text-[14px] leading-relaxed text-[#c9d6ce]">Made in Saint Lucia. Not sure what you need? <Link to="/consultations" className="text-cream underline">Book a consultation</Link></span>
-        </aside>
       </div>
     </div>
   );

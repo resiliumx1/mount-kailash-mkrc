@@ -54,7 +54,7 @@ function Shell() {
   useEffect(() => { if (!hash) window.scrollTo(0, 0); }, [pathname, hash]);
   const hero = HERO.some((r) => r.test(pathname));
   const bare = BARE.some((r) => r.test(pathname));
-  const trayUp = ids.length > 0 && !dismissed && pathname !== "/compare";
+  const trayUp = ids.length > 0 && !dismissed && !["/compare", "/cart", "/checkout"].includes(pathname);
   return (
     <>
       <Header overHero={hero} />

@@ -28,13 +28,13 @@ export function SpecimenCard({ p, no, needs, dark = false, compact = false }: { 
   const doAdd = () => { add(p.id, 1); toast({ title: `${name.common} is in your cart`, action: { label: "View cart", to: "/cart" } }); };
 
   return (
-    <article className={`lift relative flex flex-col gap-3.5 rounded-tag bg-card p-3.5 text-ink ${compact ? "min-h-[420px]" : "min-h-[476px]"} ${dark ? "shadow-[0_1px_0_rgba(0,0,0,.2)]" : "shadow-[0_1px_0_rgba(29,42,34,.12)]"}`} style={{ perspective: 900 }}>
+    <article className={`lift relative flex h-full flex-col gap-2.5 rounded-tag bg-card p-2 text-ink sm:gap-3.5 sm:p-3.5 ${compact ? "sm:min-h-[420px]" : "sm:min-h-[476px]"} ${dark ? "shadow-[0_1px_0_rgba(0,0,0,.2)]" : "shadow-[0_1px_0_rgba(29,42,34,.12)]"}`} style={{ perspective: 900 }}>
       {!back ? (
-        <div key="front" className="flip flex flex-1 flex-col gap-3.5">
+        <div key="front" className="flip flex flex-1 flex-col gap-2.5 sm:gap-3.5">
           <Link to={`/shop/${p.slug}`} className="group relative block overflow-hidden" style={{ background: tint.plate, aspectRatio: "5 / 4" }} aria-label={`${p.name}, catalogue number ${no}`}>
-            <span className="absolute left-3 top-2.5 z-[1] font-mono text-[12px]" style={{ color: tint.deep }}>No. {no}</span>
+            <span className="absolute left-2 top-2 z-[1] font-mono text-[11px] sm:left-3 sm:top-2.5 sm:text-[12px]" style={{ color: tint.deep }}>No. {no}</span>
             {(sale || badgeText(p.badge)) && (
-              <span className="absolute right-2.5 top-2.5 z-[1] rotate-[-4deg] rounded-tag border-[1.5px] border-seal bg-card/85 px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.05em] text-seal">
+              <span className="absolute bottom-2 right-2 z-[1] rotate-[-4deg] rounded-tag border-[1.5px] border-seal bg-card/85 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-seal sm:bottom-auto sm:right-2.5 sm:top-2.5 sm:px-2 sm:text-[11px] sm:tracking-[0.05em]">
                 {sale ? sale.label : badgeText(p.badge)}
               </span>
             )}
@@ -42,15 +42,15 @@ export function SpecimenCard({ p, no, needs, dark = false, compact = false }: { 
               <Img src={p.image_url} alt={p.name} contain className="tilt-img h-full w-full mix-blend-multiply" />
             </span>
           </Link>
-          <div className="grid grid-cols-2 border border-ink font-mono text-[13px]">
-            <h3 className="col-span-2 border-b border-ink px-3 py-2.5 font-display text-[22px] leading-[1.1]">
+          <div className="grid grid-cols-1 border border-ink font-mono text-[12px] sm:grid-cols-2 sm:text-[13px]">
+            <h3 className="border-b border-ink px-2.5 py-2 font-display text-[18px] leading-[1.1] sm:col-span-2 sm:px-3 sm:py-2.5 sm:text-[22px]">
               <Link to={`/shop/${p.slug}`} className="hover:text-moss">{name.common}</Link>
-              {name.latin && <i className="mt-0.5 block font-sans text-[14px] text-ink-soft">{name.latin}</i>}
+              {name.latin && <i className="mt-0.5 block font-sans text-[13px] text-ink-soft sm:text-[14px]">{name.latin}</i>}
             </h3>
-            <span className="border-r border-ink px-3 py-2">Need<br /><b className="font-medium">{needLine(p, needs)}</b></span>
-            <span className="px-3 py-2">Price<br /><b className="font-medium">{formatPrice(p)}</b>{orig && <s className="ml-1.5 text-[11px] text-ink-mute">{orig}</s>}</span>
-            <span className="col-span-2 flex justify-between border-t border-ink px-3 py-1.5 text-[12px] text-ink-soft">
-              <span>{formLabel(form)}{p.size_info ? ` · ${p.size_info.replace(/ Amber Glass Bottle with Dropper/i, "")}` : ""}</span>
+            <span className="hidden border-r border-ink px-3 py-2 sm:block">Need<br /><b className="font-medium">{needLine(p, needs)}</b></span>
+            <span className="px-2.5 py-1.5 sm:px-3 sm:py-2"><span className="hidden sm:inline">Price<br /></span><b className="font-medium">{formatPrice(p)}</b>{orig && <s className="ml-1.5 text-[11px] text-ink-mute">{orig}</s>}</span>
+            <span className="flex flex-wrap justify-between gap-x-2 border-t border-ink px-2.5 py-1.5 text-[11px] text-ink-soft sm:col-span-2 sm:px-3 sm:text-[12px]">
+              <span>{formLabel(form)}{p.size_info ? <span className="hidden sm:inline">{` · ${shortSize(p.size_info)}`}</span> : null}</span>
               {stock.tone !== "ok" && <span className="text-seal">{stock.label}</span>}
             </span>
           </div>
@@ -59,15 +59,15 @@ export function SpecimenCard({ p, no, needs, dark = false, compact = false }: { 
               <span aria-hidden className="text-ink">★</span> {rev.avg.toFixed(1)} · {rev.count} review{rev.count === 1 ? "" : "s"}
             </Link>
           )}
-          <div className="mt-auto flex gap-2">
-            <button type="button" onClick={doAdd} disabled={!stock.canBuy} className="min-h-[44px] flex-1 rounded-tag bg-canopy text-[15px] text-paper transition-colors hover:bg-moss disabled:opacity-50">{stock.canBuy ? "Add to cart" : "Out of stock"}</button>
-            <button type="button" onClick={() => setBack(true)} className="min-h-[44px] rounded-tag border border-ink px-3.5 text-[15px] transition-colors hover:bg-ink hover:text-paper" aria-label={`Turn over the label for ${name.common}`}>Turn over</button>
+          <div className="mt-auto flex flex-col gap-1.5 sm:flex-row sm:gap-2">
+            <button type="button" onClick={doAdd} disabled={!stock.canBuy} className="min-h-[44px] flex-1 rounded-tag bg-canopy text-[14px] sm:text-[15px] text-paper transition-colors hover:bg-moss disabled:opacity-50">{stock.canBuy ? "Add to cart" : "Out of stock"}</button>
+            <button type="button" onClick={() => setBack(true)} className="min-h-[40px] rounded-tag border border-ink px-3.5 text-[14px] transition-colors hover:bg-ink hover:text-paper sm:min-h-[44px] sm:text-[15px]" aria-label={`Turn over the label for ${name.common}`}>Turn over</button>
           </div>
         </div>
       ) : (
-        <div key="back" className="flip flex flex-1 flex-col gap-2.5 border border-dashed border-ink p-4 font-mono text-[13px] leading-[1.6]">
+        <div key="back" className="flip flex flex-1 flex-col gap-2 border border-dashed border-ink p-2.5 font-mono text-[12px] leading-[1.55] sm:gap-2.5 sm:p-4 sm:text-[13px] sm:leading-[1.6]">
           <div className="flex items-start justify-between gap-3">
-            <span className="font-display text-[25px] leading-[1.05]">{name.common}</span>
+            <span className="font-display text-[19px] leading-[1.05] sm:text-[25px]">{name.common}</span>
             <span className="shrink-0 text-[12px] text-ink-soft">No. {no}</span>
           </div>
           <span className="font-medium text-seal">FIELD NOTE</span>
@@ -79,7 +79,7 @@ export function SpecimenCard({ p, no, needs, dark = false, compact = false }: { 
           {p.dosage_instructions && !compact && <span className="line-clamp-3"><span className="text-ink-soft">How to take:</span> {p.dosage_instructions}</span>}
           <div className="mt-auto flex flex-col gap-2 pt-2">
             <Link to={`/shop/${p.slug}`} className="inline-flex items-center gap-1.5 font-sans text-[15px] font-medium underline underline-offset-4">Read the full sheet <Icon.arrow className="h-4 w-4" /></Link>
-            <div className="flex gap-2">
+            <div className="flex flex-col gap-1.5 sm:flex-row sm:gap-2">
               <button type="button" onClick={() => setBack(false)} className="min-h-[44px] flex-1 rounded-tag bg-sulfur font-sans text-[15px] text-ink hover:bg-[#d8c73a]">Turn back</button>
               <button type="button" onClick={() => toggleCompare(p.id)} aria-pressed={inCompare} className={`min-h-[44px] rounded-tag border border-ink px-3 font-sans text-[14px] ${inCompare ? "bg-ink text-paper" : "hover:bg-ink/5"}`}>{inCompare ? "On tray" : "Compare"}</button>
             </div>
@@ -89,6 +89,9 @@ export function SpecimenCard({ p, no, needs, dark = false, compact = false }: { 
     </article>
   );
 }
+
+/** "4oz (118ml) Amber Glass Bottle with Dropper" -> "4oz (118ml)": the container is the same for every tincture. */
+const shortSize = (s: string) => s.replace(/\s*Amber Glass Bottle( with Dropper)?/i, "").trim();
 
 /** Small horizontal label used in cart rows, search results, compare tray. */
 export function MiniPlate({ p, size = 72 }: { p: Product; size?: number }) {

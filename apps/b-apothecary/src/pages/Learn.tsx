@@ -71,7 +71,7 @@ export default function Learn() {
                     <Reveal key={c.id} delay={(i % 2) * 0.04}>
                       <Link to={`/shop?condition=${c.slug}`} className="tile flex min-h-[96px] items-center justify-between gap-3 rounded-[22px] p-5" style={{ background: p.tint }}>
                         <span className="flex flex-col">
-                          <span className="text-[19px] leading-tight">{c.name}</span>
+                          <span className="text-[19px] leading-tight">{c.name.replace(/\s*&\s*/g, " and ")}</span>
                           <span className="text-[14px] text-moss">{NEED_SHORT[c.slug] ?? ""}</span>
                         </span>
                         <span className="tile-img grid h-10 w-10 shrink-0 place-items-center rounded-full text-white" style={{ background: p.solid }}><Icon name="arrow" size={16} /></span>

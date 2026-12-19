@@ -44,7 +44,7 @@ export default function School() {
             ["Curriculum", `${PART1.length} + ${PART2.length} modules`],
             ["Intake and fees", "On enquiry"],
           ].map(([k, v]) => (
-            <li key={k} className="bg-green p-5"><span className="block text-[12px] uppercase tracking-[0.16em] text-gold">{k}</span><span className="mt-1 block font-serif text-[24px] leading-tight">{v}</span></li>
+            <li key={k} className="bg-green p-4 sm:p-5"><span className="block text-[12px] uppercase tracking-[0.16em] text-gold">{k}</span><span className="mt-1 block font-serif text-[21px] leading-tight sm:text-[24px]">{v}</span></li>
           ))}
         </ul>
       </section>

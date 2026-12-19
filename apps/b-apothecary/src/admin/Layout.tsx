@@ -66,7 +66,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       </Link>
       <nav aria-label="Admin sections" className="flex-1 overflow-y-auto px-3 pb-4">
         {adminNav.map((g) => (
-          <div key={g.group} className="mt-3">
+          <div key={g.group} className="mt-2.5">
             <p className="m-0 flex items-center gap-2 px-2 pb-1 text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">
               <span aria-hidden className="inline-block h-2 w-2 rounded-full" style={{ background: GROUP_COLOUR[g.group] }} />{g.group}
             </p>
@@ -76,7 +76,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 return (
                   <li key={it.path}>
                     <NavLink to={it.path} end={it.path === "/admin"} onClick={onNavigate} title={it.hint}
-                      className={({ isActive }) => cx("group relative flex min-h-[38px] items-center gap-2.5 rounded-xl px-2.5 text-[15px] no-underline transition-colors", isActive ? "bg-cream font-medium text-deep" : "text-moss hover:bg-[#f7f3ee] hover:text-deep")}
+                      className={({ isActive }) => cx("group relative flex min-h-[36px] items-center gap-2.5 rounded-xl px-2.5 text-[15px] no-underline transition-colors", isActive ? "bg-cream font-medium text-deep" : "text-moss hover:bg-[#f7f3ee] hover:text-deep")}
                       style={({ isActive }) => (isActive ? { boxShadow: `inset 3px 0 0 ${GROUP_COLOUR[g.group]}` } : undefined)}>
                       <span style={{ color: GROUP_COLOUR[g.group] }}><NavIcon path={it.path} /></span>
                       <span className="flex-1">{it.label}</span>
@@ -140,7 +140,7 @@ function CommandSearch() {
           else if (e.key === "Enter" && hits[i]) { e.preventDefault(); go(hits[i]); }
           else if (e.key === "Escape") { setOpen(false); }
         }}
-        placeholder="Search orders, products, customers…" className="min-h-[42px] w-full rounded-full border border-[#d6cfc4] bg-white pl-10 pr-14 text-[15px] text-deep outline-none placeholder:text-[#8d9a92] focus:border-leaf focus:ring-2 focus:ring-leaf/25" />
+        placeholder={window.innerWidth < 640 ? "Search the admin…" : "Search orders, products, customers…"} className="min-h-[42px] w-full rounded-full border border-[#d6cfc4] bg-white pl-10 pr-4 sm:pr-14 text-[15px] text-deep outline-none placeholder:text-[#8d9a92] focus:border-leaf focus:ring-2 focus:ring-leaf/25" />
       <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-line bg-cream px-1.5 font-mono text-[11px] text-muted sm:block">Ctrl K</kbd>
       {open && hits.length > 0 && (
         <ul id={lid} role="listbox" aria-label="Search results" className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 m-0 max-h-[60vh] list-none overflow-y-auto rounded-2xl border border-line bg-white p-1.5 shadow-xl">
@@ -160,7 +160,7 @@ function CommandSearch() {
 function ToastHost() {
   const { toast, dismiss } = useAdmin();
   return (
-    <div role="status" aria-live="polite" className="pointer-events-none fixed bottom-4 left-4 right-4 z-[90] flex justify-center sm:left-auto sm:right-6 sm:justify-end">
+    <div role="status" aria-live="polite" className="pointer-events-none fixed bottom-[72px] left-4 right-4 z-[90] flex justify-center sm:left-auto sm:right-6 sm:justify-end">
       {toast && (
         <div key={toast.id} className="toast-in pointer-events-auto flex max-w-[420px] items-start gap-3 rounded-2xl bg-deep px-4 py-3 text-white shadow-2xl">
           <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15"><Icon name="check" size={15} /></span>
@@ -214,9 +214,9 @@ export function AdminLayout() {
           </div>
         </header>
         <div className="no-print border-b border-[#efdcae] bg-[#fcf3df] px-4 py-1.5 text-[13px] text-[#6b4700] sm:px-6 lg:px-8">
-          <span className="font-semibold">Preview.</span> {SAMPLE_NOTICE}
+          <span className="font-semibold">Preview.</span> {SAMPLE_NOTICE} <span className="whitespace-nowrap">All dates and times are St Lucia time.</span>
         </div>
-        <main id="admin-main" tabIndex={-1} className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 outline-none sm:px-6 lg:px-8 lg:py-8">
+        <main id="admin-main" tabIndex={-1} className="mx-auto w-full max-w-[1400px] flex-1 px-4 pb-28 pt-6 outline-none sm:px-6 lg:px-8 lg:pt-8">
           <Outlet />
         </main>
       </div>

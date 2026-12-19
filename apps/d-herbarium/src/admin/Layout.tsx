@@ -179,7 +179,7 @@ export default function AdminLayout() {
         </div>
       )}
       <div className="lg:pl-[232px]">
-        <div className="border-b border-[#9a8a12]/40 bg-sulfur-soft/70 px-4 py-1.5 text-center font-mono text-[11.5px] leading-[1.5] text-ink sm:px-6" role="note">{SAMPLE_NOTICE}</div>
+        <div className="border-b border-[#9a8a12]/40 bg-sulfur-soft/70 px-4 py-1.5 text-center font-mono text-[11.5px] leading-[1.5] text-ink sm:px-6" role="note">{SAMPLE_NOTICE} <span className="whitespace-nowrap">All dates and times are St Lucia time.</span></div>
         <header className="sticky top-0 z-50 border-b border-ink/20 bg-ash/95 backdrop-blur">
           <div className="flex min-h-[60px] items-center gap-3 px-4 sm:px-6">
             <button type="button" onClick={() => setDrawer(true)} className="grid h-10 w-10 shrink-0 place-items-center rounded-tag border border-ink/30 lg:hidden" aria-label="Open menu" aria-expanded={drawer} aria-controls="admin-drawer"><Icon.menu className="h-5 w-5" /></button>
@@ -200,7 +200,7 @@ export default function AdminLayout() {
             </div>
           </div>
         </header>
-        <main id="admin-main" ref={main} tabIndex={-1} className="mx-auto w-full max-w-[1400px] px-4 py-6 outline-none sm:px-6 lg:py-8">
+        <main id="admin-main" ref={main} tabIndex={-1} className="mx-auto w-full max-w-[1400px] px-4 pb-24 pt-6 outline-none sm:px-6 lg:pt-8">
           <Outlet />
         </main>
       </div>

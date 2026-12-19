@@ -177,8 +177,8 @@ export function ProductCard({ p, eager, compact, onAdd }: { p: Product; eager?: 
               <span className="h-2.5 w-2.5 rounded-full" style={{ background: color }} aria-hidden="true" />{use}
             </span>
           )}
-          <h3 className={`m-0 font-serif leading-[1.02] ${compact ? "text-[24px]" : "text-[26px] sm:text-[28px]"}`}>{p.name}</h3>
-          {stats && <span className="flex items-center gap-1.5 text-[13px] text-ink-soft"><Stars value={stats.avg} size={13} tone="green" /> {stats.count} review{stats.count === 1 ? "" : "s"}</span>}
+          <h3 className={`m-0 text-balance font-serif leading-[1.05] ${compact ? "text-[21px] sm:text-[24px]" : "text-[23px] sm:text-[28px]"}`}>{p.name}</h3>
+          {stats && <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[13px] text-ink-soft"><Stars value={stats.avg} size={13} tone="green" /> <span className="whitespace-nowrap">{stats.count} review{stats.count === 1 ? "" : "s"}</span></span>}
           <span className="mt-auto flex min-h-[48px] items-center gap-2 pr-14 text-[16px]">
             <span className="font-medium text-green">{formatPrice(p)}</span>
             {off && orig ? <s className="hidden text-[14px] text-ink-mute sm:inline">{currency === "XCD" ? "EC$" : "US$"}{Number(orig).toFixed(2)}</s> : null}

@@ -123,3 +123,6 @@ input[type="range"].range::-moz-range-thumb { width: 26px; height: 26px; border:
   header, footer, .no-print { display: none !important; }
   body, html { background: #fff; color: #000; }
 }
+
+/* The menu and search overlays carry their own WhatsApp action: hide the floating chat button behind them (one floating element, review S8). */
+body.mk-overlay-open .chat-entry { display: none; }

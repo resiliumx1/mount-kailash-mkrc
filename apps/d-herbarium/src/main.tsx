@@ -1,7 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter, HashRouter } from "react-router-dom";
-import { StoreProvider } from "@shared/lib/store";
 import App from "./App";
 import "./index.css";
 import PreviewSwitcher from "@shared/components/PreviewSwitcher";
@@ -20,9 +19,8 @@ const Router = import.meta.env.VITE_HASH_ROUTER ? HashRouter : BrowserRouter;
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <Router>
-      <StoreProvider>
-        <App />
-      </StoreProvider>
+      {/* StoreProvider (live catalogue + cart) wraps the public site only, inside App, so the admin makes no Supabase calls. */}
+      <App />
       <PreviewSwitcher />
     </Router>
   </React.StrictMode>,

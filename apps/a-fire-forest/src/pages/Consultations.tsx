@@ -51,7 +51,7 @@ export default function Consultations() {
           {consultFormats.map((c) => {
             const online = c.id === "online";
             return (
-              <div key={c.id} className={`flex flex-col gap-4 rounded-[28px] p-7 sm:p-9 ${online ? "bg-char" : "bg-moss"}`}>
+              <div key={c.id} className={`flex flex-col gap-4 rounded-[28px] p-6 sm:p-9 ${online ? "bg-char" : "bg-moss"}`}>
                 <span className="flex items-center gap-2 text-[15px] text-ember">{online ? <IVideo size={18} /> : <IPin size={18} />}{online ? "Book on this page" : "Arranged with the team"}</span>
                 <h3 className="m-0 text-[clamp(28px,2.8vw,38px)] font-light leading-tight">{c.title}</h3>
                 <p className="m-0 text-[17px] leading-relaxed text-body">{c.body}</p>
@@ -91,7 +91,7 @@ export default function Consultations() {
                 ))}
               </div>
               <p className="m-0 mt-6 text-[15px] text-stone">Sessions booked here are held online by video; joining details arrive by email once your booking is confirmed. For an in-person visit in Saint Lucia, message the team on WhatsApp.</p>
-              <div className="mt-8"><button type="button" disabled={!sid} onClick={() => go(1)} className="btn-ember min-h-[54px] rounded-full px-8 text-[17px] font-medium">Choose a time →</button></div>
+              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2"><button type="button" disabled={!sid} aria-describedby={!sid ? "pick-first" : undefined} onClick={() => go(1)} className="btn-ember min-h-[54px] rounded-full px-8 text-[17px] font-medium">Choose a time →</button>{!sid && <span id="pick-first" className="text-[15px] text-ash">Select a session above first.</span>}</div>
             </div>
           )}
 

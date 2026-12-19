@@ -8,10 +8,14 @@ export const cx = (...a: (string | false | null | undefined)[]) => a.filter(Bool
 export { usd, xcd };
 export const money = (n: number) => usd(n);
 export const both = (n: number) => `${usd(n)} · ${xcd(n)}`;
+/** Every admin date and time is shown in Saint Lucia time (UTC−4, no daylight saving). */
+export const TZ = "America/St_Lucia";
+/** YYYY-MM-DD of an instant, as the calendar day in Saint Lucia. */
+export const stlDay = (iso: string | Date) => new Date(iso).toLocaleDateString("en-CA", { timeZone: TZ });
 export const fdate = (iso: string | null | undefined, withTime = false) => {
   if (!iso) return "—";
   const d = new Date(iso.length === 10 ? iso + "T12:00:00Z" : iso);
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", ...(withTime ? { hour: "2-digit", minute: "2-digit" } : {}) });
+  return d.toLocaleString("en-GB", { timeZone: TZ, day: "numeric", month: "short", year: "numeric", ...(withTime ? { hour: "2-digit", minute: "2-digit" } : {}) });
 };
 export const human = (s: string) => s.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
@@ -91,9 +95,9 @@ export function Panel({ title, children, actions, className, pad = true, id }: {
 }
 export function Stat({ label, value, note, tone }: { label: string; value: ReactNode; note?: ReactNode; tone?: Tone }) {
   return (
-    <div className="rounded-xl border border-[#e2d9cb] bg-[#fdfbf8] p-4">
+    <div className="min-w-0 rounded-xl border border-[#e2d9cb] bg-[#fdfbf8] p-3.5 sm:p-4">
       <p className="text-[13px] text-ink-mute">{label}</p>
-      <p className={cx("mt-1 text-[24px] font-medium tabular-nums", tone === "bad" ? "text-[#8f2f22]" : tone === "warn" ? "text-[#7a5415]" : "text-green")}>{value}</p>
+      <p className={cx("mt-1 break-words text-[clamp(18px,5vw,24px)] font-medium leading-tight tabular-nums sm:text-[24px]", tone === "bad" ? "text-[#8f2f22]" : tone === "warn" ? "text-[#7a5415]" : "text-green")}>{value}</p>
       {note && <p className="mt-1 text-[12.5px] leading-snug text-ink-mute">{note}</p>}
     </div>
   );
@@ -156,7 +160,7 @@ export function Check({ label, checked, onChange, className }: { label: ReactNod
 export function FilterBox({ value, onChange, placeholder = "Filter this list" }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
   const id = useId();
   return (
-    <label htmlFor={id} className="relative flex min-w-[200px] flex-1 items-center sm:max-w-[300px]">
+    <label htmlFor={id} className="relative flex min-w-[200px] flex-1 items-center sm:max-w-[340px]">
       <span className="sr-only">Filter this list</span>
       <span className="pointer-events-none absolute left-3 text-ink-mute">{Ico.search()}</span>
       <input id={id} type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className={cx(inputCls, "pl-9")} />

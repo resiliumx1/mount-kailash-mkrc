@@ -2,7 +2,7 @@ import { useState } from "react";
 import { customerById, TODAY, usd } from "@shared/admin/sample";
 import type { Booking } from "@shared/admin/sample";
 import { useAdmin } from "../store";
-import { Btn, Chip, Confirm, DataTable, Dialog, Input, Notice, PageHead, RowLink, ViewTabs, fmtDate, useDialog, useParam, type Col } from "../ui";
+import { Btn, Chip, Confirm, DataTable, Dialog, Input, Notice, PageHead, RowLink, ViewTabs, fmtDate, fmtTime, useDialog, useParam, type Col } from "../ui";
 
 const VIEWS: { v: string; label: string; test: (b: Booking) => boolean }[] = [
   { v: "upcoming", label: "Upcoming", test: (b) => new Date(b.start) >= TODAY && (b.status === "confirmed" || b.status === "pending_payment") },
@@ -23,10 +23,9 @@ export default function Consultations() {
   const rows = all.filter(v.test);
   const name = (b: Booking) => customerById(b.customerId).name;
   const cols: Col<Booking>[] = [
-    { key: "when", label: "When", sort: (b) => b.start, cell: (b) => <span className="font-mono text-[12.5px]">{fmtDate(b.start, true)}</span> },
-    { key: "client", label: "Client", sort: name, cell: (b) => <RowLink to={`/admin/customers/${b.customerId}`}>{name(b)}</RowLink> },
-    { key: "svc", label: "Session", cell: (b) => <span className="block max-w-[260px] whitespace-normal text-[13.5px]">{b.title}<span className="block font-mono text-[11.5px] text-ink-mute">{b.packageSession ?? "Single session"}</span></span> },
-    { key: "mode", label: "Mode", cell: (b) => <span className="text-[13.5px]">{b.mode}</span> },
+    { key: "when", label: "When", sort: (b) => b.start, cell: (b) => <span className="block font-mono text-[12.5px] leading-snug">{fmtDate(b.start)}<span className="block text-ink-soft">{fmtTime(b.start)}</span></span> },
+    { key: "client", label: "Client and mode", sort: name, cell: (b) => <RowLink to={`/admin/customers/${b.customerId}`} sub={b.mode}>{name(b)}</RowLink> },
+    { key: "svc", label: "Session", cell: (b) => <span className="block max-w-[220px] whitespace-normal text-[13.5px] leading-snug">{b.title}<span className="block font-mono text-[11.5px] text-ink-mute">{b.packageSession ?? "Single session"}</span></span> },
     { key: "pay", label: "Payment", sort: (b) => b.paidUsd, cell: (b) => b.paidUsd >= b.amountUsd ? <Chip tone="good">Paid {usd(b.paidUsd)}</Chip> : <Chip tone="warn">Owes {usd(b.amountUsd - b.paidUsd)}</Chip> },
     { key: "st", label: "Status", sort: (b) => b.status, cell: (b) => <Chip status={b.status}>{b.status.replace(/_/g, " ")}</Chip> },
     ...(view === "upcoming" ? [{ key: "video", label: "Video link", cell: (b: Booking) => links[b.id] ? <Chip tone="good">Link ready</Chip> : <Btn small onClick={() => { setLinks({ ...links, [b.id]: true }); done(`Created video room for consultation with ${name(b)}`); }}>Create video room</Btn> } as Col<Booking>] : []),

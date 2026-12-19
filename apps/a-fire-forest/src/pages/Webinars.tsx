@@ -13,7 +13,9 @@ const CATS: { id: string; label: string; desc: string }[] = [
   { id: "detox", label: "Detox", desc: "Cleansing, colon health and full-body detox." },
   { id: "general", label: "General", desc: "General wellness topics and live Q&A sessions." },
 ];
-const clean = (t: string) => t.replace(/^Copy of /i, "").replace(/Priest Kailash Student Testi.*/i, "Student testimony");
+/** Tidy YouTube titles for display: the typo "Hononorable", doubled spaces, "Copy of", and "'s Zoom Meeting" recordings. */
+const clean = (t: string) => t.replace(/^Copy of /i, "").replace(/Priest Kailash Student Testi.*/i, "Student testimony")
+  .replace(/Hononorable/g, "Honourable").replace(/'s Zoom Meeting$/i, ": live session replay").replace(/\s{2,}/g, " ").trim();
 const thumb = (w: Webinar) => w.thumbnail_url || `https://i.ytimg.com/vi/${w.youtube_video_id}/hqdefault.jpg`;
 const isNew = (w: Webinar) => !!w.published_at && Date.now() - new Date(w.published_at).getTime() < 30 * 864e5;
 const month = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "");

@@ -93,7 +93,7 @@ export default function Home() {
       <section className="mx-auto max-w-[1320px] px-site pb-28">
         <SectionHead title="Made this season" link="Best sellers" to={shopLinks.bestSellers} />
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {featured.map((p, i) => <Reveal key={p.id} delay={(i % 4) as 0 | 1 | 2 | 3}><ProductCard p={p} /></Reveal>)}
+          {featured.map((p, i) => <Reveal key={p.id} className="h-full" delay={(i % 4) as 0 | 1 | 2 | 3}><ProductCard p={p} /></Reveal>)}
         </div>
       </section>
 
@@ -116,6 +116,8 @@ export default function Home() {
       <section className="relative flex min-h-[640px] items-end overflow-hidden">
         <FireBackdrop src={media.gardenTourWide} alt="Priest Kailash leading a group outside the cabins" heat={false} variant={2}
           overlay="linear-gradient(90deg, rgba(13,18,14,0.9) 0%, rgba(13,18,14,0.45) 55%, rgba(13,18,14,0.1) 100%), linear-gradient(0deg, rgba(13,18,14,.7), transparent 50%)" />
+        {/* On a phone the copy runs the full width, over the light right-hand side of the photo: darken it evenly (contrast, D4). */}
+        <div aria-hidden="true" className="absolute inset-0 bg-night/60 sm:hidden" />
         <div className="px-site relative flex max-w-[680px] flex-col gap-5 py-16">
           <Eyebrow>Retreats</Eyebrow>
           <h2 className="m-0 text-[clamp(44px,5vw,80px)] font-light leading-[0.95]">Stay on the mountain.</h2>

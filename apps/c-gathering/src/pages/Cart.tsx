@@ -11,7 +11,7 @@ export default function Cart() {
   useTitle("Your cart | Mount Kailash");
   const { lines, count, subtotal, format, price, setQty, remove, currency } = useStore();
   const products = useProducts();
-  const suggestions = products.filter((p) => p.is_featured && !lines.some((l) => l.productId === p.id)).slice(0, 4);
+  const suggestions = products.filter((p) => p.is_featured && p.product_type !== "book" && !lines.some((l) => l.productId === p.id)).slice(0, 4);
   const other = currency === "XCD" ? `US$${lines.reduce((s, l) => s + (l.product.price_usd ?? 0) * l.quantity, 0).toFixed(2)}` : `EC$${lines.reduce((s, l) => s + (l.product.price_xcd ?? 0) * l.quantity, 0).toFixed(2)}`;
 
   if (!lines.length) {
@@ -72,8 +72,7 @@ export default function Cart() {
         <aside className="lg:sticky lg:top-[92px] lg:self-start">
           <div className="on-cream rounded-[28px] bg-cream p-7 text-green sm:p-8">
             <h2 className="m-0 font-serif text-[34px]">Order summary</h2>
-            <dl className="m-0 mt-6 grid gap-3 text-[16px]">
-              <div className="flex justify-between"><dt>Subtotal</dt><dd className="m-0">{format(subtotal)}</dd></div>
+            <dl className="m-0 mt-5 grid gap-3 text-[16px]">
               <div className="flex justify-between gap-4 text-ink-soft"><dt>Delivery</dt><dd className="m-0 text-right">Chosen at checkout</dd></div>
               <div className="mt-2 flex items-end justify-between border-t border-green/15 pt-4"><dt className="font-serif text-[26px]">Subtotal</dt><dd className="m-0 text-right"><span className="block font-serif text-[34px] leading-none">{format(subtotal)}</span><span className="text-[14px] text-ink-soft">about {other}</span></dd></div>
             </dl>

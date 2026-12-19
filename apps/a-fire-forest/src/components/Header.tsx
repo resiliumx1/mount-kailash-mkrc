@@ -102,7 +102,7 @@ export default function Header({ overHero }: { overHero: boolean }) {
   const loc = useLocation();
   useEffect(() => { const f = () => setScrolled(scrollY > 40); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
   useEffect(() => { setMenu(false); setMore(false); }, [loc.pathname]);
-  useEffect(() => { document.body.style.overflow = menu || search ? "hidden" : ""; }, [menu, search]);
+  useEffect(() => { document.body.style.overflow = menu || search ? "hidden" : ""; document.body.classList.toggle("mk-overlay-open", menu || search); }, [menu, search]);
   const solid = scrolled || !overHero || menu;
   const moreActive = MORE.some((m) => loc.pathname.startsWith(m.to));
 
@@ -148,7 +148,7 @@ export default function Header({ overHero }: { overHero: boolean }) {
 
       {menu && (
         <div id="mobile-menu" className="fadein fixed inset-0 z-40 overflow-y-auto bg-night pt-[76px] xl:hidden">
-          <div className="px-site flex min-h-full flex-col pb-10">
+          <div className="px-site flex min-h-full flex-col pb-24">
             <ul className="m-0 list-none border-t border-line p-0">
               {[{ to: "/", label: "Home" }, ...NAV, ...MORE].map((n, i) => (
                 <li key={n.to} className="fade border-b border-line" style={{ animationDelay: `${i * 0.035}s` }}>

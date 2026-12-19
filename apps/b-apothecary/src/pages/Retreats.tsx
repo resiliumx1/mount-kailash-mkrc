@@ -63,7 +63,7 @@ export default function Retreats() {
       <section className="wrap py-20">
         <Reveal className="grid gap-6 lg:grid-cols-[1fr_2fr]">
           <p className="eyebrow m-0 pt-3" style={{ color: C.ink }}>What is a Mount Kailash healing retreat?</p>
-          <p className="m-0 text-[clamp(24px,2.6vw,36px)] leading-[1.3] tracking-[-0.01em]">A seven-night wellness stay at our rainforest venue in Soufrière, in the volcanic south-west of Saint Lucia. Guests follow a guided traditional wellness medicine protocol with daily herbal feasts, steams, plant walks and a one-to-one consultation with Rt. Hon. Priest Kailash K. Leonce, paced for first-timers and seasoned wellness travellers alike.</p>
+          <p className="m-0 text-[clamp(20px,2.6vw,36px)] leading-[1.35] tracking-[-0.01em]">A seven-night wellness stay at our rainforest venue in Soufrière, in the volcanic south-west of Saint Lucia. Guests follow a guided traditional wellness medicine protocol with daily herbal feasts, steams, plant walks and a one-to-one consultation with Rt. Hon. Priest Kailash K. Leonce, paced for first-timers and seasoned wellness travellers alike.</p>
         </Reveal>
       </section>
 
@@ -82,7 +82,7 @@ export default function Retreats() {
                   <span className="chip" style={{ color: p.c.ink, borderColor: p.c.ink }}>{p.kicker}</span>
                   <h3 className="m-0 text-[clamp(30px,3vw,42px)] font-normal leading-[1.02] tracking-[-0.02em]">{p.title}</h3>
                   <p className="m-0 text-[17px] leading-relaxed text-moss">{p.text}</p>
-                  <div className="flex flex-col"><span className="text-[30px]">{p.price}</span><span className="text-[15px] text-muted">{p.sub}</span></div>
+                  <div className="flex flex-col"><span className="text-[26px] leading-tight sm:text-[30px]">{p.price}</span><span className="text-[15px] text-muted">{p.sub}</span></div>
                   <ul className="m-0 grid list-none gap-x-6 gap-y-2 p-0 sm:grid-cols-2">
                     {p.includes.map((x) => <li key={x} className="flex gap-2 text-[16px]"><Icon name="check" size={18} className="mt-0.5 flex-none" stroke={2.2} />{x}</li>)}
                   </ul>
@@ -97,7 +97,7 @@ export default function Retreats() {
       {/* where you stay + essentials */}
       <section className="wrap pb-20" aria-labelledby="stay-h">
         <SectionHead kicker="Where you stay" title={<span id="stay-h">The venue, the rooms and the facts</span>} c={C}
-          lede={<>Retreats are held at our rainforest venue in <b className="font-medium">{retreatTerms.venue}</b>. Our registered centre and office is in {retreatTerms.office}. They are two different places.</>} />
+          lede={<>Retreats are held at our rainforest venue in <b className="font-medium">{retreatTerms.venue.replace(/ \(.*\)$/, "")}</b>. Our registered centre and office is in {retreatTerms.office.replace(/ \(.*\)$/, "")}. They are two different places.</>} />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {[
             { src: shownFood?.image_url ?? sm(media.kitchenChefsPatties), alt: "A retreat meal", label: "Dining" },

@@ -7,12 +7,17 @@ import { Icon } from "@/components/ui";
 import { useAdmin } from "./store";
 
 /* ---------- formatting ---------- */
+/** Every date and time in the admin is shown in Saint Lucia time (the header says so once). */
+export const TZ = "America/St_Lucia";
 export const fmtDate = (iso: string | null | undefined, withTime = false) => {
   if (!iso) return "–";
+  // Date-only values (YYYY-MM-DD) are anchored at midday UTC so they never slip a day in St Lucia (UTC-4).
   const d = new Date(iso.length === 10 ? iso + "T12:00:00Z" : iso);
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", ...(withTime ? { hour: "2-digit", minute: "2-digit", timeZone: "America/St_Lucia" } : { timeZone: "UTC" }) });
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: TZ, ...(withTime ? { hour: "2-digit", minute: "2-digit" } : {}) });
 };
-export const fmtTime = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "America/St_Lucia" });
+export const fmtTime = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: TZ });
+/** YYYY-MM-DD of an instant, as the calendar day in Saint Lucia. */
+export const lcDay = (iso: string | Date) => new Date(iso).toLocaleDateString("en-CA", { timeZone: TZ });
 export const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 export { usd, xcd };
 
@@ -72,7 +77,7 @@ export function Stat({ label, value, note, tone }: { label: string; value: React
   return (
     <Card className="p-4">
       <p className="tag-mono text-ink-soft">{label}</p>
-      <p className={`mt-1.5 font-display text-[28px] leading-none ${tone === "bad" ? "text-seal" : tone === "good" ? "text-moss" : ""}`}>{value}</p>
+      <p className={`mt-1.5 break-words font-display text-[clamp(22px,6vw,28px)] leading-none tabular-nums ${tone === "bad" ? "text-seal" : tone === "good" ? "text-moss" : ""}`}>{value}</p>
       {note && <p className="mt-2 text-[13px] leading-snug text-ink-soft">{note}</p>}
     </Card>
   );
@@ -186,6 +191,8 @@ export function FilterInput({ value, onChange, label = "Filter this list", place
 }
 
 /* ---------- data table ---------- */
+/** First column stays put while a wide table scrolls sideways (phones, narrow windows). */
+const STICKY = "sticky left-0 z-[1] shadow-[1px_0_0_rgba(29,42,34,.12)] lg:static lg:shadow-none";
 export type Col<T> = { key: string; label: ReactNode; cell: (r: T) => ReactNode; sort?: (r: T) => string | number; right?: boolean; className?: string; srLabel?: string };
 export function DataTable<T>({ rows, cols, rowKey, caption, empty = "Nothing matches these filters.", select, initialSort, rowClass, pageSize }: {
   rows: T[]; cols: Col<T>[]; rowKey: (r: T) => string; caption: string; empty?: ReactNode;
@@ -221,7 +228,7 @@ export function DataTable<T>({ rows, cols, rowKey, caption, empty = "Nothing mat
                 const active = sort?.key === c.key;
                 return (
                   <th key={c.key} scope="col" aria-sort={active ? (sort!.dir === 1 ? "ascending" : "descending") : undefined}
-                    className={`whitespace-nowrap px-2.5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[.07em] text-ink-soft ${c.right ? "text-right" : "text-left"}`}>
+                    className={`whitespace-nowrap px-2.5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[.07em] text-ink-soft ${c.right ? "text-right" : "text-left"} ${!select && c.key === cols[0].key ? STICKY + " bg-paper" : ""}`}>
                     {c.sort ? (
                       <button type="button" onClick={() => setSort({ key: c.key, dir: active && sort!.dir === 1 ? -1 : 1 })} className={`inline-flex items-center gap-1 uppercase hover:text-ink ${active ? "text-ink" : ""}`}>
                         {c.label}<span aria-hidden className="text-[10px]">{active ? (sort!.dir === 1 ? "▲" : "▼") : "↕"}</span>
@@ -241,7 +248,7 @@ export function DataTable<T>({ rows, cols, rowKey, caption, empty = "Nothing mat
                   {select && (
                     <td className="px-3 py-2.5"><input type="checkbox" aria-label={`Select ${select.label(r)}`} checked={select.selected.has(id)} onChange={(e) => { const n = new Set(select.selected); e.target.checked ? n.add(id) : n.delete(id); select.set(n); }} className="h-4 w-4 accent-canopy" /></td>
                   )}
-                  {cols.map((c) => <td key={c.key} className={`h-[52px] whitespace-nowrap px-2.5 py-2 align-middle ${c.right ? "text-right" : ""} ${c.className ?? ""}`}>{c.cell(r)}</td>)}
+                  {cols.map((c, ci) => <td key={c.key} className={`h-[52px] whitespace-nowrap px-2.5 py-2 align-middle ${c.right ? "text-right" : ""} ${!select && ci === 0 ? STICKY + " bg-card" : ""} ${c.className ?? ""}`}>{c.cell(r)}</td>)}
                 </tr>
               );
             })}

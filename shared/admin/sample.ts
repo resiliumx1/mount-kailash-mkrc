@@ -23,7 +23,12 @@ const int = (lo: number, hi: number) => lo + Math.floor(rnd() * (hi - lo + 1));
 const round2 = (n: number) => Math.round(n * 100) / 100;
 /** "Today" for the preview, fixed so every direction shows the same numbers. */
 export const TODAY = new Date("2026-12-16T15:00:00Z");
-const daysAgo = (d: number, h = int(8, 20)) => new Date(TODAY.getTime() - d * 86400000 - (24 - h) * 3600000).toISOString();
+/** A time d days ago during Saint Lucia business hours (8:00 to 19:59 local, UTC-4). */
+const daysAgo = (d: number, h = int(8, 19)) => {
+  const t = new Date(TODAY.getTime() - d * 86400000);
+  t.setUTCHours(h + 4, int(0, 59), 0, 0);
+  return (t > TODAY ? new Date(t.getTime() - 86400000) : t).toISOString();
+};
 const daysAhead = (d: number) => new Date(TODAY.getTime() + d * 86400000).toISOString();
 
 // ---------- catalogue (real) ----------

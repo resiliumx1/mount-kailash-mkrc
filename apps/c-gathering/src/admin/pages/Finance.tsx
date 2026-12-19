@@ -37,7 +37,7 @@ export function PaymentPlans() {
       <PageHead title="Payment plans" lede="Plans are split by status, so paid-up plans never sit next to plans that still owe money." actions={<TestToggle />} />
       <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {buckets.map(({ b, xs }) => (
-          <Stat key={b} label={b === "current" ? "Not yet due" : `${b} days overdue`} value={usd(xs.reduce((t, p) => t + planBalance(p), 0))} note={`${xs.length} plan${xs.length === 1 ? "" : "s"}`} tone={b === "current" ? undefined : b === "1-30" ? "warn" : "bad"} />
+          <Stat key={b} label={b === "current" ? "Not yet due" : `${b} days overdue`} value={usd(xs.reduce((t, p) => t + planBalance(p), 0))} note={`${xs.length} plan${xs.length === 1 ? "" : "s"}`} tone={b === "current" || xs.length === 0 ? undefined : b === "1-30" ? "warn" : "bad"} />
         ))}
       </div>
       <QueryTabs param="status" label="Plan status" tabs={PLAN_TABS.map((t) => ({ value: t, label: t[0].toUpperCase() + t.slice(1), count: plans.filter((p) => p.status === t).length }))} />
@@ -48,7 +48,7 @@ export function PaymentPlans() {
             const c = customerById(p.customerId);
             return (
               <tr key={p.id} className={tr}>
-                <td className={td}><button type="button" onClick={() => setOpenId(p.id)} className="text-left font-medium text-green underline-offset-4 hover:underline">{c.name}</button>{p.isTest && <span className="ml-2"><Chip tone="neutral">Test</Chip></span>}</td>
+                <td className={td}><button type="button" onClick={() => setOpenId(p.id)} className="whitespace-nowrap text-left font-medium text-green underline-offset-4 hover:underline">{c.name}</button>{p.isTest && <span className="ml-2"><Chip tone="neutral">Test</Chip></span>}</td>
                 <td className={cx(td, "text-ink-soft")}>{p.item}</td><td className={td}>{p.kind}</td>
                 <td className={cx(td, "text-right")}>{usd(p.totalUsd)}</td><td className={cx(td, "text-right")}>{usd(p.paidUsd)}</td>
                 <td className={cx(td, "text-right font-medium")}>{usd(planBalance(p))}</td>

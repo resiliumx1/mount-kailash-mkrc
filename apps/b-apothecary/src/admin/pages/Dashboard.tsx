@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { kpis, tasks, weeklyRevenue, type Task } from "@shared/admin/model";
 import { TODAY, customerById } from "@shared/admin/sample";
 import { useAdmin, type Data } from "../store";
-import { Chip, PageHeader, Panel, Stat, cx, fmtDate, fmtTime, usd, xcd } from "../ui";
+import { Chip, PageHeader, Panel, Stat, cx, fmtDate, fmtTime, stDayKey, usd, xcd } from "../ui";
 import { Icon } from "../../components/Icon";
 
 const URGENCY: Record<Task["urgency"], { label: string; color: string }> = {
@@ -32,7 +32,7 @@ export default function Dashboard() {
   const change = kpis.revenuePrev30 ? ((kpis.revenue30 - kpis.revenuePrev30) / kpis.revenuePrev30) * 100 : 0;
   const upcoming = data.bookings.filter((b) => new Date(b.start) >= new Date(TODAY.getTime() - 12 * 3600000) && b.status !== "cancelled")
     .sort((a, b) => +new Date(a.start) - +new Date(b.start)).slice(0, 6);
-  const isToday = (iso: string) => new Date(iso).toDateString() === TODAY.toDateString();
+  const isToday = (iso: string) => stDayKey(iso) === stDayKey(TODAY);
   return (
     <>
       <PageHeader title="Today" desc={`${fmtDate(TODAY.toISOString(), { weekday: "long", day: "numeric", month: "long", year: "numeric" })}. What needs doing first, then the numbers.`} />
@@ -67,7 +67,7 @@ export default function Dashboard() {
       </div>
       <p className="mt-2 text-[13px] text-muted">{kpis.note}</p>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+      <div className="mt-6 grid items-start gap-6 xl:grid-cols-[1.4fr_1fr]">
         <Panel title="Revenue per week, last 8 weeks" id="rev">
           <figure className="m-0">
             <div className="flex h-[200px] items-end gap-2 sm:gap-3" aria-hidden>
@@ -86,6 +86,7 @@ export default function Dashboard() {
         </Panel>
         <Panel title="Today and upcoming bookings" actions={<Link to="/admin/calendar" className="text-[14px] text-leaf underline underline-offset-2">Open calendar</Link>} pad={false} id="bk">
           <ul className="m-0 list-none p-0">
+            {!upcoming.length && <li className="px-5 py-8 text-center text-muted">No bookings coming up.</li>}
             {upcoming.map((b) => (
               <li key={b.id} className="flex items-center gap-3 border-b border-line px-4 py-3 last:border-0 sm:px-5">
                 <span className="w-[64px] shrink-0 text-center">
@@ -96,8 +97,9 @@ export default function Dashboard() {
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[15px]">{b.title}</span>
                   <span className="block truncate text-[13px] text-muted">{b.kind} · {customerById(b.customerId).name} · {b.kind === "Consultation" ? fmtTime(b.start) : `${b.guests} guest${b.guests > 1 ? "s" : ""}`}</span>
+                  <Chip className="mt-1 sm:hidden">{b.status === "pending_payment" ? "Awaiting payment" : b.status === "confirmed" ? "Confirmed" : b.status}</Chip>
                 </span>
-                <Chip>{b.status === "pending_payment" ? "Awaiting payment" : b.status === "confirmed" ? "Confirmed" : b.status}</Chip>
+                <Chip className="hidden sm:inline-flex">{b.status === "pending_payment" ? "Awaiting payment" : b.status === "confirmed" ? "Confirmed" : b.status}</Chip>
               </li>
             ))}
           </ul>

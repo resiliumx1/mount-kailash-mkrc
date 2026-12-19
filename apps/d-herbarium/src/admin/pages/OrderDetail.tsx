@@ -57,7 +57,7 @@ export default function OrderDetail() {
     <>
       <p className="mb-3 text-[14px]"><Link to="/admin/orders" className="inline-flex items-center gap-1.5 underline underline-offset-4"><Icon.back className="h-4 w-4" />All orders</Link></p>
       <PageHead code="No. 01" group="Commerce · Orders" title={`Order ${o.number}`}
-        intro={<>Placed {fmtDate(o.createdAt, true)} (Saint Lucia time) by <Link className="underline underline-offset-4" to={`/admin/customers/${c.id}`}>{c.name}</Link>. {deliveryLabel[o.delivery]}.</>}
+        intro={<>Placed {fmtDate(o.createdAt, true)} by <Link className="underline underline-offset-4" to={`/admin/customers/${c.id}`}>{c.name}</Link>. {deliveryLabel[o.delivery]}.</>}
         actions={<>
           <Link to={`/admin/orders/${o.number}/invoice`} target="_blank" className={btn("line")}><Icon.print className="h-4 w-4" />Print invoice</Link>
           <Link to={`/admin/orders/${o.number}/packing-slip`} target="_blank" className={btn("line")}><Icon.print className="h-4 w-4" />Print packing slip</Link>

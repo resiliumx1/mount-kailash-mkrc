@@ -47,7 +47,7 @@ export default function Pay() {
         <Stamp now rotate={6} className="absolute right-4 top-4 z-[1]">Sample</Stamp>
         <div className="on-dark bg-canopy px-7 py-6 text-paper">
           <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-sulfur">Payment for</p>
-          <p className="mt-1 font-display text-[30px] leading-none">{SAMPLE_NAME}</p>
+          <h1 className="mt-1 font-display text-[30px] leading-none"><span className="sr-only">Make a payment: </span>{SAMPLE_NAME}</h1>
           <p className="mt-1 text-paper/80">{plan.name}</p>
         </div>
         <div className="border-b border-ink/20 px-7 py-6">

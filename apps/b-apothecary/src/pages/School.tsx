@@ -45,16 +45,16 @@ export default function School() {
           {/* A: prospectus */}
           <Reveal>
             <Link to="/school/herbal-physician" className="lift group flex h-full flex-col overflow-hidden rounded-[32px] bg-white" style={{ boxShadow: "inset 0 0 0 1px #e6e0d8" }}>
-              <div className="relative flex aspect-[16/10] flex-col gap-3 overflow-hidden p-6" style={{ background: C.tint }} aria-hidden>
+              <div className="relative flex flex-col gap-3 overflow-hidden p-6 sm:aspect-[16/10]" style={{ background: C.tint }} aria-hidden>
                 <span className="font-mono text-[11px] uppercase tracking-wider" style={{ color: C.ink }}>Prospectus · Level 1</span>
                 <span className="text-[30px] leading-none tracking-[-0.01em]">Herbal Physician programme</span>
-                <div className="mt-auto grid grid-cols-4 gap-1.5 sm:grid-cols-5">
-                  {PART1.slice(0, 15).map((m) => {
+                <div className="mt-auto grid grid-cols-2 gap-1.5 pt-2 sm:grid-cols-4">
+                  {PART1.slice(0, 8).map((m, i) => {
                     const f = FAMILY[m.fam];
                     return (
-                      <span key={m.n} className="flex aspect-[4/3] flex-col justify-between rounded-[10px] bg-white p-1.5 transition-transform duration-300 group-hover:-translate-y-0.5" style={{ transitionDelay: `${m.n * 15}ms` }}>
-                        <span className="h-1.5 w-1.5 rounded-full" style={{ background: f.c.base }} />
-                        <span className="font-mono text-[11px]" style={{ color: f.c.ink }}>{String(m.n).padStart(2, "0")}</span>
+                      <span key={m.n} className={`flex min-h-[64px] flex-col justify-between gap-1 rounded-[12px] bg-white p-2.5 transition-transform duration-300 group-hover:-translate-y-0.5 ${i >= 4 ? "hidden sm:flex" : ""}`} style={{ transitionDelay: `${m.n * 15}ms` }}>
+                        <span className="flex items-center gap-1.5 font-mono text-[11px]" style={{ color: f.c.ink }}><span className="h-1.5 w-1.5 rounded-full" style={{ background: f.c.base }} />{String(m.n).padStart(2, "0")}</span>
+                        <span className="line-clamp-2 text-[13px] leading-[1.2] text-deep">{m.title}</span>
                       </span>
                     );
                   })}
@@ -90,8 +90,21 @@ export default function School() {
           </Reveal>
         </div>
 
-        <Reveal className="mt-12 overflow-x-auto">
-          <table className="w-full min-w-[640px] border-separate border-spacing-0 overflow-hidden rounded-[24px] text-left" style={{ boxShadow: "inset 0 0 0 1px #e6e0d8" }}>
+        <Reveal className="mt-12 flex flex-col gap-3 md:hidden">
+          {(["A · The prospectus", "B · The ascent"] as const).map((v, vi) => (
+            <dl key={v} className="m-0 overflow-hidden rounded-[24px] bg-white" style={{ boxShadow: "inset 0 0 0 1px #e6e0d8" }}>
+              <dt className="bg-cream px-5 py-3.5 text-[17px] font-medium">{v}</dt>
+              {COMPARE.map(([k, a, b]) => (
+                <dd key={k} className="m-0 flex flex-col gap-0.5 border-t border-line px-5 py-3">
+                  <span className="font-mono text-[11px] uppercase tracking-wider" style={{ color: C.ink }}>{k}</span>
+                  <span className="text-[16px]">{vi === 0 ? a : b}</span>
+                </dd>
+              ))}
+            </dl>
+          ))}
+        </Reveal>
+        <Reveal className="mt-12 hidden md:block">
+          <table className="w-full border-separate border-spacing-0 overflow-hidden rounded-[24px] text-left" style={{ boxShadow: "inset 0 0 0 1px #e6e0d8" }}>
             <caption className="sr-only">How the two versions differ</caption>
             <thead>
               <tr className="bg-cream">

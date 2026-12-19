@@ -99,7 +99,7 @@ export function CustomerRecord() {
               <thead><tr>{["Order", "Date", "Total", "Payment", "Fulfilment"].map((h) => <th key={h} scope="col" className={th}>{h}</th>)}</tr></thead>
               <tbody>
                 {r.orders.map((o) => <tr key={o.id}><td className={td}><Link to={`/admin/orders/${o.number}`} className="text-deep underline decoration-line underline-offset-4">{o.number}</Link></td><td className={td}>{fmtDate(o.createdAt)}</td><td className={td}>{usd(o.totalUsd)}</td><td className={td}><Chip>{paymentLabel[o.payment]}</Chip></td><td className={td}><Chip>{fulfilmentLabel[o.fulfilment]}</Chip></td></tr>)}
-                {!r.orders.length && <EmptyRow cols={5}>No orders.</EmptyRow>}
+                {!r.orders.length && <EmptyRow cols={5}>No orders yet.</EmptyRow>}
               </tbody>
             </TableWrap>
           </Panel>

@@ -23,7 +23,7 @@ const CATS: { key: string; label: string; c: Palette; blurb: string }[] = [
 const catOf = (k: string | null) => CATS.find((c) => c.key === k) ?? CATS[CATS.length - 1];
 
 const tidy = (t: string) =>
-  t.replace(/^copy of\s+/i, "").replace(/^.*zoom meeting\s*$/i, "Live session with Priest Kailash").replace(/^Priest Kailash Student Testi.*$/i, "Student testimony").replace(/\s+/g, " ").trim() || "Webinar replay";
+  t.replace(/^copy of\s+/i, "").replace(/^.*zoom meeting\s*$/i, "Live session with Priest Kailash").replace(/^Priest Kailash Student Testi.*$/i, "Student testimony").replace(/\bHononorable\b/gi, "Honourable").replace(/^Rt Honou?rable/i, "Rt. Hon.").replace(/\s+/g, " ").trim() || "Webinar replay";
 const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 function VideoCard({ v, onPlay, i }: { v: Webinar; onPlay: (v: Webinar) => void; i: number }) {

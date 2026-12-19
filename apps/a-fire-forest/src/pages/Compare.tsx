@@ -41,15 +41,17 @@ export default function Compare() {
         <div className="flex gap-2"><button type="button" onClick={clear} className="btn-ghost min-h-[46px] rounded-full px-5 text-[15px]">Clear all</button><button type="button" onClick={() => print()} className="btn-ghost min-h-[46px] rounded-full px-5 text-[15px]">Print</button></div>
       </div>
       <div className="no-scrollbar -mx-[var(--pad)] overflow-x-auto px-[var(--pad)]">
-        <table className="w-full min-w-[720px] border-collapse text-left">
+        {/* Fixed layout (polish): with auto layout one long ingredients list made its column three times wider than the other. */}
+        <table className="w-full table-fixed border-collapse text-left" style={{ minWidth: 140 + items.length * 230 }}>
+          <colgroup><col className="w-[140px] lg:w-[180px]" />{items.map((p) => <col key={p.id} />)}</colgroup>
           <thead><tr>
-            <th scope="col" className="w-[160px] align-bottom text-[14px] font-normal uppercase tracking-[0.14em] text-stone">Remedy</th>
+            <th scope="col" className="align-bottom text-[14px] font-normal uppercase tracking-[0.14em] text-stone">Remedy</th>
             {items.map((p) => (
               <th key={p.id} scope="col" className="p-2 align-top font-normal">
-                <div className="relative flex flex-col gap-3">
+                <div className="relative flex max-w-[320px] flex-col gap-3">
                   <button type="button" onClick={() => remove(p.id)} aria-label={`Remove ${p.name}`} className="absolute right-2 top-2 z-10 grid h-9 w-9 place-items-center rounded-full bg-night/80 hover:text-ember"><IClose size={16} /></button>
                   <Plate p={p} />
-                  <Link to={`/shop/${p.slug}`} className="text-[24px] font-light no-underline hover:text-ember">{p.name}</Link>
+                  <Link to={`/shop/${p.slug}`} className="text-[22px] font-light leading-snug no-underline hover:text-ember">{p.name}</Link>
                 </div>
               </th>
             ))}
@@ -58,10 +60,10 @@ export default function Compare() {
             {rows.map(([l, fn]) => (
               <tr key={l} className="border-t border-line">
                 <th scope="row" className="py-5 pr-4 align-top text-[15px] font-normal text-ash">{l}</th>
-                {items.map((p) => <td key={p.id} className="p-2 py-5 align-top text-[16px] leading-relaxed text-body2">{fn(p)}</td>)}
+                {items.map((p) => <td key={p.id} className="p-2 py-5 align-top text-[16px] leading-relaxed text-body2 [overflow-wrap:anywhere]">{fn(p)}</td>)}
               </tr>
             ))}
-            <tr className="no-print border-t border-line"><td />{items.map((p) => <td key={p.id} className="p-2 pt-6"><button type="button" onClick={() => { add(p.id); toast({ title: "Added to cart", body: p.name, to: "/cart", action: "View cart" }); }} className="btn-ember min-h-[48px] w-full rounded-full font-medium">Add to cart</button></td>)}</tr>
+            <tr className="no-print border-t border-line"><td />{items.map((p) => <td key={p.id} className="p-2 pt-6"><button type="button" onClick={() => { add(p.id); toast({ title: "Added to cart", body: p.name, to: "/cart", action: "View cart" }); }} className="btn-ember min-h-[48px] w-full max-w-[320px] rounded-full font-medium">Add to cart</button></td>)}</tr>
           </tbody>
         </table>
       </div>

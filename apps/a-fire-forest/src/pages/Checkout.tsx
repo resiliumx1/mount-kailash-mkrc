@@ -130,10 +130,12 @@ export default function Checkout() {
                 <p id="delivery-note" className="m-0 rounded-2xl bg-char/70 px-4 py-3 text-[15px] leading-relaxed text-flame">{delivery.defaultNote}</p>
                 {delivery.options.map((o) => (
                   <button key={o.id} type="button" role="radio" aria-checked={method === o.id} onClick={() => { setMethod(o.id as Method); if (o.id !== "international") setF({ ...f, country: "Saint Lucia" }); }}
-                    className={`flex min-h-[64px] items-center justify-between gap-4 rounded-2xl border-2 px-4 py-3 text-left transition-colors sm:px-5 ${method === o.id ? "border-ember bg-char" : "border-line2 hover:border-stone"}`}>
+                    className={`flex min-h-[64px] items-start justify-between gap-4 rounded-2xl border-2 px-4 py-3 text-left transition-colors sm:items-center sm:px-5 ${method === o.id ? "border-ember bg-char" : "border-line2 hover:border-stone"}`}>
                     <span className="flex min-w-0 items-start gap-3"><span className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${method === o.id ? "border-ember" : "border-stone"}`}>{method === o.id && <span className="h-2.5 w-2.5 rounded-full bg-ember" />}</span>
-                      <span className="flex min-w-0 flex-col"><span className="text-[17px]">{o.label}</span><span className="text-[14px] leading-snug text-ash">{o.detail}</span></span></span>
-                    <span className="shrink-0 text-right text-[15px] text-cream">{o.price}</span>
+                      <span className="flex min-w-0 flex-col"><span className="text-[17px]">{o.label}</span><span className="text-[14px] leading-snug text-ash">{o.detail}</span>
+                        {/* On a phone the price sits under the label: beside it, the label was squeezed to one word a line. */}
+                        <span className="mt-1 text-[15px] text-cream sm:hidden">{o.price}</span></span></span>
+                    <span className="hidden shrink-0 text-right text-[15px] text-cream sm:block">{o.price}</span>
                   </button>
                 ))}
                 {tried && e.method && <span className="text-[14px] text-[#f0a08a]" role="alert">{e.method}</span>}

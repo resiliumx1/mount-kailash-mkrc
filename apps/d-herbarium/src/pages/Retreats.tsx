@@ -92,7 +92,7 @@ export default function Retreats() {
           <p className="lede max-w-[540px]">For those running on empty. Rest, plant-based food and traditional herbal practice in the rainforest at Soufrière, guided by Priest Kailash.</p>
           <div className="flex flex-wrap gap-3">
             <Jump to="calendar" className="btn-ink"><Icon.calendar className="h-5 w-5" />Reserve your dates</Jump>
-            <a href={site.whatsappLink("Hello, I'd like to inquire about a private retreat at Mount Kailash.")} target="_blank" rel="noreferrer" className="btn-sulfur">Design a private retreat</a>
+            <a href={site.whatsappLink("Hello, I'd like to inquire about a private retreat at Mount Kailash.")} target="_blank" rel="noreferrer" className="btn-line">Design a private retreat</a>
           </div>
           <ul className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[13px] text-ink-soft"><li>Group: 7 nights</li><li>Solo: 3 to 14 nights</li><li>Airport transfers included</li><li>50% deposit</li></ul>
         </div>
@@ -125,8 +125,8 @@ export default function Retreats() {
               <div className="flex items-start justify-between gap-4"><span className="font-mono text-[13px]">Expedition {p.k} · {p.eyebrow}</span><span className="font-mono text-[13px]">{p.t?.name}</span></div>
               <h3 className="font-display text-[clamp(36px,3.6vw,54px)] leading-none">{p.title}</h3>
               <p className="max-w-[520px] text-[17px] leading-[1.6]">{p.text}</p>
-              <dl className="grid grid-cols-3 border border-ink font-mono text-[13px]">
-                {p.meta.map(([k, v], j) => <div key={k} className={`px-3 py-2.5 ${j < 2 ? "border-r border-ink" : ""}`}><dt className="text-ink-soft">{k}</dt><dd className="font-medium">{v}</dd></div>)}
+              <dl className="grid grid-cols-1 border border-ink font-mono text-[13px] sm:grid-cols-3">
+                {p.meta.map(([k, v], j) => <div key={k} className={`flex justify-between gap-3 px-3 py-2 sm:block sm:py-2.5 ${j < 2 ? "border-b border-ink sm:border-b-0 sm:border-r" : ""}`}><dt className="text-ink-soft">{k}</dt><dd className="text-right font-medium sm:text-left">{v}</dd></div>)}
               </dl>
               {p.t?.includes && (
                 <ul className="grid gap-x-6 gap-y-1.5 text-[15px] sm:grid-cols-2">
@@ -143,7 +143,7 @@ export default function Retreats() {
       <section className="wrap pb-24" aria-labelledby="stay">
         <span className="eyebrow">Where you stay</span>
         <h2 id="stay" className="h-display mb-4 mt-3 text-[clamp(40px,4.6vw,70px)]">The venue, the rooms, the terms</h2>
-        <dl className="mb-10 grid max-w-[980px] gap-px overflow-hidden rounded-tag border border-ink bg-ink sm:grid-cols-2">
+        <dl className="mb-10 grid gap-px overflow-hidden rounded-tag border border-ink bg-ink sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Retreat venue", retreatTerms.venue],
             ["Registered office (not the venue)", retreatTerms.office],
@@ -228,7 +228,7 @@ export default function Retreats() {
             <p className="max-w-[420px] text-[17px] text-paper/90">Glimpses of connection, healing, food, and nature in St. Lucia.</p>
           </div>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {[...photos.map((p) => ({ ...p, remote: false })), ...gallery.slice(0, 7).map((g, i) => ({ src: g.image_url, alt: `Retreat photograph: ${String((g as { title?: string }).title ?? "the retreat")}`, cap: String((g as { title?: string }).title ?? "Retreat").trim(), remote: true, i }))].slice(0, 13).map((p, i) => (
+            {[...photos.map((p) => ({ ...p, remote: false })), ...gallery.slice(0, 7).map((g, i) => ({ src: g.image_url, alt: `Retreat photograph: ${String((g as { title?: string }).title ?? "the retreat")}`, cap: String((g as { title?: string }).title ?? "Retreat").trim().replace(/^./, (c) => c.toUpperCase()), remote: true, i }))].slice(0, 13).map((p, i) => (
               <Reveal as="figure" key={p.src} delay={(i % 4) * 0.06} className={`fn m-0 overflow-hidden bg-paper p-2 text-ink ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
                 <div className="overflow-hidden">{p.remote ? <Img src={p.src} alt={p.alt} className={`w-full ${i === 0 ? "aspect-square" : "aspect-[4/3]"}`} /> : <img src={sm(p.src)} alt={p.alt} loading="lazy" decoding="async" className={`w-full object-cover ${i === 0 ? "aspect-square" : "aspect-[4/3]"}`} />}</div>
                 <figcaption className="flex justify-between px-1 pt-2 font-mono text-[11px] text-ink-soft"><span>{p.cap}</span><span>{String(i + 1).padStart(2, "0")}</span></figcaption>
@@ -268,7 +268,7 @@ export default function Retreats() {
                 <MonthGrid key="solo" start={tomorrow} state={soloState} onPick={pickSolo} label="Choose arrival and departure" />
                 <p className="mt-4 font-mono text-[12px] text-ink-soft">Click an arrival date, then a departure date. Stays run 3 to 14 nights.</p>
                 <div className="mt-5 grid grid-cols-3 border border-ink font-mono text-[12px]">
-                  {tiers.slice().sort((x, y) => x.min_nights - y.min_nights).map((t, i) => <div key={t.id} className={`px-3 py-2.5 ${i < 2 ? "border-r border-ink" : ""} ${q && nightly(t) === q.rate ? "bg-sulfur" : ""}`}><span className="block text-ink-soft">{t.min_nights}–{t.max_nights} nights</span><span className="text-[15px]">{usd(nightly(t))}/night</span></div>)}
+                  {tiers.slice().sort((x, y) => x.min_nights - y.min_nights).map((t, i) => <div key={t.id} className={`min-w-0 px-2 py-2.5 sm:px-3 ${i < 2 ? "border-r border-ink" : ""} ${q && nightly(t) === q.rate ? "bg-sulfur" : ""}`}><span className="block text-ink-soft">{t.min_nights}–{t.max_nights} nights</span><span className="text-[14px] sm:text-[15px]">{usd(nightly(t))}</span><span className="block text-[12px] text-ink-soft sm:inline sm:text-[15px] sm:text-ink">/night</span></div>)}
                 </div>
               </>
             ) : groupDates.length ? (

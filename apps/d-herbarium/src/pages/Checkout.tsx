@@ -95,7 +95,7 @@ export default function Checkout() {
       </div>
       <PreviewRibbon>Preview mode: no card details are taken and no order is placed. Submitting shows the confirmation the customer would see.</PreviewRibbon>
 
-      <div className="mt-8 grid items-start gap-12 lg:grid-cols-[1fr_420px]">
+      <div className="mt-8 grid items-start gap-12 lg:grid-cols-[1fr_420px] [&>*]:min-w-0">
         <aside className="order-first lg:order-last lg:sticky lg:top-[96px]" aria-label="Your order">
           <div className="relative bg-card p-6 shadow-[0_18px_40px_rgba(29,42,34,.12)]">
             <span className="tape -top-2.5 right-8" aria-hidden />
@@ -119,7 +119,7 @@ export default function Checkout() {
             </ul>
             <div className="mt-3 flex gap-2">
               <label className="sr-only" htmlFor="code">Discount or referral code</label>
-              <input id="code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="Discount or referral code" className="input !min-h-[44px] font-mono uppercase" />
+              <input id="code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="Discount or referral code" className="input !min-h-[44px] min-w-0 flex-1 font-mono uppercase" />
               <button type="button" onClick={() => setCodeMsg(code ? "Codes are checked on the live site. None applied in preview." : "")} className="btn-line !min-h-[44px] !px-4">Apply</button>
             </div>
             {codeMsg && <p className="mt-2 font-mono text-[12px] text-ink-soft">{codeMsg}</p>}

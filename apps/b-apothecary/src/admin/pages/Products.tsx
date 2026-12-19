@@ -233,7 +233,7 @@ export function ProductEdit() {
         </Panel>
       </div>
       {dirty && (
-        <div className="sticky bottom-3 z-30 mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-deep bg-white px-4 py-3 shadow-lg">
+        <div className="sticky bottom-[68px] z-30 mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-deep bg-white px-4 py-3 shadow-lg">
           <p className="m-0 text-[15px]">You have unsaved changes.</p>
           <div className="flex gap-2"><Btn onClick={() => setD(row)}>Discard</Btn><Btn kind="primary" onClick={save}>Save changes</Btn></div>
         </div>
@@ -313,7 +313,7 @@ export function InventoryPage() {
               </tr>
             );
           })}
-          {!sorted.length && <EmptyRow cols={11}>Nothing in this view.</EmptyRow>}
+          {!sorted.length && <EmptyRow cols={11}>No stock lines in this view. Try another tab or clear the filter.</EmptyRow>}
         </tbody>
       </TableWrap>
       <p className="mt-2 text-[13px] text-muted">* Tracking is off, so the St Lucia number is a sample and not kept up to date.</p>

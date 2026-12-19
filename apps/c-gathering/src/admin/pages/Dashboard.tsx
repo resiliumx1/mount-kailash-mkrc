@@ -5,7 +5,7 @@ import { customerById, TODAY } from "@shared/admin/sample";
 import { media } from "@shared/lib/site";
 import { useAdmin } from "../store";
 import { liveTasks } from "../derive";
-import { Chip, Ico, PageHead, Panel, Stat, btn, cx, fdate, money, Input } from "../ui";
+import { Chip, Ico, PageHead, Panel, Stat, TZ, btn, cx, fdate, money, Input } from "../ui";
 
 const urgencyLabel = { now: "Do now", today: "Today", "this week": "This week" } as const;
 
@@ -19,7 +19,7 @@ export default function Dashboard() {
   const total = tasks.reduce((t, x) => t + x.count, 0);
   return (
     <>
-      <PageHead title="Today" lede={<>Wednesday 16 December 2026. {tasks.length ? <>There are <strong className="font-medium text-ink">{tasks.length} kinds of work</strong> waiting ({total} items in all), most urgent first. Each line opens the list already filtered.</> : "Nothing is waiting."}</>} />
+      <PageHead title="Today" lede={<>{TODAY.toLocaleDateString("en-GB", { timeZone: TZ, weekday: "long", day: "numeric", month: "long", year: "numeric" })} (sample date). {tasks.length ? <>There are <strong className="font-medium text-ink">{tasks.length} kinds of work</strong> waiting ({total} items in all), most urgent first. Each line opens the list already filtered.</> : "Nothing is waiting."}</>} />
 
       <Panel title="Needs attention" pad={false} className="mb-6">
         <ul className="divide-y divide-[#efe8dc]">
@@ -27,7 +27,7 @@ export default function Dashboard() {
             <li key={t.id}>
               <Link to={t.to} className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-1 px-4 py-3.5 hover:bg-[#f8f3ea] sm:grid-cols-[110px_auto_1fr_auto] sm:px-5">
                 <span className={cx("hidden text-[12.5px] font-medium sm:block", t.urgency === "now" ? "text-[#8f2f22]" : t.urgency === "today" ? "text-[#7a5415]" : "text-ink-mute")}>{urgencyLabel[t.urgency]}</span>
-                <span className="grid h-10 min-w-10 place-items-center rounded-full bg-green px-2 text-[15px] font-medium tabular-nums text-cream">{t.count}</span>
+                <span className="grid h-10 w-11 place-items-center rounded-full bg-green text-[15px] font-medium tabular-nums text-cream">{t.count}</span>
                 <span className="min-w-0">
                   <span className="block text-[15px] font-medium text-ink">{t.title}</span>
                   <span className="block text-[13.5px] text-ink-mute"><span className="sm:hidden">{urgencyLabel[t.urgency]} · </span>{t.area}: {t.detail.charAt(0).toLowerCase() + t.detail.slice(1)}. {t.count === 1 ? "1 item" : `${t.count} items`}.</span>
@@ -49,13 +49,13 @@ export default function Dashboard() {
       </div>
       <p className="mb-6 text-[13px] text-ink-mute">{kpis.note}</p>
 
-      <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+      <div className="grid items-start gap-6 xl:grid-cols-[1.4fr_1fr]">
         <Panel title="Revenue by week" actions={<Link to="/admin/reports" className={btn("plain", true)}>Open reports</Link>}>
           <figure>
             <div className="flex h-[200px] items-end gap-2 sm:gap-3" role="img" aria-label={`Paid revenue for the last 8 weeks: ${weeklyRevenue.map((w) => `${w.label} ${money(w.usd)}`).join(", ")}`}>
               {weeklyRevenue.map((w, k) => (
                 <div key={w.label} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
-                  <span className="text-[11.5px] tabular-nums text-ink-mute">{Math.round(w.usd)}</span>
+                  <span className="text-[11.5px] tabular-nums text-ink-mute">{Math.round(w.usd).toLocaleString("en-US")}</span>
                   <div className={cx("w-full max-w-[46px] rounded-t-md", k === weeklyRevenue.length - 1 ? "bg-gold-deep" : "bg-green-leaf/80")} style={{ height: `${Math.max(3, (w.usd / max) * 150)}px` }} />
                   <span className="whitespace-nowrap text-[11.5px] text-ink-mute">{w.label}</span>
                 </div>
@@ -71,8 +71,8 @@ export default function Dashboard() {
               <li key={b.id} className="flex items-center gap-3 px-4 py-3 sm:px-5">
                 <span className={cx("h-9 w-1 shrink-0 rounded-full", b.kind === "Retreat" ? "bg-gold-deep" : "bg-green-leaf")} aria-hidden="true" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[14.5px] text-ink">{b.kind}: {b.title}</p>
-                  <p className="text-[13px] text-ink-mute">{fdate(b.start, b.kind === "Consultation")} · {customerById(b.customerId).name}</p>
+                  <p className="text-[14.5px] leading-snug text-ink">{b.title}</p>
+                  <p className="text-[13px] text-ink-mute">{b.kind} · {fdate(b.start, b.kind === "Consultation")} · {customerById(b.customerId).name}</p>
                 </div>
                 <Chip status={b.status} />
               </li>

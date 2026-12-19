@@ -133,9 +133,9 @@ function Detail({ p }: { p: P }) {
               {off && <span className="mb-1 rounded-full bg-gold px-3 py-1 text-[13px] text-ink">Save {currency === "XCD" ? format((orig as number) - price(p)) : `US$${off.saveUsd.toFixed(2)}`} ({off.pct})</span>}
               {secondary && <span className="basis-full pt-1 text-[15px] text-mist">About {secondary} each</span>}
             </div>
-            <dl className="m-0 grid gap-2 text-[15px] sm:grid-cols-2">
-              <div className="flex gap-2"><dt className="text-mist">Size</dt><dd className="m-0">{size ?? "See label"}</dd></div>
-              <div className="flex items-center gap-2"><dt className="sr-only">Stock</dt><dd className={cx("m-0 flex items-center gap-2", stock.tone === "out" ? "text-[#f0a596]" : stock.tone === "low" ? "text-gold-pale" : "text-cream")}><span className={cx("h-2.5 w-2.5 rounded-full", stock.tone === "out" ? "bg-[#f0a596]" : stock.tone === "low" ? "bg-gold" : "bg-[#8fd19e]")} aria-hidden="true" />{stock.label}</dd></div>
+            <dl className="m-0 grid gap-2 text-[15px]">
+              <div className="flex gap-2"><dt className="w-10 flex-none text-mist">Size</dt><dd className="m-0">{size ?? "See label"}</dd></div>
+              <div className="flex items-center gap-2"><dt className="w-10 flex-none text-mist">Stock</dt><dd className={cx("m-0 flex items-center gap-2", stock.tone === "out" ? "text-[#f0a596]" : stock.tone === "low" ? "text-gold-pale" : "text-cream")}><span className={cx("h-2.5 w-2.5 rounded-full", stock.tone === "out" ? "bg-[#f0a596]" : stock.tone === "low" ? "bg-gold" : "bg-[#8fd19e]")} aria-hidden="true" />{stock.label}</dd></div>
             </dl>
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center rounded-full border border-cream/25" role="group" aria-label="Quantity">
@@ -143,8 +143,8 @@ function Detail({ p }: { p: P }) {
                 <span className="w-8 text-center text-[17px]" aria-live="polite">{qty}</span>
                 <button type="button" onClick={() => setQty((q) => q + 1)} aria-label="Increase quantity" className="grid h-12 w-12 place-items-center hover:text-gold">{I.plus({ size: 18 })}</button>
               </div>
-              <button type="button" disabled={!stock.canBuy} onClick={() => { add(p.id, qty); setAdded(true); window.setTimeout(() => setAdded(false), 2000); }} className="btn-gold min-w-0 flex-1 sm:min-w-[220px] sm:flex-none">
-                {added ? <>{I.check({ size: 18 })} Added to cart</> : !stock.canBuy ? "Out of stock" : <>{I.cart({ size: 18 })} Add to cart · {format(price(p) * qty)}</>}
+              <button type="button" disabled={!stock.canBuy} onClick={() => { add(p.id, qty); setAdded(true); window.setTimeout(() => setAdded(false), 2000); }} className="btn-gold min-w-0 flex-1 whitespace-nowrap sm:min-w-[240px]">
+                {added ? <>{I.check({ size: 18 })} Added to cart</> : !stock.canBuy ? "Out of stock" : <>{I.cart({ size: 18 })} Add to cart<span className="hidden min-[400px]:inline"> · {format(price(p) * qty)}</span></>}
               </button>
             </div>
             <ul className="m-0 grid list-none gap-1.5 border-t border-cream/15 p-0 pt-4 text-[14px] text-mist">

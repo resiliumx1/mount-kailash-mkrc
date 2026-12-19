@@ -85,7 +85,7 @@ export function ContentPage() {
         {hist && <Timeline items={hist.versions.map((v) => ({ at: v.at, text: v.note, by: v.by }))} />}
       </Dialog>
       <Dialog open={!!sched} onClose={() => setSched(null)} title={`Schedule ${sched?.title}`} footer={<><Btn onClick={() => setSched(null)}>Cancel</Btn><Btn kind="primary" disabled={!when} onClick={() => { if (sched) setStatus(sched, "scheduled", when); setSched(null); }}>Schedule</Btn></>}>
-        <Field label="Publish on" hint="Goes live at 8am Saint Lucia time">{(id) => <input id={id} type="date" className={inputCls} value={when} onChange={(e) => setWhen(e.target.value)} data-autofocus />}</Field>
+        <Field label="Publish on" hint="Goes live at 8am St Lucia time">{(id) => <input id={id} type="date" className={inputCls} value={when} onChange={(e) => setWhen(e.target.value)} data-autofocus />}</Field>
       </Dialog>
     </>
   );
@@ -115,7 +115,7 @@ export function MediaPage() {
         <FilterBox label="Filter images" value={q} onChange={setQ} placeholder="Name or where it is used" />
         <Select label="Source" value={src} onChange={setSrc} options={[["any", "All sources"], "Our photos", "Live site", "Product"]} />
       </Toolbar>
-      <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+      <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
         {rows.map((i) => (
           <li key={i.src} className="overflow-hidden rounded-2xl border border-line bg-white">
             <div className="flex aspect-[4/3] items-center justify-center bg-[#f7f3ee]">
@@ -129,6 +129,7 @@ export function MediaPage() {
             </div>
           </li>
         ))}
+        {!rows.length && <li className="col-span-full rounded-2xl border border-line bg-white px-5 py-10 text-center text-muted">No images match. Clear the filter to see all {imgs.length}.</li>}
       </ul>
     </>
   );
@@ -252,7 +253,7 @@ export function SettingsPage() {
         ))}{!rates.length && <EmptyRow cols={6}>No rates.</EmptyRow>}</tbody>
       </TableWrap>
       {dirty && (
-        <div className="sticky bottom-3 z-30 mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-deep bg-white px-4 py-3 shadow-lg">
+        <div className="sticky bottom-[68px] z-30 mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-deep bg-white px-4 py-3 shadow-lg">
           <p className="m-0 text-[15px]">Unsaved changes on this page.</p>
           <div className="flex gap-2"><Btn onClick={() => { setS(data.settings); setZones(data.zones); setRates(data.rates); }}>Discard</Btn><Btn kind="primary" onClick={save}>Save all changes</Btn></div>
         </div>

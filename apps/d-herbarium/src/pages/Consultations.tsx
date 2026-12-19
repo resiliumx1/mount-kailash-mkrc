@@ -45,7 +45,7 @@ export default function Consultations() {
           <h1 className="h-display text-[clamp(48px,6.6vw,104px)]">A session with Rt. Hon. Priest Kailash</h1>
           <p className="lede max-w-[600px]">One-to-one sessions with Rt. Hon. Priest Kailash, booked here online by video, or in person in Saint Lucia by arrangement. Choose a single consultation, a five session package, a follow-on session from an existing package, or a business consultation. Only open times appear below.</p>
           <ul className="grid max-w-[620px] grid-cols-2 border border-ink font-mono text-[13px] sm:grid-cols-4">
-            {[["Length", `${first?.duration_display_label ?? "30–45 minutes"}`], ["From", first?.price_usd ? `${usd(first.price_usd)} USD` : "US$300"], ["Format", "Video or in person"], ["Practice", "Saint Lucia"]].map(([k, v], i) => (
+            {[["Length", `${first?.duration_display_label ?? "30–45 minutes"}`], ["From", first?.price_usd ? usd(first.price_usd) : "US$300"], ["Format", "Video or in person"], ["Practice", "Saint Lucia"]].map(([k, v], i) => (
               <li key={k} className={`px-3 py-2.5 ${i % 2 === 0 ? "border-r" : "sm:border-r"} ${i < 2 ? "border-b sm:border-b-0" : ""} border-ink last:border-r-0`}><span className="block text-ink-soft">{k}</span>{v}</li>
             ))}
           </ul>
@@ -114,7 +114,7 @@ export default function Consultations() {
                     <span className="font-display text-[26px] leading-[1.08]">{s.name.replace(/^MKRC /, "")}</span>
                     <span className="text-[15px] leading-[1.55] text-ink-soft">{s.description}</span>
                     <span className="mt-auto border-t border-ink/30 pt-3 font-mono text-[14px]">
-                      <span className="block text-[20px]">{s.requires_payment === false ? "No payment required" : `${usd(Number(s.price_usd))} USD`}</span>
+                      <span className="block text-[20px]">{s.requires_payment === false ? "Included in your package" : usd(Number(s.price_usd))}</span>
                       <span className="text-ink-soft">{s.duration_display_label} · Online</span>
                     </span>
                     <span className="inline-flex items-center gap-2 text-[15px] font-medium">Choose <Icon.arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
@@ -159,7 +159,7 @@ export default function Consultations() {
               <h2 className="h-display text-[clamp(38px,4.4vw,64px)]">Review your booking</h2>
               <p className="lede mt-3">Please check the details below before continuing to payment.</p>
               <dl className="mt-8 border-t border-ink font-mono text-[14px]">
-                {[["Session", svc.name], ["Format", "Online, private video link"], ["Your time", fmtSlot(slot)], ["Saint Lucia time", fmtLC(slot)], ["Length", svc.duration_display_label ?? ""], ["Reference", "MK-PREVIEW"], ["Total", `${usd(Number(svc.price_usd))} USD`]].map(([k, v]) => (
+                {[["Session", svc.name], ["Format", "Online, private video link"], ["Your time", fmtSlot(slot)], ["Saint Lucia time", fmtLC(slot)], ["Length", svc.duration_display_label ?? ""], ["Reference", "MK-PREVIEW"], ["Total", usd(Number(svc.price_usd))]].map(([k, v]) => (
                   <div key={k} className="grid grid-cols-[150px_1fr] border-b border-ink/30 py-3"><dt className="text-ink-soft">{k}</dt><dd>{v}</dd></div>
                 ))}
               </dl>
@@ -181,7 +181,7 @@ export default function Consultations() {
               <h2 className="h-display text-[clamp(40px,5vw,72px)]">Your booking is confirmed</h2>
               <p className="lede">On the live site a confirmation goes to <b className="font-medium text-ink">{f.email}</b> with your joining link and a calendar invitation. Nothing was sent from this preview.</p>
               <dl className="border-t border-ink font-mono text-[14px]">
-                {[["Your time", fmtSlot(slot)], ["Saint Lucia time", fmtLC(slot)], ["Payment", free ? "Covered by your package" : `${usd(Number(svc.price_usd))} USD`], ["Where", "Online, private video link"]].map(([k, v]) => <div key={k} className="grid grid-cols-[150px_1fr] border-b border-ink/30 py-3"><dt className="text-ink-soft">{k}</dt><dd>{v}</dd></div>)}
+                {[["Your time", fmtSlot(slot)], ["Saint Lucia time", fmtLC(slot)], ["Payment", free ? "Covered by your package" : usd(Number(svc.price_usd))], ["Where", "Online, private video link"]].map(([k, v]) => <div key={k} className="grid grid-cols-[150px_1fr] border-b border-ink/30 py-3"><dt className="text-ink-soft">{k}</dt><dd>{v}</dd></div>)}
               </dl>
               <div className="flex flex-wrap gap-3"><Link to="/consultations/manage/sample" className="btn-ink">Manage this booking</Link><Link to="/shop" className="btn-line">Explore the herbs</Link><button type="button" onClick={() => { setStep(0); setSlot(null); setSvc(null); setTried(false); }} className="btn-line">Start again</button></div>
             </div>

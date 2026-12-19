@@ -64,7 +64,7 @@ export default function TheAnswer() {
             <span className="eyebrow">Monograph · Specimen No. {p ? no(p) : "—"} · the flagship</span>
             <h1 className="h-display text-[clamp(64px,10vw,168px)]"><span className="sr-only">The Answer, Caribbean immune tincture by Mount Kailash: </span>The <i>Answer.</i></h1>
             <p className="font-mono text-[15px]">The Caribbean immune elixir · 21 days oak-aged</p>
-            <p className="lede max-w-[540px]">Daily defense, steeped in oak and roots. Nature's most potent immune-fortifying herbs from the Caribbean, hand-selected and oak-aged.</p>
+            <p className="lede max-w-[540px]">Daily defense, steeped in oak and roots. Caribbean herbs traditionally taken for immune support, hand-selected and aged in oak.</p>
             <div className="flex flex-wrap items-center gap-3">
               <button type="button" onClick={buy} className="btn-ink">Start your 21-day ritual · {p ? formatPrice(p) : ""}</button>
               <Jump to="herbs" className="btn-line">Meet the herbs</Jump>

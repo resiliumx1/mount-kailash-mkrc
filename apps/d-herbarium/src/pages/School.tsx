@@ -91,7 +91,7 @@ export default function School() {
               ["Credential", "Level 1 Herbal Physician Certification, HSEK"],
               ["Format", "Part 1 online · Part 2 10 days in Saint Lucia"],
               ["Curriculum", `${PART1.length + PART2.length} modules · ${items} items`],
-              ["Tuition", `${money(PLANS[0].total)} in full · from ${money(PLANS[3].per)} × 4`],
+              ["Tuition (as listed)", `${money(PLANS[0].total)} in full, or 4 payments of ${money(PLANS[3].per)}; confirmed when you are accepted`],
               ["Lead instructors", "Priest Kailash · Goddess Itopia Archer"],
               ["Intake", COHORT],
             ].map(([k, v]) => (

@@ -14,7 +14,7 @@ export default function Dashboard() {
   const change = kpis.revenuePrev30 ? Math.round(((kpis.revenue30 - kpis.revenuePrev30) / kpis.revenuePrev30) * 100) : 0;
   const soon = s.bookings.filter((b) => new Date(b.start) >= new Date(TODAY.getTime() - 12 * 3600000) && b.status !== "cancelled")
     .sort((a, b) => +new Date(a.start) - +new Date(b.start)).slice(0, 6);
-  const today = TODAY.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  const today = TODAY.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "America/St_Lucia" });
   return (
     <Page title="Today" sub={`${today}. What needs doing first, then how the shop is going.`}>
       <Card title="Needs attention" pad={false} actions={<span className="text-[13px] text-ash">{tasks.length} kinds of task, most urgent first</span>}>
@@ -64,12 +64,13 @@ export default function Dashboard() {
           </figure>
         </Card>
         <Card title="Today and upcoming" pad={false} actions={<Link to="/admin/calendar" className="text-[14px] text-ash no-underline hover:text-flame">Calendar</Link>}>
+          {soon.length === 0 && <p className="m-0 px-5 py-6 text-[14px] text-ash">Nothing booked from today on. New consultations and retreat places will appear here.</p>}
           <ul className="m-0 list-none p-0">
             {soon.map((b) => (
               <li key={b.id} className="flex items-center justify-between gap-3 border-t border-line px-4 py-3 first:border-t-0 sm:px-5">
                 <span className="min-w-0">
-                  <span className="block truncate text-[14.5px]">{b.title}</span>
-                  <span className="block truncate text-[13px] text-ash">{fmtDateTime(b.start)} · {custName(s, b.customerId)} · {b.mode}</span>
+                  <span className="block text-[14.5px] leading-snug">{b.title}</span>
+                  <span className="mt-0.5 block text-[13px] text-ash"><span className="whitespace-nowrap text-body">{fmtDateTime(b.start)}</span> · {custName(s, b.customerId)} · {b.mode}</span>
                 </span>
                 <span className="flex shrink-0 flex-col items-end gap-1">
                   <Status tone={b.kind === "Retreat" ? "good" : "info"}>{b.kind}</Status>

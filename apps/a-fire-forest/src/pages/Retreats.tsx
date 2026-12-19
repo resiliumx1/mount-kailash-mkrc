@@ -101,7 +101,7 @@ export default function Retreats() {
                     <div className="rounded-2xl border border-line2 p-5"><p className="m-0 text-[20px] font-light">Group dates coming soon</p><p className="m-0 mt-1 text-[15px] text-ash">We're finalizing our upcoming group retreat schedule. Reach out to be first to know.</p></div>
                   )}
                   {groupDates.length ? <Btn to={`/retreats/book/group-immersion?date=${chosenDate?.id}`} size="lg">Request the 7-day stay</Btn>
-                    : <Btn href={site.whatsappLink("Hello, I'd like to be notified when group retreat dates are available.")} ext size="lg"><IWhatsApp size={20} /> Get notified on WhatsApp</Btn>}
+                    : <Btn href={site.whatsappLink("Hello, I'd like to be notified when group retreat dates are available.")} ext size="lg" className="w-full !px-5"><IWhatsApp size={20} /> Notify me on WhatsApp</Btn>}
                 </>
               ) : (
                 <>
